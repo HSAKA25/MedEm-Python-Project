@@ -1,0 +1,318 @@
+"""app.py - MedEm user interface (Streamlit).  Run with:  streamlit run app.py"""
+import os
+
+import pandas as pd
+import streamlit as st
+
+from generate_ambulances import create_ambulance_file
+from utils import (AMBULANCE_FILE, AVERAGE_SPEED_KMPH, MAX_AMBULANCE_KM, district_centre,
+                   haversine_km, inside_india, is_valid_phone, load_ambulances, load_hospitals,
+                   load_requests, current_time, mark_ambulance_busy, nearest_ambulance,
+                   new_request_id, save_request)
+
+st.set_page_config(page_title="MedEm", page_icon="🚑")
+
+PAGES = ["Home", "Find Hospitals", "Request Ambulance", "Dashboard"]
+AMBULANCE_TYPES = ["Basic", "Advanced", "Patient Transport"]
+EMERGENCY_TYPES = ["Accident / Injury", "Heart problem / Chest pain", "Breathing difficulty",
+                   "Pregnancy / Delivery", "Stroke", "Burns", "Poisoning", "Other"]
+DEMO_WARNING = "Demo only. No ambulance is dispatched. In a real emergency call 112 or 108."
+
+# Nicer column names for tables on screen
+SHOW_NAMES = {"name": "Hospital", "distance_km": "Distance (km)", "address": "Address",
+              "district": "District", "state": "State", "pincode": "Pincode",
+              "category": "Category", "care_type": "Care type", "telephone": "Telephone"}
+
+# Load the hospital data (cached) and make sure sample ambulances exist
+hospitals, report = load_hospitals()
+if not os.path.exists(AMBULANCE_FILE):
+    create_ambulance_file()
+
+
+# ---------- Small helpers used by several pages ----------
+def go_to(page_name):
+    """Button callback: change the page by changing the value stored for the sidebar radio."""
+    st.session_state["page"] = page_name
+
+
+def pick_state_district(prefix):
+    """Two linked dropdowns side by side: the district list depends on the chosen state."""
+    states = sorted(hospitals["state"].unique())
+    start = states.index("Maharashtra") if "Maharashtra" in states else 0
+    col1, col2 = st.columns(2)
+    state = col1.selectbox("State", states, index=start, key=prefix + "_state")
+    districts = sorted(hospitals.loc[hospitals["state"] == state, "district"].unique())
+    district = col2.selectbox("District", districts, key=prefix + "_district_" + state)
+    return state, district
+
+
+def choose_location(centre, district, prefix):
+    """Return (lat, lon) from the typed values or the district centre. Return None if neither exists."""
+    if centre is None:
+        st.info("This district has no usable hospital location, so there is no default centre. "
+                "Type your own latitude and longitude.")
+        manual = True
+    else:
+        manual = st.checkbox("Type my own latitude/longitude (default: district centre)",
+                             key=prefix + "_manual_" + district)
+    if not manual:
+        return centre
+
+    # Pre-fill with the district centre when we have one
+    start_lat = round(centre[0], 5) if centre else None
+    start_lon = round(centre[1], 5) if centre else None
+    col1, col2 = st.columns(2)
+    lat = col1.number_input("Latitude", value=start_lat, min_value=-90.0, max_value=90.0,
+                            format="%.5f", placeholder="e.g. 19.07600", key=prefix + "_lat_" + district)
+    lon = col2.number_input("Longitude", value=start_lon, min_value=-180.0, max_value=180.0,
+                            format="%.5f", placeholder="e.g. 72.87700", key=prefix + "_lon_" + district)
+    if lat is None or lon is None:
+        if centre:
+            st.info("Enter both values. Using the district centre for now.")
+        return centre
+    if not inside_india(lat, lon):
+        st.error("These coordinates are outside India. Using the district centre instead." if centre
+                 else "These coordinates are outside India. Please check them.")
+        return centre
+    return lat, lon
+
+
+def ask_search():
+    """Show the two search boxes and return what the user typed."""
+    col1, col2 = st.columns(2)
+    name_text = col1.text_input("Hospital name contains", key="find_name")
+    pin_text = col2.text_input("Pincode contains", key="find_pin")
+    return name_text.strip(), pin_text.strip()
+
+
+def apply_search(table, name_text, pin_text):
+    """Keep only the rows that match the typed name and pincode."""
+    if name_text:
+        table = table[table["name"].str.contains(name_text, case=False, regex=False)]
+    if pin_text:
+        table = table[table["pincode"].str.contains(pin_text, regex=False)]
+    return table
+
+
+def show_table(table, file_name):
+    """Show a dataframe and a CSV download button."""
+    table = table.rename(columns=SHOW_NAMES)
+    st.dataframe(table, hide_index=True)
+    st.download_button("Download as CSV", table.to_csv(index=False).encode("utf-8"),
+                       file_name=file_name, mime="text/csv", key="download_" + file_name)
+
+
+def show_hospital_card(hospital):
+    """One hospital inside a bordered box: name, distance, address and a Google Maps link."""
+    with st.container(border=True):
+        st.markdown("**{}**".format(hospital["name"]))
+        st.write("{:.1f} km away (straight-line)".format(hospital["distance_km"]))
+        st.write(hospital["address"])
+        # This link only opens Google Maps in the browser. No API key is used.
+        link = "https://www.google.com/maps/dir/?api=1&destination={},{}".format(
+            hospital["latitude"], hospital["longitude"])
+        st.markdown("[Get directions]({})".format(link))
+
+
+# ---------- Page 1: Home ----------
+def show_home():
+    st.title("🚑 MedEm")
+    st.header("Emergency? Call now")
+    st.markdown("### [📞 Call 112](tel:112)  |  [📞 Call 108](tel:108)")
+    st.caption("102 (mothers and children): [Call 102](tel:102). "
+               "MedEm is a student project and does not replace the official emergency services.")
+
+    st.subheader("What do you need?")
+    col1, col2 = st.columns(2)
+    col1.button("🏥 Find Hospital", on_click=go_to, args=("Find Hospitals",), type="primary", width="stretch")
+    col2.button("🚑 Request Ambulance", on_click=go_to, args=("Request Ambulance",), type="primary", width="stretch")
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Hospitals", "{:,}".format(len(hospitals)))
+    col2.metric("Districts", hospitals.groupby(["state", "district"]).ngroups)
+    ambulances = load_ambulances()
+    col3.metric("Sample ambulances free", int((ambulances["status"] == "Available").sum()))
+
+    st.text("Hospital data: National Hospital Directory (data.gov.in).\n"
+            "Ambulance data: Sample data made up for this demo.")
+    with st.expander("How was the hospital data cleaned?"):
+        steps = pd.DataFrame({"Step": list(report.keys()), "Rows": list(report.values())})
+        st.table(steps)
+        st.caption("A hospital with a bad coordinate is not deleted. Only its location is treated as missing.")
+
+
+# ---------- Page 2: Find Hospitals ----------
+def show_find_hospitals():
+    st.header("Find Hospitals")
+    state, district = pick_state_district("find")
+    in_district = hospitals[(hospitals["state"] == state) & (hospitals["district"] == district)]
+    centre = district_centre(hospitals, state, district)
+    st.caption("{} hospitals listed in {} ({} with a usable location). "
+               "Distances are straight-line, not road distances.".format(
+                   len(in_district), district, int(in_district["latitude"].notna().sum())))
+
+    # Everything optional is inside one expander (open by default only if the district has no centre)
+    with st.expander("More options", expanded=(centre is None)):
+        radius = st.slider("Search radius (km)", min_value=5, max_value=100, value=20, step=5, key="find_radius")
+        name_text, pin_text = ask_search()
+        location = choose_location(centre, district, "find")
+
+    columns = ["name", "address", "district", "state", "pincode", "category", "care_type", "telephone"]
+
+    if location is None:
+        # No coordinates anywhere in this district: show a simple list
+        st.warning("Location not available, so distance and map can't be shown. "
+                   "Open 'More options' to type your own latitude and longitude.")
+        found = apply_search(in_district, name_text, pin_text)
+        if found.empty:
+            st.info("No hospitals match your search.")
+        else:
+            st.write("{} hospitals found".format(len(found)))
+            show_table(found[columns], "hospitals_list.csv")
+        return
+
+    # We have a point: measure the distance to every hospital that has coordinates
+    nearby = hospitals.dropna(subset=["latitude", "longitude"]).copy()
+    nearby["distance_km"] = haversine_km(location[0], location[1], nearby["latitude"], nearby["longitude"]).round(1)
+    nearby = nearby[nearby["distance_km"] <= radius].sort_values("distance_km")
+    nearby = apply_search(nearby, name_text, pin_text)
+
+    st.subheader("Nearest hospitals")
+    if nearby.empty:
+        st.info("No hospitals with a known location found within {} km. "
+                "Try a bigger radius (More options) or a different search.".format(radius))
+    else:
+        st.caption("{} hospitals within {} km of {:.4f}, {:.4f}".format(
+            len(nearby), radius, location[0], location[1]))
+        for _, hospital in nearby.head(3).iterrows():       # the 3 nearest, one card each
+            show_hospital_card(hospital)
+        st.map(nearby[["latitude", "longitude"]])
+        with st.expander("Full table ({} hospitals)".format(len(nearby))):
+            show_table(nearby[["name", "distance_km"] + columns[1:]], "nearby_hospitals.csv")
+
+    # Hospitals of this district that have no usable coordinates are still listed
+    no_location = apply_search(in_district[in_district["latitude"].isna()], name_text, pin_text)
+    if len(no_location) > 0:
+        with st.expander("{} hospitals in {} without a map location".format(len(no_location), district)):
+            st.caption("Location not available, so distance and map can't be shown.")
+            st.dataframe(no_location[columns].rename(columns=SHOW_NAMES), hide_index=True)
+
+
+# ---------- Page 3: Request Ambulance ----------
+def show_request():
+    st.header("Request Ambulance")
+    st.warning(DEMO_WARNING)
+    st.caption("Ambulances are Sample data. Distance is straight-line; "
+               "the time assumes {} km/h.".format(AVERAGE_SPEED_KMPH))
+
+    state, district = pick_state_district("req")
+    centre = district_centre(hospitals, state, district)
+    with st.expander("More options", expanded=(centre is None)):
+        location = choose_location(centre, district, "req")
+        place = st.text_input("Landmark (optional)", key="req_place")
+
+    if location is None:
+        st.error("No map location for {}. Open 'More options' and type your latitude and longitude, "
+                 "or call 112 or 108 now.".format(district))
+        return
+    lat, lon = location
+
+    with st.form("request_form"):
+        col1, col2 = st.columns(2)
+        name = col1.text_input("Name")
+        phone = col2.text_input("Phone (10 digits)")
+        amb_type = st.radio("Ambulance", AMBULANCE_TYPES, horizontal=True)
+        col3, col4 = st.columns(2)
+        emergency = col3.selectbox("Emergency", EMERGENCY_TYPES)
+        critical = col4.checkbox("Critical case")
+        submitted = st.form_submit_button("Request ambulance", type="primary")
+
+    if not submitted:
+        return
+
+    # Validate the input (all problems are shown together in one box)
+    errors = []
+    if len(name.strip()) < 2:
+        errors.append("Enter your name.")
+    if not is_valid_phone(phone):
+        errors.append("Enter a valid 10-digit Indian mobile number (starts with 6, 7, 8 or 9).")
+    if errors:
+        st.error("Please fix this:\n\n" + "\n".join("- " + message for message in errors))
+        return
+
+    # Find the nearest available ambulance of the chosen type
+    ambulance, distance = nearest_ambulance(load_ambulances(), amb_type, lat, lon)
+    if ambulance is None:
+        st.error("No {} sample ambulance is available within {} km. "
+                 "In a real emergency call 112 or 108.".format(amb_type, MAX_AMBULANCE_KM))
+        return
+
+    minutes = max(1, round(distance / AVERAGE_SPEED_KMPH * 60))
+    save_request({
+        "request_id": new_request_id(), "time": current_time(), "name": name.strip(),
+        "phone": phone.strip(), "state": state, "district": district,
+        "location": place.strip() if place.strip() else "Not given",
+        "latitude": round(lat, 5), "longitude": round(lon, 5), "ambulance_type": amb_type,
+        "emergency_type": emergency, "critical": critical, "ambulance_id": ambulance["id"],
+        "distance_km": round(distance, 1), "estimated_minutes": minutes,
+    })
+    mark_ambulance_busy(ambulance["id"])
+
+    # One clear result box
+    result = ("**Ambulance {} assigned** ({})\n\n"
+              "Distance: {:.1f} km (straight-line) | Estimated time: {} min | Request saved\n\n"
+              "Demo only: no ambulance is dispatched.").format(ambulance["id"], amb_type, distance, minutes)
+    if critical:
+        result += "\n\n**CRITICAL CASE: do not wait. Call 112 or 108 now.**"
+    st.success(result)
+
+
+# ---------- Page 4: Dashboard ----------
+def show_dashboard():
+    st.header("Dashboard")
+    tab1, tab2, tab3 = st.tabs(["Hospitals", "Ambulances", "Requests"])
+
+    with tab1:
+        st.subheader("Hospitals per district")
+        states = sorted(hospitals["state"].unique())
+        state = st.selectbox("State", states, index=states.index("Maharashtra") if "Maharashtra" in states else 0)
+        per_district = hospitals[hospitals["state"] == state]["district"].value_counts().head(15)
+        st.bar_chart(per_district, horizontal=True)
+        st.caption("Top 15 districts of {}. Counts include hospitals without a map location.".format(state))
+
+        st.subheader("Hospitals per state (top 15)")
+        st.bar_chart(hospitals["state"].value_counts().head(15), horizontal=True)
+
+    with tab2:
+        st.subheader("Sample ambulances by type and status")
+        ambulances = load_ambulances()
+        st.bar_chart(pd.crosstab(ambulances["type"], ambulances["status"]))
+        st.caption("Sample data.")
+
+    with tab3:
+        st.subheader("Ambulance requests by emergency type")
+        requests = load_requests()
+        if requests.empty:
+            st.info("No requests yet. Make one on the Request Ambulance page and it will appear here.")
+        else:
+            st.bar_chart(requests["emergency_type"].value_counts())
+            st.caption("{} request(s) saved in data/requests.csv".format(len(requests)))
+
+
+# ---------- Sidebar navigation ----------
+st.sidebar.title("MedEm")
+page = st.sidebar.radio("Go to", PAGES, key="page")      # the key lets the Home buttons change the page
+
+# Reset button: rebuilds the sample ambulances (same seed, so everything is Available/Busy as at the start)
+if st.sidebar.button("Reset sample ambulances"):
+    create_ambulance_file()
+    st.sidebar.success("Sample ambulances were reset.")
+
+if page == "Home":
+    show_home()
+elif page == "Find Hospitals":
+    show_find_hospitals()
+elif page == "Request Ambulance":
+    show_request()
+else:
+    show_dashboard()

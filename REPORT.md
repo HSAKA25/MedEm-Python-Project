@@ -1,0 +1,195 @@
+# MedEm: A Streamlit Application to Find Nearby Hospitals and Request an Ambulance in India
+
+**Course:** MCA - Python Programming (ESE II)
+**Student:** _<your name, roll number>_
+**Date:** _<date>_
+
+---
+
+## 1. Introduction
+
+In an emergency, people need two things quickly: which hospitals are close, and how to get an ambulance.
+India publishes a National Hospital Directory on data.gov.in, but it is a large raw CSV file
+(30,273 rows, 48 columns) with many blank, "0" and wrong values. **MedEm** cleans this data with pandas
+and presents it in a simple Streamlit web app where a user can search hospitals by state and district,
+see the three nearest ones as cards with a directions link, view them on a map, and place a *demo* ambulance request.
+
+MedEm is a learning project. No ambulance is dispatched, and the ambulance data is sample data generated
+by a script. The app always tells the user to call **112** or **108** in a real emergency.
+
+## 2. Objectives
+
+1. Load and clean a real public dataset with pandas, and report what was removed and why.
+2. Find hospitals near a point using the haversine (straight-line) distance formula.
+3. Handle missing data honestly: show "Not available" instead of inventing values.
+4. Simulate ambulance requests: validate input, pick the nearest available sample ambulance,
+   estimate the time, save the request and mark the ambulance busy.
+5. Show simple charts (dashboard) and build everything with plain Python, Streamlit and CSV files only.
+6. Keep the interface simple: the main action on each page is visible first and optional settings are tucked away.
+
+## 3. Design
+
+### 3.1 Files
+
+| File | Role |
+|---|---|
+| `app.py` | User interface: sidebar navigation and four pages |
+| `utils.py` | Data loading and cleaning, haversine distance, nearest ambulance, saving requests |
+| `generate_ambulances.py` | Creates `data/ambulances.csv` (sample data, fixed seed 42) |
+| `data/hospitals.csv` | National Hospital Directory (input) |
+| `data/ambulances.csv`, `data/requests.csv` | Changing data written by the app |
+
+### 3.2 Data cleaning (`clean_hospitals`)
+
+| Step | Rows |
+|---|---|
+| Rows in original file | 30,273 |
+| Removed: blank hospital name or district | 1 |
+| Removed: duplicate rows (same name, address, district, pincode) | 165 |
+| **Hospitals kept** | **30,107** |
+| Coordinates blank | 12,020 |
+| Coordinates "NA" or "Error" (unreadable) | 7,251 |
+| Coordinates outside India (e.g. points in the USA) | 171 |
+| Coordinates inside India but over 200 km from the district's median point | 622 |
+| **Hospitals with a usable location** | **10,043 (33%)** |
+
+A hospital with a bad coordinate is **not deleted**: only its location is treated as missing, so it still
+appears in the list. Blank and "0" text values (address, pincode, category, care type, telephone) become
+"Not available". Category and care type are filled for only about 7% of hospitals, so they are shown in
+tables but not used as filters or charts.
+
+### 3.3 User-interface design
+
+The interface was simplified so that a stressed user sees the important things first:
+
+| Page | Layout |
+|---|---|
+| **Home** | 112 and 108 call links at the top, then two large buttons (Find Hospital, Request Ambulance) that switch page, then the three metrics, then data-source notes. |
+| **Find Hospitals** | State and district first. Radius slider, name/pincode search and own latitude/longitude are inside an expander called "More options". Result: the 3 nearest hospitals as bordered cards (name, distance, address, "Get directions" link), then the map, then the full table (with CSV download) in an expander. |
+| **Request Ambulance** | State and district, then a short form: Name, Phone, Ambulance (radio), Emergency (selectbox), Critical case (checkbox). Landmark (optional) and own latitude/longitude are inside "More options". Problems are shown in one error box and the result in one success box. |
+| **Dashboard** | Four charts grouped in three tabs: Hospitals, Ambulances, Requests. |
+
+### 3.4 Workflow
+
+```
+ data/hospitals.csv
+        |
+        v
+ clean_hospitals()  -- split "lat, lon", drop bad rows, remove far-off points
+        |
+        v
+ load_hospitals()   -- cached with st.cache_data
+        |
+        +--------------------------+---------------------------+----------------------+
+        v                          v                           v                      v
+   Home page                Find Hospitals             Request Ambulance         Dashboard
+ 112 / 108 links        state + district                state + district          3 tabs:
+ [Find] [Request] ----> "More options": radius,         "More options": landmark,  Hospitals,
+   buttons switch       search, own lat/lon             own lat/lon                Ambulances,
+   the page             -> haversine distance           -> short form              Requests
+ metrics                -> 3 nearest cards (+ Google          |
+                           Maps link) -> map             validate name / phone
+                        -> full table (expander)              |
+                                                              v
+                                          nearest "Available" ambulance of chosen type
+                                          (haversine, max 100 km)  -> distance + time (40 km/h)
+                                                              |
+                                          +-------------------+--------------------+
+                                          v                                        v
+                                data/requests.csv (append)         data/ambulances.csv (status = Busy)
+                                                              |
+                                                              v
+                                                 one success box with the result
+```
+
+The sidebar button **Reset sample ambulances** re-runs the ambulance generator so the demo can be repeated.
+
+### 3.5 Handling missing locations
+
+- If a district has hospital coordinates, its default point is the **median** latitude/longitude of those hospitals.
+  The user may type their own latitude/longitude instead (More options).
+- If a district has no coordinates, Find Hospitals shows a plain list (name, address, pincode) with name and pincode
+  search and the message *"Location not available, so distance and map can't be shown."*
+  The "More options" expander opens automatically so the user can type latitude/longitude.
+  Request Ambulance works only if the user types latitude/longitude; otherwise it shows a message with 112 and 108.
+
+## 4. Streamlit and library components used
+
+| Component | Where it is used |
+|---|---|
+| `st.set_page_config`, `st.title`, `st.header`, `st.subheader`, `st.markdown`, `st.caption`, `st.text` | Page text; helplines as `tel:` links; hospital cards |
+| `st.sidebar`, `st.radio` (with `key="page"`) | Page navigation |
+| `st.button` (with `on_click`, `type="primary"`, `width="stretch"`) | Large Home buttons; Reset sample ambulances |
+| `st.session_state` | Lets the Home buttons change the selected page |
+| `st.selectbox` | State, district, emergency type |
+| `st.checkbox`, `st.number_input` | Critical case, own latitude/longitude |
+| `st.text_input` | Name, phone, landmark, hospital-name and pincode search |
+| `st.slider` | Search radius |
+| `st.radio` | Ambulance type |
+| `st.form`, `st.form_submit_button` | Ambulance request form |
+| `st.container(border=True)` | Hospital cards |
+| `st.expander` | "More options", full table, cleaning report |
+| `st.tabs` | Dashboard groups |
+| `st.columns`, `st.divider` | Layout |
+| `st.metric` | Home statistics |
+| `st.map` | Hospitals on a map |
+| `st.dataframe`, `st.table` | Result tables, cleaning report |
+| `st.download_button` | Download results as CSV |
+| `st.bar_chart` | Four dashboard charts |
+| `st.success`, `st.info`, `st.warning`, `st.error` | Result box, messages, validation |
+| `st.cache_data` | Cache the cleaned hospital data (not ambulances or requests) |
+| pandas, numpy | Cleaning, filtering, grouping, haversine maths |
+
+## 5. Testing
+
+The app was tested with Streamlit's `AppTest` tool (72 checks, all passing), run on a copy of the project so the
+real data files were not touched. Cases covered: every page opens without error; Home buttons switch pages;
+three hospital cards with a directions link; a state with no coordinates; name and pincode searches with no
+result; manual coordinates inside a no-coordinate district; coordinates outside India; empty and invalid form
+input; a valid request (saved, ambulance marked busy); a critical request; no ambulance available; the dashboard
+with and without requests; the reset button restoring the original ambulance file.
+
+## 6. Limitations
+
+1. **Only 33% of hospitals have a usable location.** Uttar Pradesh, Tamil Nadu, Rajasthan, Punjab, Telangana,
+   West Bengal, Odisha, Uttarakhand and some smaller states have none, so cards, distance and map are unavailable there.
+2. Distances are **straight-line**. Real road distance and travel time are longer. The "Get directions" link opens
+   Google Maps in the browser, which calculates the real route itself; MedEm does not call any Google service.
+3. The time estimate uses one **assumed speed (40 km/h)**; there is no traffic or route information.
+4. **Ambulances are sample data.** Nothing is dispatched and no real operator is contacted. Sample ambulances exist
+   only around districts that have located hospitals, so in some places few or no ambulances of a given type are
+   within the 100 km search limit.
+5. The "India" check is a **rough rectangle**, so a point in a neighbouring country near the border could pass it.
+6. The 200 km rule assumes the district median is correct. In districts with very few located hospitals it can
+   remove good points (six small districts have more than half of their points flagged).
+7. Category, care type, phone numbers, beds and emergency-service columns are mostly empty in the source data,
+   so the app cannot filter on them or claim a hospital has an emergency unit.
+8. The source has a few naming errors (for example one row has a district name in the State column) which were left unchanged.
+9. CSV files are not safe for many users at once. Phone numbers in `requests.csv` are stored as plain text.
+10. The cleaned data is cached; if `hospitals.csv` is replaced, the server must be restarted.
+11. The app needs Streamlit 1.50 or newer (for `width="stretch"` buttons and bordered containers).
+
+## 7. Future scope
+
+A real ambulance/booking API, GPS location from the browser, road-distance routing, a database instead of CSV,
+and geocoding of addresses/pincodes to recover the missing hospital locations.
+
+## 8. Screenshots
+
+_Insert screenshots here (run the app, then take one image per page)._
+
+| Page | Screenshot |
+|---|---|
+| Home (links, two buttons, metrics) | _[screenshot placeholder]_ |
+| Find Hospitals (cards and map) | _[screenshot placeholder]_ |
+| Find Hospitals ("More options" open) | _[screenshot placeholder]_ |
+| Find Hospitals (state without coordinates) | _[screenshot placeholder]_ |
+| Request Ambulance (form and validation error) | _[screenshot placeholder]_ |
+| Request Ambulance (result box) | _[screenshot placeholder]_ |
+| Dashboard (tabs) | _[screenshot placeholder]_ |
+
+## 9. References
+
+- National Hospital Directory, data.gov.in (Open Government Data Platform India).
+- Streamlit documentation: <https://docs.streamlit.io>
+- pandas documentation: <https://pandas.pydata.org/docs>

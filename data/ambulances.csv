@@ -1,0 +1,1357 @@
+id,type,district,state,latitude,longitude,status
+AMB-0001,Basic,South Andaman,Andaman and Nicobar Islands,11.62735,92.68438,Available
+AMB-0002,Advanced,South Andaman,Andaman and Nicobar Islands,11.68906,92.67075,Available
+AMB-0003,Basic,South Andaman,Andaman and Nicobar Islands,11.62171,92.71259,Available
+AMB-0004,Advanced,Anantapur,Andhra Pradesh,14.69568,77.59254,Available
+AMB-0005,Basic,Anantapur,Andhra Pradesh,14.71247,77.62647,Available
+AMB-0006,Basic,Anantapur,Andhra Pradesh,14.65333,77.57212,Busy
+AMB-0007,Basic,Anantapur,Andhra Pradesh,14.66354,77.58649,Available
+AMB-0008,Patient Transport,Chittoor,Andhra Pradesh,13.65173,79.42068,Busy
+AMB-0009,Basic,Chittoor,Andhra Pradesh,13.63396,79.44999,Available
+AMB-0010,Patient Transport,Chittoor,Andhra Pradesh,13.63649,79.43751,Available
+AMB-0011,Basic,Chittoor,Andhra Pradesh,13.60769,79.37503,Available
+AMB-0012,Basic,Chittoor,Andhra Pradesh,13.60655,79.43062,Available
+AMB-0013,Basic,East Godavari,Andhra Pradesh,17.01756,82.01748,Available
+AMB-0014,Basic,East Godavari,Andhra Pradesh,17.01404,82.00071,Available
+AMB-0015,Basic,East Godavari,Andhra Pradesh,16.97753,82.03984,Available
+AMB-0016,Basic,East Godavari,Andhra Pradesh,16.98297,82.02413,Available
+AMB-0017,Patient Transport,East Godavari,Andhra Pradesh,17.03104,81.98741,Available
+AMB-0018,Basic,Guntur,Andhra Pradesh,16.2988,80.48468,Available
+AMB-0019,Basic,Guntur,Andhra Pradesh,16.26284,80.47071,Available
+AMB-0020,Advanced,Guntur,Andhra Pradesh,16.29172,80.45456,Available
+AMB-0021,Patient Transport,Guntur,Andhra Pradesh,16.26271,80.44556,Busy
+AMB-0022,Patient Transport,Guntur,Andhra Pradesh,16.26416,80.41221,Available
+AMB-0023,Basic,Hyderabad,Andhra Pradesh,17.42533,78.4698,Available
+AMB-0024,Advanced,Hyderabad,Andhra Pradesh,17.45998,78.49103,Available
+AMB-0025,Patient Transport,Hyderabad,Andhra Pradesh,17.44083,78.49986,Available
+AMB-0026,Basic,Krishna,Andhra Pradesh,16.50155,80.6934,Busy
+AMB-0027,Basic,Krishna,Andhra Pradesh,16.50623,80.61588,Busy
+AMB-0028,Patient Transport,Krishna,Andhra Pradesh,16.48602,80.66191,Available
+AMB-0029,Basic,Krishna,Andhra Pradesh,16.53243,80.65195,Busy
+AMB-0030,Advanced,Krishna,Andhra Pradesh,16.45623,80.63043,Available
+AMB-0031,Patient Transport,Kurnool,Andhra Pradesh,15.86045,78.03239,Available
+AMB-0032,Patient Transport,Kurnool,Andhra Pradesh,15.87198,78.01021,Available
+AMB-0033,Basic,Kurnool,Andhra Pradesh,15.85334,78.07822,Available
+AMB-0034,Basic,Kurnool,Andhra Pradesh,15.83226,78.02815,Busy
+AMB-0035,Basic,Kurnool,Andhra Pradesh,15.79846,78.05557,Available
+AMB-0036,Advanced,Prakasam,Andhra Pradesh,15.50117,80.06102,Available
+AMB-0037,Patient Transport,Prakasam,Andhra Pradesh,15.50642,80.01865,Available
+AMB-0038,Basic,Prakasam,Andhra Pradesh,15.51666,80.0527,Available
+AMB-0039,Advanced,Prakasam,Andhra Pradesh,15.46716,80.0006,Available
+AMB-0040,Basic,SPSR Nellore,Andhra Pradesh,14.4164,80.00335,Available
+AMB-0041,Basic,SPSR Nellore,Andhra Pradesh,14.48615,79.99356,Available
+AMB-0042,Advanced,SPSR Nellore,Andhra Pradesh,14.47335,79.9555,Available
+AMB-0043,Basic,SPSR Nellore,Andhra Pradesh,14.43496,79.98316,Available
+AMB-0044,Advanced,SPSR Nellore,Andhra Pradesh,14.49102,79.9463,Available
+AMB-0045,Patient Transport,Srikakulam,Andhra Pradesh,18.2579,83.86594,Available
+AMB-0046,Basic,Srikakulam,Andhra Pradesh,18.26532,83.89304,Busy
+AMB-0047,Basic,Srikakulam,Andhra Pradesh,18.32778,83.93238,Available
+AMB-0048,Advanced,Srikakulam,Andhra Pradesh,18.30103,83.84826,Available
+AMB-0049,Advanced,Srikakulam,Andhra Pradesh,18.27061,83.88742,Available
+AMB-0050,Patient Transport,Visakhapatnam,Andhra Pradesh,17.67715,83.25165,Available
+AMB-0051,Patient Transport,Visakhapatnam,Andhra Pradesh,17.7392,83.27996,Available
+AMB-0052,Advanced,Visakhapatnam,Andhra Pradesh,17.73902,83.31762,Available
+AMB-0053,Basic,Visakhapatnam,Andhra Pradesh,17.68246,83.25728,Available
+AMB-0054,Basic,Visakhapatnam,Andhra Pradesh,17.69205,83.25645,Available
+AMB-0055,Patient Transport,Visakhapatnam,Andhra Pradesh,17.7138,83.25712,Available
+AMB-0056,Basic,Vizianagaram,Andhra Pradesh,18.10059,83.43511,Available
+AMB-0057,Patient Transport,Vizianagaram,Andhra Pradesh,18.15076,83.40682,Available
+AMB-0058,Basic,Vizianagaram,Andhra Pradesh,18.15953,83.40545,Available
+AMB-0059,Basic,Vizianagaram,Andhra Pradesh,18.16076,83.38035,Available
+AMB-0060,Advanced,West Godavari,Andhra Pradesh,16.73362,81.50286,Busy
+AMB-0061,Basic,West Godavari,Andhra Pradesh,16.74945,81.57109,Busy
+AMB-0062,Basic,West Godavari,Andhra Pradesh,16.72494,81.49776,Busy
+AMB-0063,Patient Transport,West Godavari,Andhra Pradesh,16.79155,81.50819,Available
+AMB-0064,Advanced,Y.S.R.,Andhra Pradesh,14.79791,78.56856,Available
+AMB-0065,Patient Transport,Y.S.R.,Andhra Pradesh,14.72912,78.5695,Busy
+AMB-0066,Basic,Y.S.R.,Andhra Pradesh,14.71073,78.51386,Available
+AMB-0067,Basic,Y.S.R.,Andhra Pradesh,14.75967,78.57492,Available
+AMB-0068,Advanced,Y.S.R.,Andhra Pradesh,14.72558,78.55201,Busy
+AMB-0069,Basic,East Siang,Arunachal Pradesh,28.10206,95.12087,Available
+AMB-0070,Advanced,East Siang,Arunachal Pradesh,28.12342,95.1194,Available
+AMB-0071,Advanced,East Siang,Arunachal Pradesh,28.10247,95.09417,Available
+AMB-0072,Advanced,Lower Subansiri,Arunachal Pradesh,27.10371,93.60265,Available
+AMB-0073,Basic,Lower Subansiri,Arunachal Pradesh,27.05108,93.6343,Busy
+AMB-0074,Patient Transport,Lower Subansiri,Arunachal Pradesh,27.11014,93.56541,Available
+AMB-0075,Basic,Lower Subansiri,Arunachal Pradesh,27.09826,93.63281,Available
+AMB-0076,Patient Transport,Papum Pare,Arunachal Pradesh,27.14558,93.66915,Busy
+AMB-0077,Basic,Papum Pare,Arunachal Pradesh,27.16313,93.67084,Busy
+AMB-0078,Advanced,Papum Pare,Arunachal Pradesh,27.16307,93.71989,Available
+AMB-0079,Basic,Papum Pare,Arunachal Pradesh,27.13782,93.72303,Available
+AMB-0080,Patient Transport,Upper Subansiri,Arunachal Pradesh,27.75905,94.36762,Available
+AMB-0081,Basic,Upper Subansiri,Arunachal Pradesh,27.81634,94.30872,Available
+AMB-0082,Basic,Upper Subansiri,Arunachal Pradesh,27.76963,94.3724,Busy
+AMB-0083,Basic,Barpeta,Assam,26.41412,90.99744,Busy
+AMB-0084,Basic,Barpeta,Assam,26.36594,91.01719,Available
+AMB-0085,Advanced,Barpeta,Assam,26.46154,90.93332,Available
+AMB-0086,Basic,Barpeta,Assam,26.44183,90.97313,Busy
+AMB-0087,Basic,Barpeta,Assam,26.45313,90.9485,Available
+AMB-0088,Basic,Bongaigaon,Assam,26.52738,90.55833,Available
+AMB-0089,Advanced,Bongaigaon,Assam,26.50188,90.5409,Available
+AMB-0090,Advanced,Bongaigaon,Assam,26.46784,90.53587,Busy
+AMB-0091,Advanced,Bongaigaon,Assam,26.46485,90.53541,Available
+AMB-0092,Basic,Bongaigaon,Assam,26.46439,90.51721,Available
+AMB-0093,Patient Transport,Bongaigaon,Assam,26.50255,90.59476,Available
+AMB-0094,Basic,Cachar,Assam,24.81887,92.77455,Available
+AMB-0095,Advanced,Cachar,Assam,24.79617,92.77639,Available
+AMB-0096,Advanced,Cachar,Assam,24.78662,92.82354,Busy
+AMB-0097,Advanced,Cachar,Assam,24.80138,92.77254,Available
+AMB-0098,Advanced,Cachar,Assam,24.74484,92.83937,Available
+AMB-0099,Basic,Darrang,Assam,26.40597,91.98777,Available
+AMB-0100,Basic,Darrang,Assam,26.47103,91.99261,Available
+AMB-0101,Advanced,Darrang,Assam,26.4055,92.05496,Available
+AMB-0102,Basic,Darrang,Assam,26.45166,91.98588,Busy
+AMB-0103,Advanced,Darrang,Assam,26.39671,92.02784,Available
+AMB-0104,Basic,Dhubri,Assam,23.51522,90.82151,Available
+AMB-0105,Patient Transport,Dhubri,Assam,23.55706,90.83546,Available
+AMB-0106,Patient Transport,Dhubri,Assam,23.57944,90.79794,Available
+AMB-0107,Advanced,Dhubri,Assam,23.57336,90.79146,Busy
+AMB-0108,Advanced,Dhubri,Assam,23.53777,90.76259,Available
+AMB-0109,Advanced,Dhubri,Assam,23.56688,90.7888,Available
+AMB-0110,Basic,Dibrugarh,Assam,27.49419,94.88541,Available
+AMB-0111,Patient Transport,Dibrugarh,Assam,27.43089,94.87705,Available
+AMB-0112,Basic,Dibrugarh,Assam,27.44423,94.90345,Available
+AMB-0113,Basic,Dibrugarh,Assam,27.42906,94.94525,Available
+AMB-0114,Advanced,Dibrugarh,Assam,27.51744,94.86392,Busy
+AMB-0115,Basic,Goalpara,Assam,26.22014,90.60271,Available
+AMB-0116,Patient Transport,Goalpara,Assam,26.20944,90.62667,Available
+AMB-0117,Advanced,Goalpara,Assam,26.21565,90.62167,Available
+AMB-0118,Basic,Goalpara,Assam,26.16475,90.63974,Busy
+AMB-0119,Advanced,Goalpara,Assam,26.20992,90.6648,Busy
+AMB-0120,Advanced,Goalpara,Assam,26.21656,90.63204,Available
+AMB-0121,Advanced,Golaghat,Assam,26.48742,93.95851,Available
+AMB-0122,Basic,Golaghat,Assam,26.49502,93.94502,Busy
+AMB-0123,Basic,Golaghat,Assam,26.54905,93.99553,Available
+AMB-0124,Basic,Jorhat,Assam,26.77142,94.15779,Busy
+AMB-0125,Basic,Jorhat,Assam,26.70338,94.24831,Available
+AMB-0126,Basic,Jorhat,Assam,26.72125,94.23651,Available
+AMB-0127,Basic,Kamrup,Assam,26.16163,91.76459,Available
+AMB-0128,Advanced,Kamrup,Assam,26.17137,91.72497,Available
+AMB-0129,Advanced,Kamrup,Assam,26.10614,91.79012,Busy
+AMB-0130,Basic,Kamrup,Assam,26.09725,91.73939,Available
+AMB-0131,Basic,Kokrajhar,Assam,26.57784,90.21139,Available
+AMB-0132,Advanced,Kokrajhar,Assam,26.51653,90.28104,Busy
+AMB-0133,Advanced,Kokrajhar,Assam,26.51844,90.30217,Busy
+AMB-0134,Basic,Kokrajhar,Assam,26.54918,90.24085,Available
+AMB-0135,Basic,Kokrajhar,Assam,26.59129,90.28602,Available
+AMB-0136,Patient Transport,Kokrajhar,Assam,26.5699,90.28666,Available
+AMB-0137,Basic,Lakhimpur,Assam,27.95125,80.79745,Available
+AMB-0138,Patient Transport,Lakhimpur,Assam,27.97654,80.77889,Busy
+AMB-0139,Advanced,Lakhimpur,Assam,27.93131,80.75695,Busy
+AMB-0140,Basic,Lakhimpur,Assam,27.94416,80.80745,Available
+AMB-0141,Advanced,Lakhimpur,Assam,27.93272,80.78183,Available
+AMB-0142,Basic,Lakhimpur,Assam,27.93456,80.75824,Available
+AMB-0143,Advanced,Nagaon,Assam,26.34592,92.6501,Available
+AMB-0144,Basic,Nagaon,Assam,26.34978,92.65503,Available
+AMB-0145,Advanced,Nagaon,Assam,26.33908,92.63272,Available
+AMB-0146,Basic,Nagaon,Assam,26.31859,92.69739,Available
+AMB-0147,Advanced,Nagaon,Assam,26.32863,92.73066,Available
+AMB-0148,Advanced,Nalbari,Assam,26.42171,91.41619,Available
+AMB-0149,Basic,Nalbari,Assam,26.40657,91.44464,Busy
+AMB-0150,Basic,Nalbari,Assam,26.41626,91.43947,Available
+AMB-0151,Patient Transport,Nalbari,Assam,26.44708,91.41935,Available
+AMB-0152,Basic,Nalbari,Assam,26.41737,91.409,Available
+AMB-0153,Basic,Sivasagar,Assam,27.03004,94.64779,Available
+AMB-0154,Basic,Sivasagar,Assam,27.01946,94.64154,Busy
+AMB-0155,Advanced,Sivasagar,Assam,26.97955,94.6365,Available
+AMB-0156,Basic,Sivasagar,Assam,27.02672,94.64023,Busy
+AMB-0157,Basic,Sonitpur,Assam,26.66452,92.80267,Available
+AMB-0158,Patient Transport,Sonitpur,Assam,26.70173,92.74254,Available
+AMB-0159,Advanced,Sonitpur,Assam,26.64843,92.79364,Available
+AMB-0160,Advanced,Sonitpur,Assam,26.64485,92.82488,Available
+AMB-0161,Advanced,Sonitpur,Assam,26.6497,92.79089,Available
+AMB-0162,Patient Transport,Sonitpur,Assam,26.61674,92.8103,Available
+AMB-0163,Advanced,Tinsukia,Assam,27.44532,95.33647,Available
+AMB-0164,Basic,Tinsukia,Assam,27.47467,95.37847,Available
+AMB-0165,Basic,Tinsukia,Assam,27.50031,95.38939,Available
+AMB-0166,Advanced,Tinsukia,Assam,27.52201,95.39788,Available
+AMB-0167,Advanced,Tinsukia,Assam,27.52299,95.36161,Available
+AMB-0168,Patient Transport,Araria,Bihar,26.33194,87.22375,Available
+AMB-0169,Basic,Araria,Bihar,26.32417,87.27353,Available
+AMB-0170,Basic,Araria,Bihar,26.31814,87.28659,Busy
+AMB-0171,Advanced,Araria,Bihar,26.29865,87.22466,Available
+AMB-0172,Advanced,Arwal,Bihar,25.23734,84.59658,Available
+AMB-0173,Advanced,Arwal,Bihar,25.26302,84.6527,Available
+AMB-0174,Advanced,Arwal,Bihar,25.25911,84.65161,Busy
+AMB-0175,Basic,Arwal,Bihar,25.22886,84.63821,Available
+AMB-0176,Patient Transport,Arwal,Bihar,25.22055,84.67541,Busy
+AMB-0177,Basic,Arwal,Bihar,25.2178,84.62609,Available
+AMB-0178,Basic,Aurangabad,Bihar,19.89553,75.32214,Busy
+AMB-0179,Patient Transport,Aurangabad,Bihar,19.88117,75.3388,Available
+AMB-0180,Basic,Aurangabad,Bihar,19.92318,75.33373,Available
+AMB-0181,Patient Transport,Aurangabad,Bihar,19.89193,75.34757,Available
+AMB-0182,Advanced,Banka,Bihar,24.89947,86.97529,Available
+AMB-0183,Basic,Banka,Bihar,24.86392,86.93855,Available
+AMB-0184,Patient Transport,Banka,Bihar,24.88568,86.92833,Available
+AMB-0185,Advanced,Banka,Bihar,24.90819,86.95652,Available
+AMB-0186,Basic,Begusarai,Bihar,25.4623,86.1892,Available
+AMB-0187,Basic,Begusarai,Bihar,25.44629,86.14774,Available
+AMB-0188,Advanced,Begusarai,Bihar,25.39042,86.18138,Busy
+AMB-0189,Basic,Begusarai,Bihar,25.4182,86.13626,Busy
+AMB-0190,Advanced,Begusarai,Bihar,25.45101,86.18431,Available
+AMB-0191,Advanced,Begusarai,Bihar,25.40457,86.19133,Available
+AMB-0192,Basic,Bhagalpur,Bihar,25.22129,87.00113,Busy
+AMB-0193,Basic,Bhagalpur,Bihar,25.20629,86.99629,Available
+AMB-0194,Advanced,Bhagalpur,Bihar,25.24577,86.98797,Available
+AMB-0195,Patient Transport,Bhojpur,Bihar,25.52992,84.64863,Busy
+AMB-0196,Basic,Bhojpur,Bihar,25.53786,84.65763,Busy
+AMB-0197,Basic,Bhojpur,Bihar,25.60489,84.68957,Available
+AMB-0198,Basic,Bhojpur,Bihar,25.60253,84.62296,Busy
+AMB-0199,Patient Transport,Buxar,Bihar,25.60213,83.97178,Available
+AMB-0200,Basic,Buxar,Bihar,25.58695,83.96875,Available
+AMB-0201,Basic,Buxar,Bihar,25.56166,84.02467,Available
+AMB-0202,Advanced,Buxar,Bihar,25.57969,84.01292,Busy
+AMB-0203,Patient Transport,Buxar,Bihar,25.55271,83.95941,Available
+AMB-0204,Patient Transport,Darbhanga,Bihar,26.07295,85.85919,Available
+AMB-0205,Patient Transport,Darbhanga,Bihar,26.1691,85.92702,Available
+AMB-0206,Basic,Darbhanga,Bihar,26.13273,85.9396,Available
+AMB-0207,Advanced,Darbhanga,Bihar,26.1597,85.85694,Busy
+AMB-0208,Basic,Darbhanga,Bihar,26.10684,85.8669,Available
+AMB-0209,Advanced,Darbhanga,Bihar,26.14861,85.86934,Available
+AMB-0210,Advanced,East Champaran,Bihar,26.62105,84.95018,Available
+AMB-0211,Basic,East Champaran,Bihar,26.62236,84.88443,Available
+AMB-0212,Patient Transport,East Champaran,Bihar,26.68708,84.92665,Available
+AMB-0213,Basic,East Champaran,Bihar,26.63152,84.91765,Available
+AMB-0214,Basic,East Champaran,Bihar,26.62197,84.94342,Available
+AMB-0215,Basic,East Champaran,Bihar,26.64528,84.88261,Available
+AMB-0216,Patient Transport,Gaya,Bihar,24.76209,85.03516,Available
+AMB-0217,Basic,Gaya,Bihar,24.78916,85.00594,Available
+AMB-0218,Basic,Gaya,Bihar,24.79321,84.98703,Busy
+AMB-0219,Basic,Gaya,Bihar,24.81245,84.99807,Available
+AMB-0220,Advanced,Gaya,Bihar,24.79466,85.00514,Available
+AMB-0221,Advanced,Gopalganj,Bihar,26.4989,84.45336,Available
+AMB-0222,Basic,Gopalganj,Bihar,26.46652,84.46196,Available
+AMB-0223,Basic,Gopalganj,Bihar,26.48331,84.40629,Available
+AMB-0224,Advanced,Gopalganj,Bihar,26.50571,84.44181,Busy
+AMB-0225,Basic,Jamui,Bihar,16.54493,80.61568,Busy
+AMB-0226,Advanced,Jamui,Bihar,16.49633,80.57901,Busy
+AMB-0227,Basic,Jamui,Bihar,16.55911,80.65351,Available
+AMB-0228,Patient Transport,Jamui,Bihar,16.55918,80.64795,Available
+AMB-0229,Basic,Jehanabad,Bihar,25.22116,85.13693,Available
+AMB-0230,Advanced,Jehanabad,Bihar,25.22596,85.1737,Busy
+AMB-0231,Basic,Jehanabad,Bihar,25.19089,85.09396,Busy
+AMB-0232,Advanced,Jehanabad,Bihar,25.25903,85.11359,Available
+AMB-0233,Patient Transport,Jehanabad,Bihar,25.25844,85.12167,Available
+AMB-0234,Basic,Jehanabad,Bihar,25.26213,85.12189,Available
+AMB-0235,Basic,Kaimur (Bhabua),Bihar,25.04638,83.59444,Available
+AMB-0236,Patient Transport,Kaimur (Bhabua),Bihar,25.06227,83.60959,Available
+AMB-0237,Advanced,Kaimur (Bhabua),Bihar,25.08116,83.62107,Busy
+AMB-0238,Patient Transport,Katihar,Bihar,25.53002,87.59089,Available
+AMB-0239,Basic,Katihar,Bihar,25.52566,87.55813,Busy
+AMB-0240,Basic,Katihar,Bihar,25.59222,87.58634,Available
+AMB-0241,Basic,Katihar,Bihar,25.59887,87.61676,Busy
+AMB-0242,Basic,Katihar,Bihar,25.52326,87.58581,Busy
+AMB-0243,Basic,Katihar,Bihar,25.5354,87.62074,Busy
+AMB-0244,Basic,Khagaria,Bihar,25.53254,86.45314,Available
+AMB-0245,Patient Transport,Khagaria,Bihar,25.48888,86.44718,Busy
+AMB-0246,Basic,Khagaria,Bihar,25.54186,86.44689,Available
+AMB-0247,Basic,Khagaria,Bihar,25.47347,86.49853,Available
+AMB-0248,Basic,Kishanganj,Bihar,26.31168,87.44774,Available
+AMB-0249,Basic,Kishanganj,Bihar,26.24551,87.43096,Available
+AMB-0250,Basic,Kishanganj,Bihar,26.27767,87.42506,Available
+AMB-0251,Advanced,Madhepura,Bihar,25.97323,86.74531,Busy
+AMB-0252,Patient Transport,Madhepura,Bihar,25.93084,86.78678,Busy
+AMB-0253,Basic,Madhepura,Bihar,25.92659,86.78114,Available
+AMB-0254,Basic,Madhepura,Bihar,25.96966,86.74832,Available
+AMB-0255,Advanced,Madhepura,Bihar,25.88526,86.76848,Available
+AMB-0256,Advanced,Madhepura,Bihar,25.91121,86.84044,Available
+AMB-0257,Advanced,Madhubani,Bihar,26.35399,86.10086,Available
+AMB-0258,Advanced,Madhubani,Bihar,26.39874,86.07668,Busy
+AMB-0259,Basic,Madhubani,Bihar,26.39978,86.06293,Busy
+AMB-0260,Basic,Madhubani,Bihar,26.38393,86.0528,Available
+AMB-0261,Basic,Madhubani,Bihar,26.40633,86.09023,Available
+AMB-0262,Basic,Madhubani,Bihar,26.3195,86.06474,Available
+AMB-0263,Patient Transport,Munger,Bihar,25.31835,86.49926,Available
+AMB-0264,Basic,Munger,Bihar,25.27494,86.47597,Available
+AMB-0265,Advanced,Munger,Bihar,25.34953,86.51272,Busy
+AMB-0266,Advanced,Munger,Bihar,25.29788,86.4984,Available
+AMB-0267,Advanced,Munger,Bihar,25.28514,86.45143,Busy
+AMB-0268,Basic,Muzaffarpur,Bihar,26.10254,85.34728,Available
+AMB-0269,Advanced,Muzaffarpur,Bihar,26.15143,85.38684,Available
+AMB-0270,Advanced,Muzaffarpur,Bihar,26.13558,85.39045,Available
+AMB-0271,Basic,Muzaffarpur,Bihar,26.10201,85.40091,Busy
+AMB-0272,Basic,Muzaffarpur,Bihar,26.09282,85.33899,Available
+AMB-0273,Basic,Nalanda,Bihar,25.21153,85.46396,Available
+AMB-0274,Basic,Nalanda,Bihar,25.1902,85.49498,Available
+AMB-0275,Advanced,Nalanda,Bihar,25.2259,85.51765,Available
+AMB-0276,Basic,Nawada,Bihar,24.91501,85.43949,Available
+AMB-0277,Basic,Nawada,Bihar,24.88197,85.49522,Available
+AMB-0278,Basic,Nawada,Bihar,24.8908,85.46903,Available
+AMB-0279,Advanced,Patna,Bihar,25.58012,85.12101,Busy
+AMB-0280,Basic,Patna,Bihar,25.56973,85.19349,Busy
+AMB-0281,Advanced,Patna,Bihar,25.57823,85.11096,Available
+AMB-0282,Basic,Patna,Bihar,25.5622,85.15222,Available
+AMB-0283,Advanced,Patna,Bihar,25.61609,85.13437,Available
+AMB-0284,Advanced,Patna,Bihar,25.5929,85.14493,Available
+AMB-0285,Advanced,Purnia,Bihar,25.78448,87.4962,Available
+AMB-0286,Basic,Purnia,Bihar,25.72922,87.45773,Busy
+AMB-0287,Advanced,Purnia,Bihar,25.81034,87.51723,Available
+AMB-0288,Patient Transport,Purnia,Bihar,25.75147,87.48414,Available
+AMB-0289,Basic,Purnia,Bihar,25.75817,87.45921,Available
+AMB-0290,Basic,Rohtas,Bihar,24.95725,84.14203,Available
+AMB-0291,Advanced,Rohtas,Bihar,24.92903,84.18479,Available
+AMB-0292,Basic,Rohtas,Bihar,24.9042,84.11456,Available
+AMB-0293,Basic,Rohtas,Bihar,24.96984,84.0965,Busy
+AMB-0294,Basic,Saharsa,Bihar,25.8838,86.59092,Available
+AMB-0295,Patient Transport,Saharsa,Bihar,25.89173,86.63162,Available
+AMB-0296,Patient Transport,Saharsa,Bihar,25.85904,86.57695,Available
+AMB-0297,Advanced,Saharsa,Bihar,25.90706,86.59211,Available
+AMB-0298,Basic,Saharsa,Bihar,25.8736,86.53673,Available
+AMB-0299,Basic,Saharsa,Bihar,25.8919,86.63071,Available
+AMB-0300,Basic,Samastipur,Bihar,25.86128,85.80732,Busy
+AMB-0301,Basic,Samastipur,Bihar,25.88683,85.79333,Available
+AMB-0302,Basic,Samastipur,Bihar,25.82093,85.73433,Available
+AMB-0303,Patient Transport,Samastipur,Bihar,25.84019,85.79957,Available
+AMB-0304,Basic,Samastipur,Bihar,25.83062,85.77192,Available
+AMB-0305,Advanced,Samastipur,Bihar,25.82172,85.76543,Available
+AMB-0306,Advanced,Saran,Bihar,25.79745,84.70513,Available
+AMB-0307,Basic,Saran,Bihar,25.76253,84.75568,Available
+AMB-0308,Basic,Saran,Bihar,25.81472,84.79633,Available
+AMB-0309,Basic,Saran,Bihar,25.73772,84.76625,Busy
+AMB-0310,Basic,Saran,Bihar,25.79517,84.7661,Available
+AMB-0311,Advanced,Saran,Bihar,25.73804,84.75578,Available
+AMB-0312,Patient Transport,Sheikhpura,Bihar,25.23778,85.76474,Available
+AMB-0313,Advanced,Sheikhpura,Bihar,25.22341,85.74645,Available
+AMB-0314,Basic,Sheikhpura,Bihar,25.20703,85.69987,Available
+AMB-0315,Patient Transport,Sheikhpura,Bihar,25.21939,85.7045,Available
+AMB-0316,Basic,Sheikhpura,Bihar,25.25521,85.69196,Busy
+AMB-0317,Advanced,Sitamarhi,Bihar,26.62834,85.52723,Available
+AMB-0318,Basic,Sitamarhi,Bihar,26.55879,85.53471,Available
+AMB-0319,Patient Transport,Sitamarhi,Bihar,26.61282,85.46979,Available
+AMB-0320,Patient Transport,Siwan,Bihar,26.23764,84.38807,Busy
+AMB-0321,Basic,Siwan,Bihar,26.20049,84.40939,Busy
+AMB-0322,Patient Transport,Siwan,Bihar,26.19598,84.38067,Available
+AMB-0323,Basic,Siwan,Bihar,26.25352,84.39065,Available
+AMB-0324,Patient Transport,Supaul,Bihar,26.15802,86.64084,Available
+AMB-0325,Basic,Supaul,Bihar,26.14045,86.64812,Available
+AMB-0326,Basic,Supaul,Bihar,26.16093,86.64583,Available
+AMB-0327,Advanced,Supaul,Bihar,26.10361,86.65124,Available
+AMB-0328,Basic,Supaul,Bihar,26.17098,86.58291,Available
+AMB-0329,Basic,Supaul,Bihar,26.079,86.56604,Available
+AMB-0330,Basic,Vaishali,Bihar,27.64583,76.42081,Available
+AMB-0331,Basic,Vaishali,Bihar,27.70914,76.43188,Available
+AMB-0332,Basic,Vaishali,Bihar,27.72941,76.4456,Busy
+AMB-0333,Advanced,Vaishali,Bihar,27.68458,76.45989,Busy
+AMB-0334,Basic,West Champaran,Bihar,26.8363,84.52186,Available
+AMB-0335,Advanced,West Champaran,Bihar,26.76392,84.49579,Available
+AMB-0336,Basic,West Champaran,Bihar,26.79479,84.54637,Available
+AMB-0337,Patient Transport,Chandigarh,Chandigarh,30.72615,76.76972,Available
+AMB-0338,Advanced,Chandigarh,Chandigarh,30.74802,76.74524,Available
+AMB-0339,Basic,Chandigarh,Chandigarh,30.73323,76.73485,Available
+AMB-0340,Basic,Bastar,Chhattisgarh,19.0767,82.00875,Busy
+AMB-0341,Advanced,Bastar,Chhattisgarh,19.06314,82.00503,Available
+AMB-0342,Patient Transport,Bastar,Chhattisgarh,19.04946,81.95964,Busy
+AMB-0343,Basic,Bastar,Chhattisgarh,19.09739,82.02084,Busy
+AMB-0344,Advanced,Bastar,Chhattisgarh,19.05735,81.96245,Available
+AMB-0345,Patient Transport,Bijapur,Chhattisgarh,18.87969,80.86095,Available
+AMB-0346,Basic,Bijapur,Chhattisgarh,18.82471,80.83447,Busy
+AMB-0347,Basic,Bijapur,Chhattisgarh,18.83138,80.84197,Busy
+AMB-0348,Basic,Bijapur,Chhattisgarh,18.84223,80.80269,Busy
+AMB-0349,Basic,Bilaspur,Chhattisgarh,22.10495,82.10825,Available
+AMB-0350,Advanced,Bilaspur,Chhattisgarh,22.1162,82.12233,Available
+AMB-0351,Basic,Bilaspur,Chhattisgarh,22.11857,82.16347,Busy
+AMB-0352,Basic,Bilaspur,Chhattisgarh,22.127,82.13876,Available
+AMB-0353,Patient Transport,Bilaspur,Chhattisgarh,22.08155,82.16926,Available
+AMB-0354,Basic,Bilaspur,Chhattisgarh,22.08987,82.17138,Available
+AMB-0355,Basic,Dantewada,Chhattisgarh,18.68375,81.22869,Available
+AMB-0356,Advanced,Dantewada,Chhattisgarh,18.66762,81.24352,Available
+AMB-0357,Advanced,Dantewada,Chhattisgarh,18.74212,81.26061,Available
+AMB-0358,Advanced,Dantewada,Chhattisgarh,18.73011,81.20487,Available
+AMB-0359,Basic,Dantewada,Chhattisgarh,18.70227,81.27412,Available
+AMB-0360,Basic,Dhamtari,Chhattisgarh,20.80021,81.66379,Available
+AMB-0361,Basic,Dhamtari,Chhattisgarh,20.8173,81.62229,Available
+AMB-0362,Advanced,Dhamtari,Chhattisgarh,20.79996,81.65356,Busy
+AMB-0363,Basic,Durg,Chhattisgarh,21.14933,81.24978,Available
+AMB-0364,Basic,Durg,Chhattisgarh,21.16951,81.33206,Available
+AMB-0365,Basic,Durg,Chhattisgarh,21.19341,81.32736,Available
+AMB-0366,Advanced,Durg,Chhattisgarh,21.21204,81.25746,Available
+AMB-0367,Advanced,Durg,Chhattisgarh,21.2415,81.25602,Available
+AMB-0368,Basic,Janjgir-Champa,Chhattisgarh,21.90947,82.81754,Available
+AMB-0369,Advanced,Janjgir-Champa,Chhattisgarh,21.90416,82.80499,Available
+AMB-0370,Basic,Janjgir-Champa,Chhattisgarh,21.87382,82.86216,Busy
+AMB-0371,Advanced,Jashpur,Chhattisgarh,22.65027,83.67018,Available
+AMB-0372,Basic,Jashpur,Chhattisgarh,22.67843,83.66068,Available
+AMB-0373,Basic,Jashpur,Chhattisgarh,22.67976,83.71321,Available
+AMB-0374,Basic,Jashpur,Chhattisgarh,22.63032,83.75801,Available
+AMB-0375,Advanced,Kabirdham,Chhattisgarh,22.18317,81.21648,Busy
+AMB-0376,Advanced,Kabirdham,Chhattisgarh,22.14583,81.27712,Available
+AMB-0377,Patient Transport,Kabirdham,Chhattisgarh,22.17886,81.27309,Available
+AMB-0378,Patient Transport,Kabirdham,Chhattisgarh,22.1441,81.30018,Available
+AMB-0379,Basic,Kabirdham,Chhattisgarh,22.11614,81.22557,Available
+AMB-0380,Advanced,Kabirdham,Chhattisgarh,22.13544,81.3032,Busy
+AMB-0381,Basic,Kanker,Chhattisgarh,20.30667,81.07959,Available
+AMB-0382,Basic,Kanker,Chhattisgarh,20.29651,81.07477,Available
+AMB-0383,Patient Transport,Kanker,Chhattisgarh,20.25858,81.09038,Available
+AMB-0384,Patient Transport,Korba,Chhattisgarh,22.37585,82.77777,Available
+AMB-0385,Basic,Korba,Chhattisgarh,22.38364,82.75293,Available
+AMB-0386,Advanced,Korba,Chhattisgarh,22.36115,82.75915,Available
+AMB-0387,Advanced,Korba,Chhattisgarh,22.34846,82.79091,Available
+AMB-0388,Patient Transport,Korba,Chhattisgarh,22.38799,82.72499,Available
+AMB-0389,Basic,Mahasamund,Chhattisgarh,21.3572,83.07821,Available
+AMB-0390,Basic,Mahasamund,Chhattisgarh,21.40179,83.0637,Busy
+AMB-0391,Basic,Mahasamund,Chhattisgarh,21.35551,83.10784,Available
+AMB-0392,Basic,Mungeli,Chhattisgarh,22.06519,81.66243,Available
+AMB-0393,Basic,Mungeli,Chhattisgarh,22.04756,81.6741,Available
+AMB-0394,Basic,Mungeli,Chhattisgarh,22.10507,81.65165,Available
+AMB-0395,Basic,Narayanpur,Chhattisgarh,19.68947,81.29201,Available
+AMB-0396,Patient Transport,Narayanpur,Chhattisgarh,19.72327,81.20142,Available
+AMB-0397,Basic,Narayanpur,Chhattisgarh,19.69761,81.25075,Available
+AMB-0398,Basic,Narayanpur,Chhattisgarh,19.73329,81.2767,Available
+AMB-0399,Basic,Narayanpur,Chhattisgarh,19.67435,81.20316,Available
+AMB-0400,Advanced,Raigarh,Chhattisgarh,21.92379,83.38156,Available
+AMB-0401,Advanced,Raigarh,Chhattisgarh,21.86687,83.40029,Available
+AMB-0402,Advanced,Raigarh,Chhattisgarh,21.92384,83.37294,Busy
+AMB-0403,Advanced,Raigarh,Chhattisgarh,21.85928,83.44247,Available
+AMB-0404,Advanced,Raigarh,Chhattisgarh,21.88131,83.43886,Busy
+AMB-0405,Advanced,Raipur,Chhattisgarh,21.24152,81.59777,Available
+AMB-0406,Advanced,Raipur,Chhattisgarh,21.28178,81.64568,Available
+AMB-0407,Patient Transport,Raipur,Chhattisgarh,21.21536,81.68689,Available
+AMB-0408,Basic,Raipur,Chhattisgarh,21.26303,81.67801,Available
+AMB-0409,Advanced,Rajnandgaon,Chhattisgarh,21.07708,81.0618,Available
+AMB-0410,Advanced,Rajnandgaon,Chhattisgarh,21.14509,81.03859,Busy
+AMB-0411,Advanced,Rajnandgaon,Chhattisgarh,21.11591,80.98289,Available
+AMB-0412,Patient Transport,Rajnandgaon,Chhattisgarh,21.12539,81.05784,Available
+AMB-0413,Advanced,Rajnandgaon,Chhattisgarh,21.10546,80.99727,Available
+AMB-0414,Advanced,Rajnandgaon,Chhattisgarh,21.13122,80.995,Available
+AMB-0415,Advanced,Surguja,Chhattisgarh,23.17922,83.04051,Available
+AMB-0416,Basic,Surguja,Chhattisgarh,23.15046,83.04182,Available
+AMB-0417,Advanced,Surguja,Chhattisgarh,23.15633,83.10627,Available
+AMB-0418,Advanced,Dadra and Nagar Haveli,Dadra and Nagar Haveli,20.24202,73.06968,Available
+AMB-0419,Basic,Dadra and Nagar Haveli,Dadra and Nagar Haveli,20.2816,73.01583,Available
+AMB-0420,Advanced,Dadra and Nagar Haveli,Dadra and Nagar Haveli,20.25351,73.05663,Available
+AMB-0421,Patient Transport,Dadra and Nagar Haveli,Dadra and Nagar Haveli,20.21236,73.01828,Busy
+AMB-0422,Advanced,Daman,Daman and Diu,20.38713,72.88725,Available
+AMB-0423,Basic,Daman,Daman and Diu,20.38538,72.86046,Available
+AMB-0424,Basic,Daman,Daman and Diu,20.45802,72.8695,Available
+AMB-0425,Basic,Daman,Daman and Diu,20.43231,72.82793,Busy
+AMB-0426,Patient Transport,Daman,Daman and Diu,20.46011,72.87043,Available
+AMB-0427,Patient Transport,North Goa,Goa,15.41708,73.90489,Available
+AMB-0428,Advanced,North Goa,Goa,15.43058,73.89528,Available
+AMB-0429,Advanced,North Goa,Goa,15.43634,73.82341,Available
+AMB-0430,Basic,North Goa,Goa,15.41426,73.90301,Available
+AMB-0431,Basic,North Goa,Goa,15.4192,73.84552,Available
+AMB-0432,Basic,South Goa,Goa,15.30436,74.16691,Available
+AMB-0433,Patient Transport,South Goa,Goa,15.33717,74.12174,Available
+AMB-0434,Patient Transport,South Goa,Goa,15.28144,74.13859,Busy
+AMB-0435,Basic,South Goa,Goa,15.30674,74.12751,Available
+AMB-0436,Patient Transport,Ahmedabad,Gujarat,23.00405,72.60104,Available
+AMB-0437,Patient Transport,Ahmedabad,Gujarat,23.08626,72.55251,Available
+AMB-0438,Patient Transport,Ahmedabad,Gujarat,23.08276,72.60541,Busy
+AMB-0439,Basic,Amreli,Gujarat,21.60979,71.26493,Available
+AMB-0440,Basic,Amreli,Gujarat,21.61364,71.22452,Busy
+AMB-0441,Basic,Amreli,Gujarat,21.59993,71.19937,Busy
+AMB-0442,Basic,Anand,Gujarat,22.47951,72.87243,Available
+AMB-0443,Advanced,Anand,Gujarat,22.51269,72.90349,Busy
+AMB-0444,Basic,Anand,Gujarat,22.51923,72.93641,Busy
+AMB-0445,Advanced,Anand,Gujarat,22.44229,72.91363,Available
+AMB-0446,Basic,Anand,Gujarat,22.46597,72.87151,Available
+AMB-0447,Basic,Banas kantha,Gujarat,24.15075,72.41606,Available
+AMB-0448,Advanced,Banas kantha,Gujarat,24.15021,72.41905,Available
+AMB-0449,Advanced,Banas kantha,Gujarat,24.17059,72.39907,Available
+AMB-0450,Patient Transport,Banas kantha,Gujarat,24.21283,72.46008,Available
+AMB-0451,Basic,Bharuch,Gujarat,21.67435,73.0573,Available
+AMB-0452,Basic,Bharuch,Gujarat,21.75114,72.99892,Available
+AMB-0453,Patient Transport,Bharuch,Gujarat,21.728,73.04176,Busy
+AMB-0454,Advanced,Bharuch,Gujarat,21.72029,73.02114,Busy
+AMB-0455,Advanced,Bharuch,Gujarat,21.70508,72.99774,Busy
+AMB-0456,Basic,Bhavnagar,Gujarat,21.76924,72.1436,Available
+AMB-0457,Basic,Bhavnagar,Gujarat,21.74728,72.14508,Available
+AMB-0458,Basic,Bhavnagar,Gujarat,21.77279,72.10214,Available
+AMB-0459,Basic,Dahod,Gujarat,22.83926,74.24883,Available
+AMB-0460,Basic,Dahod,Gujarat,22.86862,74.27547,Available
+AMB-0461,Patient Transport,Dahod,Gujarat,22.86251,74.26098,Available
+AMB-0462,Advanced,Dang,Gujarat,20.93528,73.73323,Busy
+AMB-0463,Patient Transport,Dang,Gujarat,20.92837,73.75591,Available
+AMB-0464,Basic,Dang,Gujarat,20.94531,73.80013,Busy
+AMB-0465,Basic,Dang,Gujarat,20.97029,73.77206,Busy
+AMB-0466,Basic,Dang,Gujarat,20.88919,73.82362,Busy
+AMB-0467,Advanced,Gandhinagar,Gujarat,23.17472,72.60479,Available
+AMB-0468,Advanced,Gandhinagar,Gujarat,23.21273,72.60921,Available
+AMB-0469,Basic,Gandhinagar,Gujarat,23.16978,72.65429,Available
+AMB-0470,Advanced,Gandhinagar,Gujarat,23.22228,72.61169,Available
+AMB-0471,Basic,Jamnagar,Gujarat,22.50822,70.08428,Available
+AMB-0472,Advanced,Jamnagar,Gujarat,22.48219,70.10135,Busy
+AMB-0473,Basic,Jamnagar,Gujarat,22.42743,70.06712,Available
+AMB-0474,Advanced,Jamnagar,Gujarat,22.50792,70.0322,Available
+AMB-0475,Basic,Jamnagar,Gujarat,22.47468,70.08317,Busy
+AMB-0476,Advanced,Junagadh,Gujarat,21.18737,70.4407,Available
+AMB-0477,Basic,Junagadh,Gujarat,21.21823,70.42637,Available
+AMB-0478,Basic,Junagadh,Gujarat,21.17277,70.42514,Available
+AMB-0479,Basic,Junagadh,Gujarat,21.16454,70.45397,Busy
+AMB-0480,Advanced,Kachchh,Gujarat,23.20706,69.66649,Busy
+AMB-0481,Patient Transport,Kachchh,Gujarat,23.23148,69.69551,Available
+AMB-0482,Basic,Kachchh,Gujarat,23.17926,69.65458,Busy
+AMB-0483,Basic,Kachchh,Gujarat,23.24928,69.64701,Available
+AMB-0484,Patient Transport,Kheda,Gujarat,22.69819,72.91014,Available
+AMB-0485,Basic,Kheda,Gujarat,22.66623,72.8337,Available
+AMB-0486,Patient Transport,Kheda,Gujarat,22.72666,72.82261,Available
+AMB-0487,Basic,Kheda,Gujarat,22.66879,72.88073,Available
+AMB-0488,Patient Transport,Kheda,Gujarat,22.66076,72.88953,Available
+AMB-0489,Advanced,Kheda,Gujarat,22.68989,72.90031,Available
+AMB-0490,Basic,Mahesana,Gujarat,23.66671,72.56238,Available
+AMB-0491,Advanced,Mahesana,Gujarat,23.73915,72.55779,Available
+AMB-0492,Basic,Mahesana,Gujarat,23.67164,72.52039,Available
+AMB-0493,Advanced,Narmada,Gujarat,21.85744,73.4791,Available
+AMB-0494,Basic,Narmada,Gujarat,21.83138,73.55107,Available
+AMB-0495,Patient Transport,Narmada,Gujarat,21.91295,73.49001,Available
+AMB-0496,Advanced,Narmada,Gujarat,21.84364,73.46753,Available
+AMB-0497,Patient Transport,Narmada,Gujarat,21.87943,73.4947,Available
+AMB-0498,Basic,Narmada,Gujarat,21.8595,73.53628,Available
+AMB-0499,Basic,Navsari,Gujarat,20.97355,72.99869,Available
+AMB-0500,Basic,Navsari,Gujarat,20.90821,72.98153,Available
+AMB-0501,Advanced,Navsari,Gujarat,20.94022,72.99372,Available
+AMB-0502,Advanced,Navsari,Gujarat,20.89726,72.90542,Busy
+AMB-0503,Patient Transport,Navsari,Gujarat,20.95821,72.97847,Available
+AMB-0504,Basic,Panchmahal,Gujarat,22.74391,73.58615,Available
+AMB-0505,Basic,Panchmahal,Gujarat,22.79258,73.65767,Busy
+AMB-0506,Advanced,Panchmahal,Gujarat,22.73038,73.6175,Available
+AMB-0507,Basic,Panchmahal,Gujarat,22.80102,73.61785,Available
+AMB-0508,Patient Transport,Patan,Gujarat,23.86961,72.32754,Available
+AMB-0509,Basic,Patan,Gujarat,23.79783,72.36948,Busy
+AMB-0510,Basic,Patan,Gujarat,23.81833,72.35414,Available
+AMB-0511,Advanced,Patan,Gujarat,23.87766,72.33942,Available
+AMB-0512,Patient Transport,Patan,Gujarat,23.84401,72.40266,Busy
+AMB-0513,Basic,Patan,Gujarat,23.81656,72.37211,Available
+AMB-0514,Advanced,Porbandar,Gujarat,21.59998,69.6638,Available
+AMB-0515,Basic,Porbandar,Gujarat,21.68944,69.67665,Busy
+AMB-0516,Patient Transport,Porbandar,Gujarat,21.61468,69.66939,Available
+AMB-0517,Basic,Rajkot,Gujarat,22.34631,70.8206,Available
+AMB-0518,Advanced,Rajkot,Gujarat,22.31971,70.7701,Busy
+AMB-0519,Basic,Rajkot,Gujarat,22.27461,70.76658,Busy
+AMB-0520,Patient Transport,Rajkot,Gujarat,22.34678,70.78209,Available
+AMB-0521,Advanced,Rajkot,Gujarat,22.33884,70.81986,Available
+AMB-0522,Basic,Rajkot,Gujarat,22.32787,70.83121,Available
+AMB-0523,Advanced,Sabar kantha,Gujarat,23.65106,72.91932,Available
+AMB-0524,Patient Transport,Sabar kantha,Gujarat,23.58769,72.99085,Busy
+AMB-0525,Basic,Sabar kantha,Gujarat,23.63098,72.91691,Available
+AMB-0526,Basic,Surat,Gujarat,21.17061,72.87517,Available
+AMB-0527,Advanced,Surat,Gujarat,21.2011,72.78963,Available
+AMB-0528,Advanced,Surat,Gujarat,21.20634,72.78926,Available
+AMB-0529,Advanced,Surat,Gujarat,21.19842,72.85503,Available
+AMB-0530,Basic,Surat,Gujarat,21.13555,72.81189,Available
+AMB-0531,Basic,Surat,Gujarat,21.14828,72.7998,Available
+AMB-0532,Basic,Surendranagar,Gujarat,22.67909,71.64933,Available
+AMB-0533,Advanced,Surendranagar,Gujarat,22.7565,71.59514,Available
+AMB-0534,Advanced,Surendranagar,Gujarat,22.74262,71.64986,Busy
+AMB-0535,Basic,Surendranagar,Gujarat,22.72224,71.66244,Available
+AMB-0536,Basic,Surendranagar,Gujarat,22.69697,71.6085,Available
+AMB-0537,Basic,Surendranagar,Gujarat,22.70011,71.67217,Available
+AMB-0538,Advanced,Tapi,Gujarat,21.11214,73.40022,Available
+AMB-0539,Basic,Tapi,Gujarat,21.06324,73.37812,Busy
+AMB-0540,Basic,Tapi,Gujarat,21.14878,73.38257,Available
+AMB-0541,Patient Transport,Tapi,Gujarat,21.12767,73.39799,Available
+AMB-0542,Basic,Vadodara,Gujarat,22.27292,73.17177,Available
+AMB-0543,Advanced,Vadodara,Gujarat,22.31844,73.22872,Busy
+AMB-0544,Basic,Vadodara,Gujarat,22.28318,73.21053,Available
+AMB-0545,Patient Transport,Vadodara,Gujarat,22.27513,73.23167,Available
+AMB-0546,Patient Transport,Valsad,Gujarat,20.50796,72.95508,Available
+AMB-0547,Basic,Valsad,Gujarat,20.53108,72.96614,Busy
+AMB-0548,Basic,Valsad,Gujarat,20.51173,72.94758,Available
+AMB-0549,Advanced,Ambala,Haryana,30.40709,76.74367,Busy
+AMB-0550,Basic,Ambala,Haryana,30.36826,76.78694,Busy
+AMB-0551,Advanced,Ambala,Haryana,30.38254,76.81535,Available
+AMB-0552,Patient Transport,Ambala,Haryana,30.38187,76.80009,Available
+AMB-0553,Advanced,Bhiwani,Haryana,28.78455,76.15856,Available
+AMB-0554,Patient Transport,Bhiwani,Haryana,28.81679,76.13382,Busy
+AMB-0555,Patient Transport,Bhiwani,Haryana,28.79209,76.09492,Available
+AMB-0556,Advanced,Bhiwani,Haryana,28.80092,76.15192,Available
+AMB-0557,Basic,Faridabad,Haryana,28.38107,77.33095,Available
+AMB-0558,Basic,Faridabad,Haryana,28.43453,77.31127,Available
+AMB-0559,Patient Transport,Faridabad,Haryana,28.34335,77.34612,Available
+AMB-0560,Basic,Faridabad,Haryana,28.36907,77.34142,Available
+AMB-0561,Basic,Faridabad,Haryana,28.34453,77.33519,Available
+AMB-0562,Basic,Faridabad,Haryana,28.33923,77.33407,Available
+AMB-0563,Advanced,Fatehabad,Haryana,29.73403,75.86872,Busy
+AMB-0564,Basic,Fatehabad,Haryana,29.68376,75.8683,Available
+AMB-0565,Patient Transport,Fatehabad,Haryana,29.6895,75.89279,Available
+AMB-0566,Advanced,Fatehabad,Haryana,29.70953,75.8552,Available
+AMB-0567,Basic,Fatehabad,Haryana,29.72553,75.89117,Available
+AMB-0568,Basic,Gurgaon,Haryana,28.4814,77.05798,Available
+AMB-0569,Advanced,Gurgaon,Haryana,28.46471,77.01496,Available
+AMB-0570,Basic,Gurgaon,Haryana,28.47809,77.02733,Busy
+AMB-0571,Basic,Gurgaon,Haryana,28.44989,77.01763,Available
+AMB-0572,Patient Transport,Hisar,Haryana,29.16352,75.77361,Available
+AMB-0573,Basic,Hisar,Haryana,29.16323,75.70071,Available
+AMB-0574,Basic,Hisar,Haryana,29.13232,75.71054,Available
+AMB-0575,Advanced,Hisar,Haryana,29.14361,75.70602,Available
+AMB-0576,Basic,Hisar,Haryana,29.16533,75.76158,Available
+AMB-0577,Advanced,Jhajjar,Haryana,28.69141,76.88809,Available
+AMB-0578,Basic,Jhajjar,Haryana,28.64781,76.90996,Available
+AMB-0579,Basic,Jhajjar,Haryana,28.72397,76.97044,Available
+AMB-0580,Basic,Jhajjar,Haryana,28.71092,76.91562,Busy
+AMB-0581,Basic,Jind,Haryana,29.32766,76.34605,Available
+AMB-0582,Basic,Jind,Haryana,29.2936,76.29533,Busy
+AMB-0583,Advanced,Jind,Haryana,29.34837,76.31599,Available
+AMB-0584,Advanced,Jind,Haryana,29.2979,76.32077,Busy
+AMB-0585,Advanced,Jind,Haryana,29.34679,76.34246,Available
+AMB-0586,Basic,Jind,Haryana,29.31363,76.34006,Available
+AMB-0587,Basic,Kaithal,Haryana,29.85597,76.40598,Available
+AMB-0588,Patient Transport,Kaithal,Haryana,29.79995,76.4604,Busy
+AMB-0589,Basic,Kaithal,Haryana,29.83711,76.4198,Available
+AMB-0590,Advanced,Kaithal,Haryana,29.81932,76.3776,Available
+AMB-0591,Patient Transport,Karnal,Haryana,29.72616,77.01081,Available
+AMB-0592,Advanced,Karnal,Haryana,29.66246,77.0517,Available
+AMB-0593,Advanced,Karnal,Haryana,29.74086,77.00524,Busy
+AMB-0594,Patient Transport,Karnal,Haryana,29.65918,77.02881,Available
+AMB-0595,Patient Transport,Kurukshetra,Haryana,30.03273,76.83929,Busy
+AMB-0596,Basic,Kurukshetra,Haryana,30.01717,76.90945,Busy
+AMB-0597,Advanced,Kurukshetra,Haryana,29.99497,76.88434,Available
+AMB-0598,Basic,Mahendragarh,Haryana,28.03841,76.22698,Busy
+AMB-0599,Basic,Mahendragarh,Haryana,28.10584,76.217,Busy
+AMB-0600,Basic,Mahendragarh,Haryana,28.07966,76.20572,Busy
+AMB-0601,Patient Transport,Mahendragarh,Haryana,28.04017,76.24474,Available
+AMB-0602,Advanced,Mahendragarh,Haryana,28.11587,76.22709,Available
+AMB-0603,Patient Transport,Mahendragarh,Haryana,28.11334,76.197,Available
+AMB-0604,Basic,Mewat,Haryana,28.11018,77.03325,Available
+AMB-0605,Basic,Mewat,Haryana,28.12064,76.98148,Available
+AMB-0606,Advanced,Mewat,Haryana,28.09835,76.98906,Busy
+AMB-0607,Basic,Mewat,Haryana,28.05246,77.07244,Available
+AMB-0608,Advanced,Mewat,Haryana,28.06558,77.04164,Available
+AMB-0609,Basic,Palwal,Haryana,28.13478,77.29027,Available
+AMB-0610,Advanced,Palwal,Haryana,28.10391,77.34459,Available
+AMB-0611,Advanced,Palwal,Haryana,28.14166,77.29115,Available
+AMB-0612,Basic,Palwal,Haryana,28.10653,77.34139,Available
+AMB-0613,Basic,Palwal,Haryana,28.09954,77.31638,Available
+AMB-0614,Advanced,Panchkula,Haryana,30.69311,76.82625,Available
+AMB-0615,Patient Transport,Panchkula,Haryana,30.65566,76.84011,Available
+AMB-0616,Basic,Panchkula,Haryana,30.72668,76.89081,Available
+AMB-0617,Advanced,Panchkula,Haryana,30.65218,76.85969,Available
+AMB-0618,Basic,Panchkula,Haryana,30.68046,76.82466,Available
+AMB-0619,Patient Transport,Panchkula,Haryana,30.70695,76.8476,Available
+AMB-0620,Basic,Panipat,Haryana,29.35127,76.98744,Available
+AMB-0621,Basic,Panipat,Haryana,29.41807,76.93921,Available
+AMB-0622,Basic,Panipat,Haryana,29.39906,76.98655,Available
+AMB-0623,Patient Transport,Rewari,Haryana,28.2086,76.60411,Available
+AMB-0624,Advanced,Rewari,Haryana,28.21755,76.6035,Available
+AMB-0625,Patient Transport,Rewari,Haryana,28.23823,76.62343,Available
+AMB-0626,Advanced,Rohtak,Haryana,28.85262,76.64548,Available
+AMB-0627,Basic,Rohtak,Haryana,28.87716,76.59529,Busy
+AMB-0628,Basic,Rohtak,Haryana,28.90015,76.57389,Available
+AMB-0629,Patient Transport,Rohtak,Haryana,28.85281,76.61535,Available
+AMB-0630,Basic,Rohtak,Haryana,28.93777,76.65148,Available
+AMB-0631,Basic,Rohtak,Haryana,28.91678,76.63332,Available
+AMB-0632,Basic,Sirsa,Haryana,29.53725,75.02931,Available
+AMB-0633,Basic,Sirsa,Haryana,29.53472,74.98802,Busy
+AMB-0634,Advanced,Sirsa,Haryana,29.52267,75.03113,Busy
+AMB-0635,Advanced,Sirsa,Haryana,29.4902,75.03757,Available
+AMB-0636,Patient Transport,Sirsa,Haryana,29.48938,74.97632,Available
+AMB-0637,Basic,Sirsa,Haryana,29.54448,74.99863,Available
+AMB-0638,Basic,Sonipat,Haryana,29.00481,77.04349,Available
+AMB-0639,Patient Transport,Sonipat,Haryana,28.98632,77.05164,Available
+AMB-0640,Basic,Sonipat,Haryana,28.94672,77.05145,Available
+AMB-0641,Patient Transport,Sonipat,Haryana,29.01117,76.97628,Busy
+AMB-0642,Advanced,Yamunanagar,Haryana,30.12857,77.34274,Available
+AMB-0643,Basic,Yamunanagar,Haryana,30.15335,77.25078,Busy
+AMB-0644,Basic,Yamunanagar,Haryana,30.11801,77.32257,Busy
+AMB-0645,Advanced,Yamunanagar,Haryana,30.11381,77.31932,Available
+AMB-0646,Patient Transport,Yamunanagar,Haryana,30.1035,77.24984,Available
+AMB-0647,Basic,Bilaspur,Himachal Pradesh,31.38898,76.70077,Busy
+AMB-0648,Advanced,Bilaspur,Himachal Pradesh,31.35851,76.71968,Available
+AMB-0649,Patient Transport,Bilaspur,Himachal Pradesh,31.32494,76.77983,Available
+AMB-0650,Basic,Bilaspur,Himachal Pradesh,31.36028,76.7025,Available
+AMB-0651,Patient Transport,Chamba,Himachal Pradesh,32.49213,76.12232,Available
+AMB-0652,Patient Transport,Chamba,Himachal Pradesh,32.51797,76.13112,Available
+AMB-0653,Basic,Chamba,Himachal Pradesh,32.54162,76.1062,Available
+AMB-0654,Basic,Hamirpur,Himachal Pradesh,31.74746,76.56823,Busy
+AMB-0655,Advanced,Hamirpur,Himachal Pradesh,31.70493,76.54804,Available
+AMB-0656,Patient Transport,Hamirpur,Himachal Pradesh,31.65267,76.5226,Available
+AMB-0657,Advanced,Hamirpur,Himachal Pradesh,31.65124,76.50195,Busy
+AMB-0658,Basic,Hamirpur,Himachal Pradesh,31.72408,76.4992,Available
+AMB-0659,Patient Transport,Hamirpur,Himachal Pradesh,31.69226,76.56456,Busy
+AMB-0660,Advanced,Kangra,Himachal Pradesh,32.05911,76.31393,Busy
+AMB-0661,Advanced,Kangra,Himachal Pradesh,32.11989,76.25905,Busy
+AMB-0662,Basic,Kangra,Himachal Pradesh,32.05936,76.23515,Busy
+AMB-0663,Basic,Kangra,Himachal Pradesh,32.10659,76.2653,Busy
+AMB-0664,Basic,Kinnaur,Himachal Pradesh,31.59323,78.31015,Available
+AMB-0665,Patient Transport,Kinnaur,Himachal Pradesh,31.54077,78.26282,Available
+AMB-0666,Patient Transport,Kinnaur,Himachal Pradesh,31.52175,78.29456,Available
+AMB-0667,Basic,Kinnaur,Himachal Pradesh,31.5531,78.24895,Available
+AMB-0668,Patient Transport,Kullu,Himachal Pradesh,31.92861,77.13007,Available
+AMB-0669,Basic,Kullu,Himachal Pradesh,31.92361,77.16784,Busy
+AMB-0670,Advanced,Kullu,Himachal Pradesh,31.91188,77.18283,Available
+AMB-0671,Basic,Kullu,Himachal Pradesh,31.93267,77.13481,Available
+AMB-0672,Advanced,Kullu,Himachal Pradesh,31.93387,77.1983,Available
+AMB-0673,Patient Transport,Lahaul and Spiti,Himachal Pradesh,32.57659,77.03699,Available
+AMB-0674,Basic,Lahaul and Spiti,Himachal Pradesh,32.60038,76.99412,Available
+AMB-0675,Advanced,Lahaul and Spiti,Himachal Pradesh,32.54323,77.00179,Available
+AMB-0676,Advanced,Lahaul and Spiti,Himachal Pradesh,32.61476,76.99038,Available
+AMB-0677,Patient Transport,Lahaul and Spiti,Himachal Pradesh,32.5285,77.08169,Available
+AMB-0678,Advanced,Lahaul and Spiti,Himachal Pradesh,32.60193,76.99118,Busy
+AMB-0679,Basic,Mandi,Himachal Pradesh,31.74556,76.85526,Busy
+AMB-0680,Basic,Mandi,Himachal Pradesh,31.72377,76.89981,Available
+AMB-0681,Basic,Mandi,Himachal Pradesh,31.68672,76.94103,Available
+AMB-0682,Basic,Mandi,Himachal Pradesh,31.66619,76.91161,Available
+AMB-0683,Advanced,Mandi,Himachal Pradesh,31.70122,76.93848,Available
+AMB-0684,Basic,Shimla,Himachal Pradesh,31.06854,77.14566,Busy
+AMB-0685,Advanced,Shimla,Himachal Pradesh,31.11789,77.20593,Busy
+AMB-0686,Patient Transport,Shimla,Himachal Pradesh,31.13301,77.16162,Available
+AMB-0687,Basic,Sirmaur,Himachal Pradesh,30.60742,77.34473,Available
+AMB-0688,Basic,Sirmaur,Himachal Pradesh,30.61056,77.3155,Busy
+AMB-0689,Basic,Sirmaur,Himachal Pradesh,30.63172,77.35974,Available
+AMB-0690,Advanced,Sirmaur,Himachal Pradesh,30.57413,77.32854,Available
+AMB-0691,Basic,Sirmaur,Himachal Pradesh,30.60422,77.3917,Available
+AMB-0692,Advanced,Sirmaur,Himachal Pradesh,30.64563,77.37014,Busy
+AMB-0693,Basic,Solan,Himachal Pradesh,31.00284,77.00319,Available
+AMB-0694,Advanced,Solan,Himachal Pradesh,30.99954,76.98843,Busy
+AMB-0695,Basic,Solan,Himachal Pradesh,30.98897,77.01343,Available
+AMB-0696,Advanced,Solan,Himachal Pradesh,30.93774,77.01747,Busy
+AMB-0697,Basic,Solan,Himachal Pradesh,30.94982,76.96772,Available
+AMB-0698,Basic,Solan,Himachal Pradesh,30.9408,76.97132,Available
+AMB-0699,Patient Transport,Una,Himachal Pradesh,31.45877,76.21912,Busy
+AMB-0700,Patient Transport,Una,Himachal Pradesh,31.43065,76.21615,Available
+AMB-0701,Basic,Una,Himachal Pradesh,31.43579,76.25401,Available
+AMB-0702,Basic,Una,Himachal Pradesh,31.49515,76.26759,Available
+AMB-0703,Basic,Anantnag,Jammu and Kashmir,33.69804,75.21366,Busy
+AMB-0704,Advanced,Anantnag,Jammu and Kashmir,33.78046,75.26282,Available
+AMB-0705,Patient Transport,Anantnag,Jammu and Kashmir,33.75375,75.29079,Busy
+AMB-0706,Basic,Anantnag,Jammu and Kashmir,33.74329,75.21544,Available
+AMB-0707,Advanced,Anantnag,Jammu and Kashmir,33.69713,75.27079,Busy
+AMB-0708,Patient Transport,Baramulla,Jammu and Kashmir,34.5304,74.27878,Available
+AMB-0709,Basic,Baramulla,Jammu and Kashmir,34.5342,74.28317,Available
+AMB-0710,Basic,Baramulla,Jammu and Kashmir,34.50293,74.25515,Available
+AMB-0711,Basic,Baramulla,Jammu and Kashmir,34.48527,74.28565,Busy
+AMB-0712,Patient Transport,Baramulla,Jammu and Kashmir,34.52032,74.29496,Available
+AMB-0713,Basic,Baramulla,Jammu and Kashmir,34.47428,74.29135,Available
+AMB-0714,Advanced,Budgam,Jammu and Kashmir,34.08036,74.93808,Available
+AMB-0715,Basic,Budgam,Jammu and Kashmir,34.11694,74.98244,Available
+AMB-0716,Basic,Budgam,Jammu and Kashmir,34.15842,74.97313,Available
+AMB-0717,Basic,Doda,Jammu and Kashmir,33.73555,76.61075,Available
+AMB-0718,Basic,Doda,Jammu and Kashmir,33.82334,76.53359,Available
+AMB-0719,Basic,Doda,Jammu and Kashmir,33.80137,76.58088,Busy
+AMB-0720,Basic,Doda,Jammu and Kashmir,33.78758,76.58754,Available
+AMB-0721,Basic,Jammu,Jammu and Kashmir,32.73715,74.86839,Available
+AMB-0722,Basic,Jammu,Jammu and Kashmir,32.70489,74.90509,Available
+AMB-0723,Advanced,Jammu,Jammu and Kashmir,32.76434,74.86167,Available
+AMB-0724,Basic,Kathua,Jammu and Kashmir,32.67675,74.86483,Busy
+AMB-0725,Basic,Kathua,Jammu and Kashmir,32.70786,74.85041,Available
+AMB-0726,Advanced,Kathua,Jammu and Kashmir,32.7318,74.82762,Available
+AMB-0727,Basic,Kathua,Jammu and Kashmir,32.70096,74.81585,Busy
+AMB-0728,Basic,Kathua,Jammu and Kashmir,32.71153,74.85656,Available
+AMB-0729,Advanced,Srinagar,Jammu and Kashmir,34.11429,74.93136,Available
+AMB-0730,Basic,Srinagar,Jammu and Kashmir,34.08,74.93823,Available
+AMB-0731,Patient Transport,Srinagar,Jammu and Kashmir,34.13197,74.90937,Available
+AMB-0732,Basic,Udhampur,Jammu and Kashmir,32.81066,75.25205,Busy
+AMB-0733,Advanced,Udhampur,Jammu and Kashmir,32.83164,75.28199,Busy
+AMB-0734,Basic,Udhampur,Jammu and Kashmir,32.82984,75.2846,Available
+AMB-0735,Basic,Bokaro,Jharkhand,23.60331,86.1837,Available
+AMB-0736,Advanced,Bokaro,Jharkhand,23.68546,86.17347,Available
+AMB-0737,Advanced,Bokaro,Jharkhand,23.60744,86.16915,Available
+AMB-0738,Patient Transport,Bokaro,Jharkhand,23.69263,86.17427,Available
+AMB-0739,Basic,Chatra,Jharkhand,24.22675,84.90317,Busy
+AMB-0740,Basic,Chatra,Jharkhand,24.21795,84.91495,Available
+AMB-0741,Patient Transport,Chatra,Jharkhand,24.16714,84.93861,Available
+AMB-0742,Patient Transport,Chatra,Jharkhand,24.21041,84.97469,Available
+AMB-0743,Advanced,Chatra,Jharkhand,24.2172,84.96114,Available
+AMB-0744,Basic,Chatra,Jharkhand,24.2151,84.94124,Busy
+AMB-0745,Patient Transport,Deoghar,Jharkhand,24.48259,86.65142,Available
+AMB-0746,Advanced,Deoghar,Jharkhand,24.46071,86.68241,Available
+AMB-0747,Basic,Deoghar,Jharkhand,24.48722,86.64507,Available
+AMB-0748,Advanced,Dhanbad,Jharkhand,23.81373,86.42056,Available
+AMB-0749,Patient Transport,Dhanbad,Jharkhand,23.8147,86.38531,Available
+AMB-0750,Basic,Dhanbad,Jharkhand,23.7829,86.41417,Busy
+AMB-0751,Basic,Dhanbad,Jharkhand,23.82994,86.46621,Available
+AMB-0752,Basic,Dumka,Jharkhand,24.36229,87.23977,Busy
+AMB-0753,Basic,Dumka,Jharkhand,24.30654,87.26002,Available
+AMB-0754,Basic,Dumka,Jharkhand,24.34726,87.26956,Busy
+AMB-0755,Patient Transport,Dumka,Jharkhand,24.34697,87.24699,Available
+AMB-0756,Advanced,East Singhbhum,Jharkhand,22.79491,86.23915,Available
+AMB-0757,Advanced,East Singhbhum,Jharkhand,22.77194,86.24861,Available
+AMB-0758,Basic,East Singhbhum,Jharkhand,22.75787,86.16615,Available
+AMB-0759,Basic,East Singhbhum,Jharkhand,22.7914,86.20752,Available
+AMB-0760,Patient Transport,East Singhbhum,Jharkhand,22.82268,86.18529,Available
+AMB-0761,Basic,Garhwa,Jharkhand,24.19195,83.80825,Available
+AMB-0762,Basic,Garhwa,Jharkhand,24.19435,83.82446,Available
+AMB-0763,Basic,Garhwa,Jharkhand,24.14355,83.76585,Available
+AMB-0764,Patient Transport,Garhwa,Jharkhand,24.19061,83.8143,Available
+AMB-0765,Basic,Garhwa,Jharkhand,24.14585,83.75157,Busy
+AMB-0766,Advanced,Garhwa,Jharkhand,24.10579,83.84071,Available
+AMB-0767,Basic,Giridih,Jharkhand,24.19297,86.32918,Available
+AMB-0768,Advanced,Giridih,Jharkhand,24.15968,86.32442,Busy
+AMB-0769,Basic,Giridih,Jharkhand,24.15396,86.26509,Available
+AMB-0770,Advanced,Godda,Jharkhand,24.89152,87.30067,Busy
+AMB-0771,Patient Transport,Godda,Jharkhand,24.94694,87.26011,Available
+AMB-0772,Advanced,Godda,Jharkhand,24.93896,87.23436,Available
+AMB-0773,Basic,Godda,Jharkhand,24.91848,87.26634,Busy
+AMB-0774,Advanced,Godda,Jharkhand,24.90963,87.25246,Available
+AMB-0775,Basic,Godda,Jharkhand,24.97652,87.28173,Available
+AMB-0776,Advanced,Gumla,Jharkhand,23.06469,84.56659,Busy
+AMB-0777,Basic,Gumla,Jharkhand,23.03441,84.53988,Available
+AMB-0778,Advanced,Gumla,Jharkhand,23.04976,84.52004,Available
+AMB-0779,Basic,Gumla,Jharkhand,23.04602,84.57954,Busy
+AMB-0780,Advanced,Gumla,Jharkhand,23.04329,84.58559,Busy
+AMB-0781,Basic,Hazaribag,Jharkhand,24.30087,85.43843,Available
+AMB-0782,Advanced,Hazaribag,Jharkhand,24.34505,85.45903,Busy
+AMB-0783,Advanced,Hazaribag,Jharkhand,24.27601,85.38667,Busy
+AMB-0784,Basic,Hazaribag,Jharkhand,24.34247,85.40151,Available
+AMB-0785,Patient Transport,Jamtara,Jharkhand,23.9476,86.85365,Available
+AMB-0786,Patient Transport,Jamtara,Jharkhand,23.90767,86.85596,Available
+AMB-0787,Patient Transport,Jamtara,Jharkhand,23.93872,86.79685,Available
+AMB-0788,Patient Transport,Jamtara,Jharkhand,23.91429,86.78704,Available
+AMB-0789,Advanced,Jamtara,Jharkhand,23.99121,86.81277,Available
+AMB-0790,Advanced,Jamtara,Jharkhand,23.97844,86.81577,Available
+AMB-0791,Basic,Khunti,Jharkhand,23.03179,85.2791,Available
+AMB-0792,Advanced,Khunti,Jharkhand,23.08362,85.24974,Busy
+AMB-0793,Advanced,Khunti,Jharkhand,23.03893,85.27726,Available
+AMB-0794,Basic,Khunti,Jharkhand,23.07373,85.23436,Available
+AMB-0795,Patient Transport,Koderma,Jharkhand,24.4733,85.55403,Available
+AMB-0796,Basic,Koderma,Jharkhand,24.38451,85.55171,Available
+AMB-0797,Patient Transport,Koderma,Jharkhand,24.41531,85.48862,Available
+AMB-0798,Basic,Koderma,Jharkhand,24.39063,85.48292,Busy
+AMB-0799,Basic,Koderma,Jharkhand,24.43613,85.53076,Available
+AMB-0800,Basic,Latehar,Jharkhand,23.78646,84.49504,Available
+AMB-0801,Patient Transport,Latehar,Jharkhand,23.78814,84.49945,Available
+AMB-0802,Advanced,Latehar,Jharkhand,23.70944,84.53252,Available
+AMB-0803,Basic,Latehar,Jharkhand,23.73298,84.52416,Available
+AMB-0804,Advanced,Lohardaga,Jharkhand,23.4104,85.34792,Available
+AMB-0805,Basic,Lohardaga,Jharkhand,23.4317,85.29335,Available
+AMB-0806,Basic,Lohardaga,Jharkhand,23.36045,85.3138,Available
+AMB-0807,Basic,Lohardaga,Jharkhand,23.41666,85.28946,Available
+AMB-0808,Basic,Lohardaga,Jharkhand,23.40012,85.35081,Available
+AMB-0809,Patient Transport,Pakur,Jharkhand,24.58973,87.87234,Available
+AMB-0810,Basic,Pakur,Jharkhand,24.58987,87.82033,Available
+AMB-0811,Basic,Pakur,Jharkhand,24.63156,87.82063,Available
+AMB-0812,Basic,Pakur,Jharkhand,24.58318,87.8501,Available
+AMB-0813,Patient Transport,Pakur,Jharkhand,24.6123,87.80074,Available
+AMB-0814,Patient Transport,Pakur,Jharkhand,24.66276,87.86737,Available
+AMB-0815,Advanced,Palamu,Jharkhand,23.99955,84.11308,Busy
+AMB-0816,Advanced,Palamu,Jharkhand,24.03772,84.13845,Available
+AMB-0817,Basic,Palamu,Jharkhand,24.07336,84.12814,Busy
+AMB-0818,Patient Transport,Ramgarh,Jharkhand,23.60846,85.54012,Available
+AMB-0819,Advanced,Ramgarh,Jharkhand,23.58178,85.55147,Available
+AMB-0820,Basic,Ramgarh,Jharkhand,23.61295,85.51004,Available
+AMB-0821,Patient Transport,Ramgarh,Jharkhand,23.58649,85.54777,Available
+AMB-0822,Basic,Ramgarh,Jharkhand,23.67342,85.49345,Available
+AMB-0823,Advanced,Ranchi,Jharkhand,23.38475,85.35751,Available
+AMB-0824,Advanced,Ranchi,Jharkhand,23.32573,85.37207,Available
+AMB-0825,Basic,Ranchi,Jharkhand,23.37894,85.35805,Available
+AMB-0826,Basic,Ranchi,Jharkhand,23.35784,85.31368,Available
+AMB-0827,Advanced,Ranchi,Jharkhand,23.40372,85.37517,Available
+AMB-0828,Patient Transport,Ranchi,Jharkhand,23.33116,85.31895,Available
+AMB-0829,Advanced,Sahibganj,Jharkhand,24.82231,87.69248,Available
+AMB-0830,Advanced,Sahibganj,Jharkhand,24.89345,87.62805,Busy
+AMB-0831,Patient Transport,Sahibganj,Jharkhand,24.87299,87.67447,Available
+AMB-0832,Basic,Sahibganj,Jharkhand,24.89374,87.65384,Available
+AMB-0833,Advanced,Sahibganj,Jharkhand,24.83594,87.68829,Busy
+AMB-0834,Basic,Seraikella-Kharsawan,Jharkhand,22.74577,85.92846,Available
+AMB-0835,Basic,Seraikella-Kharsawan,Jharkhand,22.66887,85.95304,Available
+AMB-0836,Basic,Seraikella-Kharsawan,Jharkhand,22.68015,85.92859,Available
+AMB-0837,Basic,Simdega,Jharkhand,22.54115,84.68958,Busy
+AMB-0838,Basic,Simdega,Jharkhand,22.60331,84.68838,Available
+AMB-0839,Basic,Simdega,Jharkhand,22.58299,84.65393,Available
+AMB-0840,Advanced,Simdega,Jharkhand,22.51767,84.65276,Available
+AMB-0841,Advanced,Simdega,Jharkhand,22.54811,84.6945,Available
+AMB-0842,Advanced,Simdega,Jharkhand,22.61269,84.68,Available
+AMB-0843,Patient Transport,West Singhbhum,Jharkhand,22.77397,86.19286,Available
+AMB-0844,Advanced,West Singhbhum,Jharkhand,22.7771,86.16137,Available
+AMB-0845,Advanced,West Singhbhum,Jharkhand,22.74099,86.15163,Available
+AMB-0846,Advanced,West Singhbhum,Jharkhand,22.79554,86.15351,Available
+AMB-0847,Basic,khunti,Jharkhand,23.37628,85.33381,Available
+AMB-0848,Basic,khunti,Jharkhand,23.31369,85.27164,Busy
+AMB-0849,Basic,khunti,Jharkhand,23.37656,85.27862,Available
+AMB-0850,Advanced,khunti,Jharkhand,23.29875,85.32289,Available
+AMB-0851,Advanced,Bagalkot,Karnataka,16.16759,75.6672,Busy
+AMB-0852,Basic,Bagalkot,Karnataka,16.17242,75.65439,Available
+AMB-0853,Patient Transport,Bagalkot,Karnataka,16.20642,75.64965,Available
+AMB-0854,Advanced,Ballari,Karnataka,15.12529,76.92984,Available
+AMB-0855,Advanced,Ballari,Karnataka,15.16854,76.8805,Busy
+AMB-0856,Basic,Ballari,Karnataka,15.16882,76.91757,Available
+AMB-0857,Basic,Ballari,Karnataka,15.14221,76.87773,Busy
+AMB-0858,Basic,Belagavi,Karnataka,15.89816,74.55542,Available
+AMB-0859,Advanced,Belagavi,Karnataka,15.91423,74.55177,Busy
+AMB-0860,Advanced,Belagavi,Karnataka,15.84825,74.543,Available
+AMB-0861,Basic,Belagavi,Karnataka,15.8954,74.57872,Available
+AMB-0862,Advanced,Bengaluru Rural,Karnataka,12.95301,77.57843,Available
+AMB-0863,Basic,Bengaluru Rural,Karnataka,12.93161,77.60326,Available
+AMB-0864,Basic,Bengaluru Rural,Karnataka,12.95836,77.63033,Available
+AMB-0865,Patient Transport,Bengaluru Rural,Karnataka,12.96441,77.59847,Available
+AMB-0866,Basic,Bengaluru Urban,Karnataka,12.92286,77.56042,Busy
+AMB-0867,Patient Transport,Bengaluru Urban,Karnataka,12.98554,77.54836,Available
+AMB-0868,Advanced,Bengaluru Urban,Karnataka,12.9376,77.58783,Available
+AMB-0869,Basic,Bengaluru Urban,Karnataka,12.97881,77.60127,Available
+AMB-0870,Advanced,Bidar,Karnataka,17.92156,77.48116,Busy
+AMB-0871,Advanced,Bidar,Karnataka,17.8942,77.52385,Busy
+AMB-0872,Basic,Bidar,Karnataka,17.9611,77.55498,Available
+AMB-0873,Advanced,Bidar,Karnataka,17.86673,77.48253,Available
+AMB-0874,Patient Transport,Chamarajanagar,Karnataka,12.02954,77.01235,Available
+AMB-0875,Advanced,Chamarajanagar,Karnataka,11.99306,77.00223,Busy
+AMB-0876,Patient Transport,Chamarajanagar,Karnataka,11.96781,76.95963,Available
+AMB-0877,Basic,Chamarajanagar,Karnataka,11.95577,76.99327,Available
+AMB-0878,Basic,Chamarajanagar,Karnataka,11.99405,76.95489,Available
+AMB-0879,Basic,Chamarajanagar,Karnataka,11.97145,77.01286,Available
+AMB-0880,Patient Transport,Chikkaballapur,Karnataka,13.56877,77.72602,Available
+AMB-0881,Patient Transport,Chikkaballapur,Karnataka,13.5392,77.72765,Available
+AMB-0882,Basic,Chikkaballapur,Karnataka,13.57985,77.7012,Busy
+AMB-0883,Advanced,Chikkaballapur,Karnataka,13.58771,77.66459,Available
+AMB-0884,Basic,Chikkamagaluru,Karnataka,13.52328,75.48008,Available
+AMB-0885,Basic,Chikkamagaluru,Karnataka,13.52301,75.53401,Available
+AMB-0886,Patient Transport,Chikkamagaluru,Karnataka,13.58353,75.55686,Available
+AMB-0887,Advanced,Chikkamagaluru,Karnataka,13.54573,75.54919,Available
+AMB-0888,Advanced,Chikkamagaluru,Karnataka,13.59705,75.527,Available
+AMB-0889,Patient Transport,Chikkamagaluru,Karnataka,13.59566,75.49733,Available
+AMB-0890,Basic,Chitradurga,Karnataka,14.23225,76.4363,Available
+AMB-0891,Advanced,Chitradurga,Karnataka,14.22924,76.38889,Available
+AMB-0892,Basic,Chitradurga,Karnataka,14.18879,76.36885,Busy
+AMB-0893,Advanced,Chitradurga,Karnataka,14.23388,76.42194,Available
+AMB-0894,Advanced,Chitradurga,Karnataka,14.20188,76.42779,Busy
+AMB-0895,Advanced,Dakshina Kannada,Karnataka,12.89904,74.90358,Busy
+AMB-0896,Advanced,Dakshina Kannada,Karnataka,12.92274,74.88065,Available
+AMB-0897,Basic,Dakshina Kannada,Karnataka,12.86194,74.81471,Available
+AMB-0898,Advanced,Dakshina Kannada,Karnataka,12.88458,74.86345,Available
+AMB-0899,Basic,Davangere,Karnataka,14.46044,75.91428,Available
+AMB-0900,Basic,Davangere,Karnataka,14.42715,75.87443,Available
+AMB-0901,Basic,Davangere,Karnataka,14.48992,75.87839,Busy
+AMB-0902,Basic,Davangere,Karnataka,14.46561,75.90282,Available
+AMB-0903,Advanced,Davangere,Karnataka,14.44348,75.96651,Available
+AMB-0904,Basic,Dharwad,Karnataka,15.36738,75.08759,Available
+AMB-0905,Advanced,Dharwad,Karnataka,15.36861,75.16997,Available
+AMB-0906,Advanced,Dharwad,Karnataka,15.40545,75.15346,Available
+AMB-0907,Patient Transport,Gadag,Karnataka,15.38358,75.67551,Available
+AMB-0908,Basic,Gadag,Karnataka,15.43974,75.62744,Available
+AMB-0909,Basic,Gadag,Karnataka,15.40347,75.66218,Available
+AMB-0910,Basic,Gadag,Karnataka,15.47303,75.67318,Available
+AMB-0911,Basic,Gadag,Karnataka,15.44415,75.61331,Available
+AMB-0912,Patient Transport,Gulbarga,Karnataka,17.37297,76.88373,Available
+AMB-0913,Advanced,Gulbarga,Karnataka,17.3088,76.79103,Available
+AMB-0914,Advanced,Gulbarga,Karnataka,17.32845,76.81738,Available
+AMB-0915,Basic,Hassan,Karnataka,13.01993,76.20704,Available
+AMB-0916,Basic,Hassan,Karnataka,13.01961,76.14759,Available
+AMB-0917,Advanced,Hassan,Karnataka,12.99442,76.14866,Available
+AMB-0918,Basic,Hassan,Karnataka,12.98259,76.13918,Available
+AMB-0919,Basic,Haveri,Karnataka,14.69268,75.41164,Available
+AMB-0920,Basic,Haveri,Karnataka,14.70127,75.42116,Available
+AMB-0921,Basic,Haveri,Karnataka,14.72129,75.35188,Available
+AMB-0922,Patient Transport,Haveri,Karnataka,14.74586,75.36332,Available
+AMB-0923,Advanced,Haveri,Karnataka,14.72948,75.43289,Busy
+AMB-0924,Advanced,Haveri,Karnataka,14.738,75.40157,Busy
+AMB-0925,Patient Transport,Kodagu,Karnataka,12.37018,75.74253,Busy
+AMB-0926,Basic,Kodagu,Karnataka,12.39254,75.72477,Available
+AMB-0927,Advanced,Kodagu,Karnataka,12.38835,75.71729,Available
+AMB-0928,Advanced,Kodagu,Karnataka,12.3547,75.7384,Available
+AMB-0929,Advanced,Kolar,Karnataka,12.96753,78.10191,Available
+AMB-0930,Advanced,Kolar,Karnataka,13.04071,78.10061,Available
+AMB-0931,Patient Transport,Kolar,Karnataka,12.95754,78.16214,Available
+AMB-0932,Basic,Kolar,Karnataka,12.9769,78.15285,Available
+AMB-0933,Basic,Koppal,Karnataka,15.35239,76.29779,Available
+AMB-0934,Advanced,Koppal,Karnataka,15.27092,76.30648,Available
+AMB-0935,Basic,Koppal,Karnataka,15.33479,76.26749,Available
+AMB-0936,Basic,Koppal,Karnataka,15.29845,76.2684,Busy
+AMB-0937,Basic,Koppal,Karnataka,15.28575,76.3069,Available
+AMB-0938,Basic,Mandya,Karnataka,12.55955,76.89968,Available
+AMB-0939,Advanced,Mandya,Karnataka,12.52296,76.86489,Available
+AMB-0940,Basic,Mandya,Karnataka,12.53713,76.87215,Available
+AMB-0941,Basic,Mandya,Karnataka,12.54451,76.86283,Available
+AMB-0942,Patient Transport,Mandya,Karnataka,12.5448,76.89915,Available
+AMB-0943,Basic,Mandya,Karnataka,12.4889,76.93433,Available
+AMB-0944,Basic,Mysuru,Karnataka,12.31311,76.60547,Available
+AMB-0945,Patient Transport,Mysuru,Karnataka,12.26856,76.60863,Busy
+AMB-0946,Advanced,Mysuru,Karnataka,12.29442,76.68892,Available
+AMB-0947,Patient Transport,Raichur,Karnataka,16.18366,77.35458,Available
+AMB-0948,Basic,Raichur,Karnataka,16.18394,77.335,Available
+AMB-0949,Advanced,Raichur,Karnataka,16.23875,77.35625,Available
+AMB-0950,Basic,Raichur,Karnataka,16.23056,77.38616,Available
+AMB-0951,Basic,Raichur,Karnataka,16.19982,77.30715,Available
+AMB-0952,Patient Transport,Ramanagara,Karnataka,12.74979,77.35048,Busy
+AMB-0953,Advanced,Ramanagara,Karnataka,12.77701,77.38588,Busy
+AMB-0954,Basic,Ramanagara,Karnataka,12.75517,77.42294,Available
+AMB-0955,Basic,Ramanagara,Karnataka,12.78301,77.4006,Available
+AMB-0956,Basic,Ramanagara,Karnataka,12.77672,77.40251,Available
+AMB-0957,Patient Transport,Ramanagara,Karnataka,12.73745,77.40961,Available
+AMB-0958,Basic,Shivamogga,Karnataka,13.90644,75.59469,Busy
+AMB-0959,Basic,Shivamogga,Karnataka,13.94082,75.57247,Available
+AMB-0960,Basic,Shivamogga,Karnataka,13.95535,75.51881,Available
+AMB-0961,Basic,Tumakuru,Karnataka,13.30798,77.14443,Available
+AMB-0962,Basic,Tumakuru,Karnataka,13.33005,77.12254,Available
+AMB-0963,Advanced,Tumakuru,Karnataka,13.34391,77.12519,Busy
+AMB-0964,Advanced,Udupi,Karnataka,13.32844,74.77497,Available
+AMB-0965,Basic,Udupi,Karnataka,13.34261,74.72197,Available
+AMB-0966,Basic,Udupi,Karnataka,13.35766,74.77017,Busy
+AMB-0967,Advanced,Udupi,Karnataka,13.3619,74.74126,Available
+AMB-0968,Basic,Udupi,Karnataka,13.30856,74.73665,Available
+AMB-0969,Advanced,Udupi,Karnataka,13.35682,74.76727,Available
+AMB-0970,Patient Transport,Uttara Kannada,Karnataka,14.65204,74.41626,Available
+AMB-0971,Basic,Uttara Kannada,Karnataka,14.59603,74.40618,Available
+AMB-0972,Advanced,Uttara Kannada,Karnataka,14.66279,74.40916,Available
+AMB-0973,Advanced,Vijayapura,Karnataka,13.30528,77.84556,Busy
+AMB-0974,Advanced,Vijayapura,Karnataka,13.28943,77.77116,Available
+AMB-0975,Patient Transport,Vijayapura,Karnataka,13.27414,77.75435,Available
+AMB-0976,Advanced,Vijayapura,Karnataka,13.2687,77.76794,Available
+AMB-0977,Basic,Vijayapura,Karnataka,13.24557,77.76673,Busy
+AMB-0978,Basic,Alappuzha,Kerala,9.31984,76.46286,Available
+AMB-0979,Advanced,Alappuzha,Kerala,9.28719,76.41327,Available
+AMB-0980,Patient Transport,Alappuzha,Kerala,9.37183,76.43906,Busy
+AMB-0981,Basic,Alappuzha,Kerala,9.34096,76.4237,Busy
+AMB-0982,Advanced,Alappuzha,Kerala,9.30644,76.44496,Available
+AMB-0983,Basic,Alappuzha,Kerala,9.30975,76.49895,Busy
+AMB-0984,Patient Transport,Ernakulam,Kerala,10.02063,76.3189,Available
+AMB-0985,Patient Transport,Ernakulam,Kerala,9.99563,76.33841,Busy
+AMB-0986,Patient Transport,Ernakulam,Kerala,9.9852,76.30748,Available
+AMB-0987,Basic,Ernakulam,Kerala,9.95094,76.26816,Available
+AMB-0988,Patient Transport,Ernakulam,Kerala,10.007,76.2844,Available
+AMB-0989,Advanced,Idukki,Kerala,9.84395,76.986,Available
+AMB-0990,Basic,Idukki,Kerala,9.91035,76.98489,Available
+AMB-0991,Patient Transport,Idukki,Kerala,9.89064,76.93814,Busy
+AMB-0992,Basic,Idukki,Kerala,9.93769,76.97109,Busy
+AMB-0993,Basic,Idukki,Kerala,9.86295,76.97633,Busy
+AMB-0994,Basic,Kannur,Kerala,11.90797,75.404,Available
+AMB-0995,Advanced,Kannur,Kerala,11.83647,75.32821,Busy
+AMB-0996,Basic,Kannur,Kerala,11.82514,75.40608,Busy
+AMB-0997,Patient Transport,Kannur,Kerala,11.8616,75.35191,Busy
+AMB-0998,Basic,Kasaragod,Kerala,12.55866,75.02677,Available
+AMB-0999,Basic,Kasaragod,Kerala,12.51789,74.94058,Busy
+AMB-1000,Basic,Kasaragod,Kerala,12.5143,74.98542,Available
+AMB-1001,Advanced,Kasaragod,Kerala,12.4777,75.03282,Available
+AMB-1002,Basic,Kasaragod,Kerala,12.52914,74.93635,Available
+AMB-1003,Basic,Kollam,Kerala,8.90449,76.59011,Available
+AMB-1004,Basic,Kollam,Kerala,8.89035,76.62545,Available
+AMB-1005,Basic,Kollam,Kerala,8.86427,76.63421,Available
+AMB-1006,Basic,Kottayam,Kerala,9.55956,76.48527,Available
+AMB-1007,Basic,Kottayam,Kerala,9.55155,76.49915,Available
+AMB-1008,Basic,Kottayam,Kerala,9.57966,76.48674,Busy
+AMB-1009,Basic,Kottayam,Kerala,9.62213,76.48981,Available
+AMB-1010,Patient Transport,Kottayam,Kerala,9.62651,76.52385,Available
+AMB-1011,Advanced,Kottayam,Kerala,9.57157,76.52837,Available
+AMB-1012,Basic,Kozhikode,Kerala,11.22563,75.75488,Available
+AMB-1013,Patient Transport,Kozhikode,Kerala,11.21893,75.80779,Available
+AMB-1014,Basic,Kozhikode,Kerala,11.26505,75.81433,Available
+AMB-1015,Basic,Kozhikode,Kerala,11.24441,75.80129,Available
+AMB-1016,Advanced,Kozhikode,Kerala,11.27429,75.78718,Busy
+AMB-1017,Basic,Kozhikode,Kerala,11.24181,75.78438,Busy
+AMB-1018,Patient Transport,Malappuram,Kerala,11.06129,76.05265,Available
+AMB-1019,Basic,Malappuram,Kerala,11.03994,76.10477,Available
+AMB-1020,Advanced,Malappuram,Kerala,11.08035,76.10889,Available
+AMB-1021,Basic,Malappuram,Kerala,11.046,76.05569,Available
+AMB-1022,Basic,Malappuram,Kerala,11.08765,76.05112,Available
+AMB-1023,Patient Transport,Malappuram,Kerala,11.0595,76.08269,Busy
+AMB-1024,Basic,Palakkad,Kerala,10.82215,76.60522,Available
+AMB-1025,Basic,Palakkad,Kerala,10.81112,76.66769,Available
+AMB-1026,Basic,Palakkad,Kerala,10.74629,76.68639,Available
+AMB-1027,Basic,Palakkad,Kerala,10.81382,76.64511,Busy
+AMB-1028,Basic,Palakkad,Kerala,10.79854,76.60115,Busy
+AMB-1029,Basic,Palakkad,Kerala,10.75967,76.66647,Available
+AMB-1030,Basic,Pathanamthitta,Kerala,9.29861,76.68362,Available
+AMB-1031,Patient Transport,Pathanamthitta,Kerala,9.24728,76.72838,Busy
+AMB-1032,Advanced,Pathanamthitta,Kerala,9.242,76.72525,Busy
+AMB-1033,Advanced,Pathanamthitta,Kerala,9.23246,76.74052,Available
+AMB-1034,Advanced,Perintalmanna,Kerala,10.98949,76.2115,Available
+AMB-1035,Advanced,Perintalmanna,Kerala,11.00601,76.22472,Available
+AMB-1036,Basic,Perintalmanna,Kerala,10.95589,76.18054,Busy
+AMB-1037,Patient Transport,Perintalmanna,Kerala,10.95992,76.22745,Available
+AMB-1038,Patient Transport,Perintalmanna,Kerala,11.02023,76.22824,Available
+AMB-1039,Basic,Perintalmanna,Kerala,10.95483,76.20365,Available
+AMB-1040,Basic,Thiruvananthapuram,Kerala,8.56236,76.93035,Available
+AMB-1041,Advanced,Thiruvananthapuram,Kerala,8.53874,76.96948,Available
+AMB-1042,Basic,Thiruvananthapuram,Kerala,8.53667,76.9383,Busy
+AMB-1043,Advanced,Thiruvananthapuram,Kerala,8.54353,76.91382,Available
+AMB-1044,Advanced,Thiruvananthapuram,Kerala,8.50102,76.90544,Available
+AMB-1045,Basic,Thrissur,Kerala,10.54133,76.22621,Available
+AMB-1046,Advanced,Thrissur,Kerala,10.49642,76.16637,Available
+AMB-1047,Advanced,Thrissur,Kerala,10.49624,76.17466,Available
+AMB-1048,Advanced,Thrissur,Kerala,10.55035,76.18772,Available
+AMB-1049,Basic,Wayanad,Kerala,11.67336,76.11291,Available
+AMB-1050,Basic,Wayanad,Kerala,11.70103,76.03751,Available
+AMB-1051,Advanced,Wayanad,Kerala,11.64595,76.06098,Available
+AMB-1052,Advanced,Wayanad,Kerala,11.6495,76.1239,Available
+AMB-1053,Basic,Wayanad,Kerala,11.6326,76.13179,Available
+AMB-1054,Basic,Wayanad,Kerala,11.72883,76.05905,Busy
+AMB-1055,Basic,Balaghat,Madhya Pradesh,21.83998,80.18594,Busy
+AMB-1056,Basic,Balaghat,Madhya Pradesh,21.83102,80.16504,Available
+AMB-1057,Advanced,Balaghat,Madhya Pradesh,21.76709,80.22757,Available
+AMB-1058,Basic,Balaghat,Madhya Pradesh,21.82673,80.1537,Busy
+AMB-1059,Patient Transport,Barwani,Madhya Pradesh,22.01163,74.89566,Available
+AMB-1060,Advanced,Barwani,Madhya Pradesh,22.0465,74.89182,Available
+AMB-1061,Patient Transport,Barwani,Madhya Pradesh,22.04614,74.92132,Available
+AMB-1062,Basic,Barwani,Madhya Pradesh,22.06511,74.87712,Available
+AMB-1063,Patient Transport,Betul,Madhya Pradesh,21.95639,77.9137,Available
+AMB-1064,Advanced,Betul,Madhya Pradesh,21.92683,77.93033,Available
+AMB-1065,Basic,Betul,Madhya Pradesh,21.95486,77.93004,Busy
+AMB-1066,Patient Transport,Betul,Madhya Pradesh,21.90056,77.87048,Available
+AMB-1067,Basic,Betul,Madhya Pradesh,21.87017,77.94105,Available
+AMB-1068,Advanced,Bhind,Madhya Pradesh,26.56301,78.7863,Available
+AMB-1069,Advanced,Bhind,Madhya Pradesh,26.5411,78.78413,Busy
+AMB-1070,Advanced,Bhind,Madhya Pradesh,26.59479,78.75332,Available
+AMB-1071,Basic,Bhind,Madhya Pradesh,26.59068,78.79145,Available
+AMB-1072,Advanced,Bhind,Madhya Pradesh,26.55933,78.81065,Busy
+AMB-1073,Advanced,Bhind,Madhya Pradesh,26.54514,78.79931,Available
+AMB-1074,Advanced,Bhopal,Madhya Pradesh,23.25936,77.40136,Available
+AMB-1075,Basic,Bhopal,Madhya Pradesh,23.26061,77.42392,Available
+AMB-1076,Advanced,Bhopal,Madhya Pradesh,23.21651,77.41494,Available
+AMB-1077,Basic,Burhanpur,Madhya Pradesh,21.27251,76.18313,Available
+AMB-1078,Basic,Burhanpur,Madhya Pradesh,21.33356,76.21129,Available
+AMB-1079,Advanced,Burhanpur,Madhya Pradesh,21.32842,76.17734,Available
+AMB-1080,Advanced,Burhanpur,Madhya Pradesh,21.2707,76.26453,Available
+AMB-1081,Basic,Chhatarpur,Madhya Pradesh,24.84145,79.19272,Available
+AMB-1082,Patient Transport,Chhatarpur,Madhya Pradesh,24.85976,79.23605,Available
+AMB-1083,Advanced,Chhatarpur,Madhya Pradesh,24.83046,79.23006,Busy
+AMB-1084,Patient Transport,Chhindwara,Madhya Pradesh,22.1035,78.89728,Available
+AMB-1085,Advanced,Chhindwara,Madhya Pradesh,22.02638,78.94018,Available
+AMB-1086,Advanced,Chhindwara,Madhya Pradesh,22.02533,78.96248,Available
+AMB-1087,Advanced,Damoh,Madhya Pradesh,23.84373,79.45006,Available
+AMB-1088,Basic,Damoh,Madhya Pradesh,23.79648,79.46186,Available
+AMB-1089,Advanced,Damoh,Madhya Pradesh,23.85183,79.436,Available
+AMB-1090,Patient Transport,Dewas,Madhya Pradesh,22.96728,76.10048,Busy
+AMB-1091,Basic,Dewas,Madhya Pradesh,22.97559,76.08341,Available
+AMB-1092,Basic,Dewas,Madhya Pradesh,22.96683,76.0383,Available
+AMB-1093,Advanced,Dewas,Madhya Pradesh,22.94827,76.04604,Busy
+AMB-1094,Basic,Dewas,Madhya Pradesh,22.91573,76.02924,Available
+AMB-1095,Patient Transport,Dhar,Madhya Pradesh,22.58148,75.2825,Available
+AMB-1096,Patient Transport,Dhar,Madhya Pradesh,22.55346,75.33466,Available
+AMB-1097,Basic,Dhar,Madhya Pradesh,22.60666,75.3081,Busy
+AMB-1098,Basic,Dhar,Madhya Pradesh,22.55507,75.28803,Available
+AMB-1099,Patient Transport,Gwalior,Madhya Pradesh,26.18731,78.15619,Available
+AMB-1100,Advanced,Gwalior,Madhya Pradesh,26.21923,78.15231,Available
+AMB-1101,Basic,Gwalior,Madhya Pradesh,26.21058,78.1794,Busy
+AMB-1102,Advanced,Gwalior,Madhya Pradesh,26.24428,78.14011,Available
+AMB-1103,Basic,Gwalior,Madhya Pradesh,26.24316,78.16873,Busy
+AMB-1104,Basic,Harda,Madhya Pradesh,22.40391,77.05529,Busy
+AMB-1105,Patient Transport,Harda,Madhya Pradesh,22.34487,77.07891,Available
+AMB-1106,Basic,Harda,Madhya Pradesh,22.39994,77.05188,Available
+AMB-1107,Basic,Harda,Madhya Pradesh,22.37619,77.02859,Available
+AMB-1108,Basic,Harda,Madhya Pradesh,22.32725,77.08679,Available
+AMB-1109,Advanced,Hoshangabad,Madhya Pradesh,22.69326,77.71255,Available
+AMB-1110,Advanced,Hoshangabad,Madhya Pradesh,22.65054,77.73716,Available
+AMB-1111,Advanced,Hoshangabad,Madhya Pradesh,22.69055,77.7298,Available
+AMB-1112,Basic,Hoshangabad,Madhya Pradesh,22.70552,77.77975,Available
+AMB-1113,Basic,Hoshangabad,Madhya Pradesh,22.67527,77.76068,Available
+AMB-1114,Patient Transport,Hoshangabad,Madhya Pradesh,22.68816,77.72778,Available
+AMB-1115,Basic,Indore,Madhya Pradesh,22.76198,75.81669,Available
+AMB-1116,Basic,Indore,Madhya Pradesh,22.7044,75.8398,Available
+AMB-1117,Basic,Indore,Madhya Pradesh,22.70005,75.90649,Available
+AMB-1118,Patient Transport,Indore,Madhya Pradesh,22.71379,75.82231,Available
+AMB-1119,Patient Transport,Indore,Madhya Pradesh,22.68954,75.84511,Busy
+AMB-1120,Patient Transport,Indore,Madhya Pradesh,22.68081,75.81318,Busy
+AMB-1121,Patient Transport,Jabalpur,Madhya Pradesh,23.20283,79.88324,Available
+AMB-1122,Basic,Jabalpur,Madhya Pradesh,23.16582,79.88414,Available
+AMB-1123,Advanced,Jabalpur,Madhya Pradesh,23.14119,79.93419,Available
+AMB-1124,Basic,Jabalpur,Madhya Pradesh,23.19381,79.896,Available
+AMB-1125,Basic,Jhabua,Madhya Pradesh,22.81027,74.59477,Available
+AMB-1126,Basic,Jhabua,Madhya Pradesh,22.73974,74.61174,Available
+AMB-1127,Basic,Jhabua,Madhya Pradesh,22.81418,74.54875,Available
+AMB-1128,Patient Transport,Katni,Madhya Pradesh,23.78275,80.44397,Available
+AMB-1129,Basic,Katni,Madhya Pradesh,23.81892,80.45489,Available
+AMB-1130,Basic,Katni,Madhya Pradesh,23.86752,80.41038,Available
+AMB-1131,Advanced,Katni,Madhya Pradesh,23.82664,80.44986,Available
+AMB-1132,Basic,Katni,Madhya Pradesh,23.83379,80.39058,Available
+AMB-1133,Basic,Khandwa,Madhya Pradesh,21.85635,76.33279,Available
+AMB-1134,Patient Transport,Khandwa,Madhya Pradesh,21.88578,76.32484,Available
+AMB-1135,Basic,Khandwa,Madhya Pradesh,21.82664,76.39725,Busy
+AMB-1136,Patient Transport,Khandwa,Madhya Pradesh,21.88284,76.31981,Available
+AMB-1137,Advanced,Khargone,Madhya Pradesh,21.96493,75.82529,Busy
+AMB-1138,Advanced,Khargone,Madhya Pradesh,22.0187,75.80982,Available
+AMB-1139,Basic,Khargone,Madhya Pradesh,22.05321,75.87805,Available
+AMB-1140,Advanced,Khargone,Madhya Pradesh,21.97683,75.80093,Available
+AMB-1141,Patient Transport,Khargone,Madhya Pradesh,22.04241,75.81797,Available
+AMB-1142,Advanced,Khargone,Madhya Pradesh,21.96968,75.88664,Busy
+AMB-1143,Advanced,Mandsaur,Madhya Pradesh,24.07523,75.03469,Available
+AMB-1144,Advanced,Mandsaur,Madhya Pradesh,24.09069,75.0373,Busy
+AMB-1145,Basic,Mandsaur,Madhya Pradesh,24.0217,75.05076,Busy
+AMB-1146,Patient Transport,Mandsaur,Madhya Pradesh,24.04908,75.09345,Busy
+AMB-1147,Basic,Morena,Madhya Pradesh,26.46456,77.9619,Available
+AMB-1148,Patient Transport,Morena,Madhya Pradesh,26.50746,78.00931,Available
+AMB-1149,Advanced,Morena,Madhya Pradesh,26.46886,77.95136,Available
+AMB-1150,Advanced,Morena,Madhya Pradesh,26.45917,78.03336,Available
+AMB-1151,Advanced,Morena,Madhya Pradesh,26.46416,77.9875,Available
+AMB-1152,Basic,Neemuch,Madhya Pradesh,24.42882,74.89197,Available
+AMB-1153,Basic,Neemuch,Madhya Pradesh,24.4669,74.88975,Busy
+AMB-1154,Advanced,Neemuch,Madhya Pradesh,24.43221,74.90823,Busy
+AMB-1155,Patient Transport,Neemuch,Madhya Pradesh,24.47459,74.84801,Available
+AMB-1156,Basic,Panna,Madhya Pradesh,24.74565,80.19272,Busy
+AMB-1157,Advanced,Panna,Madhya Pradesh,24.70745,80.22584,Available
+AMB-1158,Advanced,Panna,Madhya Pradesh,24.73217,80.20234,Available
+AMB-1159,Basic,Panna,Madhya Pradesh,24.71372,80.2197,Busy
+AMB-1160,Advanced,Raisen,Madhya Pradesh,25.53699,85.16462,Available
+AMB-1161,Advanced,Raisen,Madhya Pradesh,25.56049,85.09603,Available
+AMB-1162,Basic,Raisen,Madhya Pradesh,25.52788,85.17386,Available
+AMB-1163,Basic,Raisen,Madhya Pradesh,25.55874,85.09656,Available
+AMB-1164,Basic,Rajgarh,Madhya Pradesh,23.93318,76.87037,Available
+AMB-1165,Basic,Rajgarh,Madhya Pradesh,23.92711,76.95076,Available
+AMB-1166,Basic,Rajgarh,Madhya Pradesh,23.90091,76.86381,Available
+AMB-1167,Patient Transport,Rajgarh,Madhya Pradesh,23.95814,76.94958,Available
+AMB-1168,Advanced,Ratlam,Madhya Pradesh,23.37199,75.06728,Available
+AMB-1169,Basic,Ratlam,Madhya Pradesh,23.29269,75.03257,Available
+AMB-1170,Advanced,Ratlam,Madhya Pradesh,23.31968,75.06674,Available
+AMB-1171,Patient Transport,Ratlam,Madhya Pradesh,23.31914,75.02569,Busy
+AMB-1172,Patient Transport,Ratlam,Madhya Pradesh,23.33782,75.05359,Available
+AMB-1173,Basic,Rewa,Madhya Pradesh,24.53297,81.33877,Available
+AMB-1174,Advanced,Rewa,Madhya Pradesh,24.50639,81.35946,Available
+AMB-1175,Basic,Rewa,Madhya Pradesh,24.48205,81.35907,Available
+AMB-1176,Basic,Rewa,Madhya Pradesh,24.54731,81.35117,Available
+AMB-1177,Basic,Sagar,Madhya Pradesh,23.86029,78.7845,Available
+AMB-1178,Basic,Sagar,Madhya Pradesh,23.86141,78.7614,Available
+AMB-1179,Advanced,Sagar,Madhya Pradesh,23.85716,78.81946,Available
+AMB-1180,Basic,Sagar,Madhya Pradesh,23.86673,78.74061,Busy
+AMB-1181,Advanced,Sagar,Madhya Pradesh,23.8852,78.76678,Busy
+AMB-1182,Basic,Sagar,Madhya Pradesh,23.8431,78.75476,Available
+AMB-1183,Patient Transport,Satna,Madhya Pradesh,24.62544,80.81826,Available
+AMB-1184,Advanced,Satna,Madhya Pradesh,24.58279,80.872,Busy
+AMB-1185,Advanced,Satna,Madhya Pradesh,24.63484,80.78874,Available
+AMB-1186,Basic,Satna,Madhya Pradesh,24.63645,80.81516,Available
+AMB-1187,Advanced,Sehore,Madhya Pradesh,23.21399,77.04735,Available
+AMB-1188,Advanced,Sehore,Madhya Pradesh,23.2515,77.08479,Available
+AMB-1189,Patient Transport,Sehore,Madhya Pradesh,23.25141,77.06514,Available
+AMB-1190,Basic,Sehore,Madhya Pradesh,23.20532,77.13592,Available
+AMB-1191,Advanced,Seoni,Madhya Pradesh,15.62008,77.30803,Available
+AMB-1192,Patient Transport,Seoni,Madhya Pradesh,15.6588,77.25839,Available
+AMB-1193,Basic,Seoni,Madhya Pradesh,15.58226,77.2816,Busy
+AMB-1194,Advanced,Seoni,Madhya Pradesh,15.59117,77.29664,Available
+AMB-1195,Basic,Shahdol,Madhya Pradesh,22.72561,75.87148,Available
+AMB-1196,Basic,Shahdol,Madhya Pradesh,22.69773,75.88675,Available
+AMB-1197,Advanced,Shahdol,Madhya Pradesh,22.70196,75.80834,Available
+AMB-1198,Basic,Shajapur,Madhya Pradesh,23.72059,76.06437,Busy
+AMB-1199,Basic,Shajapur,Madhya Pradesh,23.74708,76.06059,Available
+AMB-1200,Basic,Shajapur,Madhya Pradesh,23.66725,75.98193,Available
+AMB-1201,Basic,Shajapur,Madhya Pradesh,23.75022,76.05795,Available
+AMB-1202,Patient Transport,Shajapur,Madhya Pradesh,23.75648,75.97396,Available
+AMB-1203,Advanced,Shivpuri,Madhya Pradesh,25.37711,77.65963,Available
+AMB-1204,Patient Transport,Shivpuri,Madhya Pradesh,25.45481,77.60852,Available
+AMB-1205,Patient Transport,Shivpuri,Madhya Pradesh,25.40915,77.63942,Available
+AMB-1206,Basic,Shivpuri,Madhya Pradesh,25.4358,77.62063,Available
+AMB-1207,Advanced,Shivpuri,Madhya Pradesh,25.40606,77.68768,Available
+AMB-1208,Basic,Tikamgarh,Madhya Pradesh,24.74778,78.8054,Available
+AMB-1209,Patient Transport,Tikamgarh,Madhya Pradesh,24.71969,78.81186,Available
+AMB-1210,Advanced,Tikamgarh,Madhya Pradesh,24.77585,78.87297,Available
+AMB-1211,Basic,Tikamgarh,Madhya Pradesh,24.74634,78.83164,Available
+AMB-1212,Patient Transport,Tikamgarh,Madhya Pradesh,24.77132,78.83399,Busy
+AMB-1213,Advanced,Ujjain,Madhya Pradesh,23.13913,75.83314,Available
+AMB-1214,Patient Transport,Ujjain,Madhya Pradesh,23.14982,75.73856,Available
+AMB-1215,Patient Transport,Ujjain,Madhya Pradesh,23.14088,75.76601,Available
+AMB-1216,Patient Transport,Ujjain,Madhya Pradesh,23.21649,75.76824,Busy
+AMB-1217,Advanced,Umaria,Madhya Pradesh,23.81632,80.92967,Available
+AMB-1218,Basic,Umaria,Madhya Pradesh,23.83963,80.93051,Available
+AMB-1219,Basic,Umaria,Madhya Pradesh,23.78233,80.94253,Available
+AMB-1220,Basic,Vidisha,Madhya Pradesh,23.48245,77.85335,Available
+AMB-1221,Basic,Vidisha,Madhya Pradesh,23.52526,77.81245,Available
+AMB-1222,Patient Transport,Vidisha,Madhya Pradesh,23.55141,77.81492,Available
+AMB-1223,Basic,Vidisha,Madhya Pradesh,23.56023,77.81157,Available
+AMB-1224,Basic,Ahmednagar,Maharashtra,19.13115,74.69632,Busy
+AMB-1225,Basic,Ahmednagar,Maharashtra,19.0815,74.74534,Busy
+AMB-1226,Patient Transport,Ahmednagar,Maharashtra,19.13354,74.74736,Busy
+AMB-1227,Advanced,Akola,Maharashtra,20.72302,77.02525,Busy
+AMB-1228,Advanced,Akola,Maharashtra,20.7025,76.98508,Busy
+AMB-1229,Patient Transport,Akola,Maharashtra,20.70276,77.01746,Available
+AMB-1230,Advanced,Akola,Maharashtra,20.70247,76.99507,Available
+AMB-1231,Patient Transport,Amravati,Maharashtra,20.92663,77.78947,Available
+AMB-1232,Advanced,Amravati,Maharashtra,20.97566,77.76483,Available
+AMB-1233,Basic,Amravati,Maharashtra,20.92257,77.76563,Available
+AMB-1234,Advanced,Amravati,Maharashtra,20.94787,77.73225,Available
+AMB-1235,Patient Transport,Amravati,Maharashtra,20.9671,77.75209,Available
+AMB-1236,Advanced,Aurangabad,Maharashtra,19.86625,75.33466,Available
+AMB-1237,Advanced,Aurangabad,Maharashtra,19.92355,75.3317,Available
+AMB-1238,Patient Transport,Aurangabad,Maharashtra,19.88526,75.37175,Available
+AMB-1239,Advanced,Aurangabad,Maharashtra,19.88062,75.31693,Available
+AMB-1240,Basic,Aurangabad,Maharashtra,19.91925,75.35073,Available
+AMB-1241,Basic,Beed,Maharashtra,18.94661,75.7546,Available
+AMB-1242,Basic,Beed,Maharashtra,18.99667,75.77863,Available
+AMB-1243,Patient Transport,Beed,Maharashtra,18.96959,75.77458,Available
+AMB-1244,Basic,Beed,Maharashtra,18.95074,75.76816,Busy
+AMB-1245,Patient Transport,Beed,Maharashtra,19.01255,75.77617,Available
+AMB-1246,Basic,Beed,Maharashtra,18.9984,75.75479,Available
+AMB-1247,Basic,Bhandara,Maharashtra,21.20445,79.67378,Busy
+AMB-1248,Patient Transport,Bhandara,Maharashtra,21.19679,79.69734,Busy
+AMB-1249,Advanced,Bhandara,Maharashtra,21.18616,79.65687,Busy
+AMB-1250,Patient Transport,Bhandara,Maharashtra,21.13125,79.69593,Busy
+AMB-1251,Basic,Bhandara,Maharashtra,21.18101,79.70369,Available
+AMB-1252,Patient Transport,Buldhana,Maharashtra,20.59343,76.58467,Available
+AMB-1253,Basic,Buldhana,Maharashtra,20.60819,76.55261,Available
+AMB-1254,Advanced,Buldhana,Maharashtra,20.6174,76.53327,Available
+AMB-1255,Patient Transport,Buldhana,Maharashtra,20.6539,76.52988,Busy
+AMB-1256,Advanced,Buldhana,Maharashtra,20.58334,76.52163,Available
+AMB-1257,Advanced,Chandrapur,Maharashtra,20.01796,79.26244,Available
+AMB-1258,Patient Transport,Chandrapur,Maharashtra,20.00647,79.33822,Available
+AMB-1259,Patient Transport,Chandrapur,Maharashtra,19.98278,79.2943,Available
+AMB-1260,Patient Transport,Chandrapur,Maharashtra,19.95893,79.27144,Available
+AMB-1261,Basic,Chandrapur,Maharashtra,19.97028,79.32195,Available
+AMB-1262,Basic,Chandrapur,Maharashtra,20.01312,79.3065,Available
+AMB-1263,Advanced,Dhule,Maharashtra,20.92471,74.73621,Available
+AMB-1264,Advanced,Dhule,Maharashtra,20.86843,74.79803,Busy
+AMB-1265,Patient Transport,Dhule,Maharashtra,20.93211,74.77139,Available
+AMB-1266,Basic,Gondia,Maharashtra,21.47114,80.21853,Available
+AMB-1267,Advanced,Gondia,Maharashtra,21.462,80.21011,Available
+AMB-1268,Patient Transport,Gondia,Maharashtra,21.46158,80.15323,Available
+AMB-1269,Advanced,Hingoli,Maharashtra,19.7003,77.13466,Busy
+AMB-1270,Basic,Hingoli,Maharashtra,19.6839,77.16888,Available
+AMB-1271,Basic,Hingoli,Maharashtra,19.74565,77.12542,Available
+AMB-1272,Advanced,Hingoli,Maharashtra,19.72443,77.165,Available
+AMB-1273,Advanced,Hingoli,Maharashtra,19.66988,77.14785,Available
+AMB-1274,Basic,Hingoli,Maharashtra,19.74552,77.12458,Available
+AMB-1275,Patient Transport,Jalgaon,Maharashtra,20.95908,75.52376,Available
+AMB-1276,Advanced,Jalgaon,Maharashtra,20.97277,75.55727,Busy
+AMB-1277,Basic,Jalgaon,Maharashtra,21.02774,75.5611,Busy
+AMB-1278,Patient Transport,Jalgaon,Maharashtra,20.99194,75.52104,Available
+AMB-1279,Patient Transport,Jalgaon,Maharashtra,20.97307,75.5622,Busy
+AMB-1280,Basic,Jalna,Maharashtra,19.83723,75.91893,Available
+AMB-1281,Advanced,Jalna,Maharashtra,19.82772,75.91939,Busy
+AMB-1282,Basic,Jalna,Maharashtra,19.80997,75.89504,Available
+AMB-1283,Advanced,Jalna,Maharashtra,19.86845,75.90842,Available
+AMB-1284,Advanced,Jalna,Maharashtra,19.84067,75.86968,Busy
+AMB-1285,Basic,Jalna,Maharashtra,19.88593,75.90005,Available
+AMB-1286,Basic,Kolhapur,Maharashtra,16.70812,74.22864,Busy
+AMB-1287,Advanced,Kolhapur,Maharashtra,16.72019,74.22051,Available
+AMB-1288,Patient Transport,Kolhapur,Maharashtra,16.68052,74.25167,Available
+AMB-1289,Advanced,Latur,Maharashtra,18.40743,76.52988,Available
+AMB-1290,Advanced,Latur,Maharashtra,18.36655,76.56514,Available
+AMB-1291,Patient Transport,Latur,Maharashtra,18.34976,76.52015,Available
+AMB-1292,Basic,Latur,Maharashtra,18.3705,76.53871,Available
+AMB-1293,Advanced,Mumbai,Maharashtra,19.05207,72.87131,Busy
+AMB-1294,Basic,Mumbai,Maharashtra,19.10632,72.82407,Busy
+AMB-1295,Basic,Mumbai,Maharashtra,19.10685,72.84949,Busy
+AMB-1296,Patient Transport,Nagpur,Maharashtra,21.15891,79.05631,Available
+AMB-1297,Patient Transport,Nagpur,Maharashtra,21.15322,79.12325,Available
+AMB-1298,Basic,Nagpur,Maharashtra,21.17968,79.10797,Available
+AMB-1299,Basic,Nagpur,Maharashtra,21.09674,79.10869,Available
+AMB-1300,Patient Transport,Nanded,Maharashtra,19.12717,77.34113,Available
+AMB-1301,Basic,Nanded,Maharashtra,19.19929,77.27992,Available
+AMB-1302,Advanced,Nanded,Maharashtra,19.11219,77.31391,Available
+AMB-1303,Advanced,Nanded,Maharashtra,19.11197,77.30401,Available
+AMB-1304,Basic,Nanded,Maharashtra,19.10839,77.3326,Busy
+AMB-1305,Patient Transport,Nandurbar,Maharashtra,21.42218,74.37864,Busy
+AMB-1306,Advanced,Nandurbar,Maharashtra,21.43394,74.38461,Busy
+AMB-1307,Advanced,Nandurbar,Maharashtra,21.45884,74.40859,Available
+AMB-1308,Basic,Nashik,Maharashtra,20.02023,73.82103,Available
+AMB-1309,Basic,Nashik,Maharashtra,19.9859,73.80873,Busy
+AMB-1310,Basic,Nashik,Maharashtra,20.00098,73.83896,Available
+AMB-1311,Basic,Nashik,Maharashtra,19.95297,73.8395,Available
+AMB-1312,Basic,Nashik,Maharashtra,20.03279,73.77381,Busy
+AMB-1313,Advanced,Nashik,Maharashtra,19.97645,73.76011,Available
+AMB-1314,Advanced,Osmanabad,Maharashtra,17.98992,76.06008,Available
+AMB-1315,Advanced,Osmanabad,Maharashtra,18.00869,76.10959,Available
+AMB-1316,Basic,Osmanabad,Maharashtra,17.96361,76.0236,Busy
+AMB-1317,Basic,Osmanabad,Maharashtra,17.99891,76.10034,Available
+AMB-1318,Basic,Osmanabad,Maharashtra,18.05653,76.10225,Busy
+AMB-1319,Basic,Osmanabad,Maharashtra,17.99397,76.05484,Available
+AMB-1320,Basic,Parbhani,Maharashtra,19.29168,76.79244,Available
+AMB-1321,Advanced,Parbhani,Maharashtra,19.2984,76.7406,Available
+AMB-1322,Patient Transport,Parbhani,Maharashtra,19.21466,76.73987,Available
+AMB-1323,Basic,Parbhani,Maharashtra,19.30277,76.73029,Available
+AMB-1324,Basic,Parbhani,Maharashtra,19.22819,76.7307,Available
+AMB-1325,Advanced,Parbhani,Maharashtra,19.25659,76.74278,Available
+AMB-1326,Basic,Pune,Maharashtra,18.52993,73.86831,Available
+AMB-1327,Basic,Pune,Maharashtra,18.50416,73.89033,Available
+AMB-1328,Basic,Pune,Maharashtra,18.48251,73.87515,Available
+AMB-1329,Patient Transport,Raigarh,Maharashtra,18.81831,73.12302,Available
+AMB-1330,Basic,Raigarh,Maharashtra,18.75107,73.06073,Available
+AMB-1331,Advanced,Raigarh,Maharashtra,18.79434,73.09047,Busy
+AMB-1332,Basic,Raigarh,Maharashtra,18.74899,73.13134,Available
+AMB-1333,Advanced,Raigarh,Maharashtra,18.74056,73.0953,Available
+AMB-1334,Patient Transport,Ratnagiri,Maharashtra,17.55298,73.52717,Available
+AMB-1335,Advanced,Ratnagiri,Maharashtra,17.56153,73.51539,Available
+AMB-1336,Basic,Ratnagiri,Maharashtra,17.50941,73.51283,Available
+AMB-1337,Basic,Ratnagiri,Maharashtra,17.55148,73.52742,Available
+AMB-1338,Advanced,Sangli,Maharashtra,16.88185,74.55705,Available
+AMB-1339,Basic,Sangli,Maharashtra,16.81534,74.57528,Available
+AMB-1340,Basic,Sangli,Maharashtra,16.8797,74.57623,Available
+AMB-1341,Basic,Satara,Maharashtra,17.65417,74.21017,Available
+AMB-1342,Patient Transport,Satara,Maharashtra,17.68224,74.14814,Available
+AMB-1343,Basic,Satara,Maharashtra,17.69928,74.15902,Available
+AMB-1344,Basic,Satara,Maharashtra,17.71531,74.20635,Available
+AMB-1345,Patient Transport,Sindhudurg,Maharashtra,15.97255,73.71765,Available
+AMB-1346,Basic,Sindhudurg,Maharashtra,16.04447,73.71124,Available
+AMB-1347,Basic,Sindhudurg,Maharashtra,15.97484,73.70678,Available
+AMB-1348,Basic,Solapur,Maharashtra,17.61973,75.92446,Busy
+AMB-1349,Basic,Solapur,Maharashtra,17.63199,75.89778,Available
+AMB-1350,Patient Transport,Solapur,Maharashtra,17.62441,75.94347,Available
+AMB-1351,Basic,Thane,Maharashtra,19.18289,72.95325,Available
+AMB-1352,Basic,Thane,Maharashtra,19.17071,72.93705,Available
+AMB-1353,Basic,Thane,Maharashtra,19.14823,72.98039,Available
+AMB-1354,Advanced,Thane,Maharashtra,19.1591,72.96335,Available
+AMB-1355,Advanced,Thane,Maharashtra,19.23239,73.02439,Available
+AMB-1356,Advanced,Thane,Maharashtra,19.16009,72.97501,Available
