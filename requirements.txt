@@ -1,3 +1,5 @@
-streamlit>=1.50
-pandas>=1.5
-numpy>=1.23
+# Packages MedEm needs on a normal Python server (my computer or Streamlit Community Cloud).
+# Lowest version = what runs on my Mac (Python 3.9); highest = newest version I tested (Python 3.11+).
+streamlit>=1.50,<1.69
+pandas>=2.2,<3.2
+numpy>=1.26,<2.5

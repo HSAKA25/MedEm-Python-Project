@@ -72,7 +72,7 @@ So pandas does not guess types. Pincodes and phone numbers must stay as text (le
 Filter to ambulances with status "Available" and the chosen type, compute the haversine distance from the pickup point to each, sort by distance and take the first. If the best one is more than 100 km away, or none is available, the app says no ambulance is available. Time: `minutes = distance_km / 40 * 60`, rounded, minimum 1. 40 km/h is an assumption stated on the page; it ignores traffic and roads.
 
 **9. How is a request saved and the ambulance marked busy?**
-`save_request` appends one row to `data/requests.csv` with `to_csv(mode="a")`, writing the header only if the file is new. `mark_ambulance_busy` loads `ambulances.csv`, changes that row's status to "Busy" and writes the file back.
+`save_request` first makes sure the `data/` folder exists (`mkdir(parents=True, exist_ok=True)`), then appends one row to `data/requests.csv` with `to_csv(mode="a")`, writing the header only if the file is new. `mark_ambulance_busy` loads `ambulances.csv`, changes that row's status to "Busy" and writes the file back.
 
 **10. How does validation work?**
 Name needs at least 2 characters and the phone must be 10 digits starting with 6-9 (optionally with +91). The landmark is optional and saved as "Not given" if empty. All problems are collected in a list and shown together in one `st.error` box; nothing is saved until the list is empty. Typed latitude/longitude must lie inside India's bounding box.
@@ -86,8 +86,8 @@ The sidebar radio is created with `key="page"`, so its value lives in `st.sessio
 **13. How does the "Get directions" link work? Do you use the Google Maps API?**
 No API and no key. It is only a normal web link, `https://www.google.com/maps/dir/?api=1&destination=<lat>,<lon>`, built from the hospital's coordinates. When the user clicks it, the browser opens Google Maps, which finds the route from the user's own location. My app never contacts Google.
 
-**14. Why do you build file paths with `os.path` and `__file__`?**
-`os.path.dirname(os.path.abspath(__file__))` gives the folder that contains the script, so `data/` is always found no matter which folder the terminal is in or which computer runs it. There are no hard-coded `C:\` or `/Users/...` paths.
+**14. Why do you build file paths with `Path(__file__)`?**
+`Path(__file__).resolve().parent` is the folder that contains `utils.py`, and `BASE_FOLDER / "data" / "hospitals.csv"` joins the parts. So `data/` is always found no matter which folder the app was started from or which computer (or server) runs it. There are no hard-coded `C:\` or `/Users/...` paths.
 
 **15. What are the limitations and how would you improve the project?**
 Only about a third of hospitals have a usable location; distances are straight-line; time uses a fixed speed; ambulances are sample data; CSV storage is not suitable for many users. Improvements: geocode pincodes/addresses to recover missing locations, use a routing API for road distance, use browser GPS, store data in a database, and connect to a real ambulance service.
@@ -100,6 +100,10 @@ Stlite puts the files in Pyodide's temporary in-memory filesystem. `save_request
 
 **18. Why are `numpy` and `pandas` listed in `index.html` as well as `requirements.txt`?**
 `requirements.txt` is for the normal local `streamlit run app.py` workflow. A browser cannot use the Mac Python environment, so stlite's `requirements` option separately loads the packages supported by Pyodide. Streamlit itself is already bundled by stlite. The browser versions are newer (Python 3.14, pandas 3.0.2, Streamlit 1.65) than on my Mac (Python 3.9, pandas 2.3, Streamlit 1.50), so I tested the code with both.
+
+**19. What is the difference between the Streamlit Cloud and the GitHub Pages versions?**
+On Streamlit Cloud, `app.py` runs as normal **server-side Python**: a server installs `requirements.txt`, runs the code and sends the page to the browser, and its files reset when the app restarts.
+On GitHub Pages, **Python runs in the visitor's browser** (stlite/Pyodide): the server only hands out files, every visitor gets their own copy of the app, and its files reset when the page is reloaded.
 
 ---
 
@@ -132,3 +136,4 @@ Stlite puts the files in Pyodide's temporary in-memory filesystem. `save_request
 - Maximum ambulance search distance: 100 km. Assumed speed: 40 km/h.
 - Needs Streamlit 1.50 or newer.
 - GitHub Pages: `index.html` + stlite 1.14.0 (Pyodide). Files are mounted by URL; `.nojekyll` stops Jekyll; requests reset on reload.
+- Streamlit Cloud: server runs `app.py` on Python 3.11 with `requirements.txt`; requests reset when the app restarts or sleeps.

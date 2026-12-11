@@ -38,6 +38,7 @@ def create_ambulance_file():
             })
 
     table = pd.DataFrame(rows)
+    AMBULANCE_FILE.parent.mkdir(parents=True, exist_ok=True)   # create data/ if it is missing
     table.to_csv(AMBULANCE_FILE, index=False)
     return table
 

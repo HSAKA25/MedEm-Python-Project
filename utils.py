@@ -1,17 +1,19 @@
 """utils.py - helper functions for MedEm: loading, cleaning, distance, saving."""
-import os
 from datetime import datetime
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import streamlit as st
 
-# ---------- File paths (built from this file's folder, so they work on any computer) ----------
-BASE_FOLDER = os.path.dirname(os.path.abspath(__file__))
-DATA_FOLDER = os.path.join(BASE_FOLDER, "data")
-HOSPITAL_FILE = os.path.join(DATA_FOLDER, "hospitals.csv")
-AMBULANCE_FILE = os.path.join(DATA_FOLDER, "ambulances.csv")
-REQUEST_FILE = os.path.join(DATA_FOLDER, "requests.csv")
+# ---------- File paths ----------
+# Built from the folder that contains this file (not the folder the app was started from),
+# so data/ is always found: on my Mac, on Streamlit Cloud and in the browser (stlite).
+BASE_FOLDER = Path(__file__).resolve().parent
+DATA_FOLDER = BASE_FOLDER / "data"
+HOSPITAL_FILE = DATA_FOLDER / "hospitals.csv"
+AMBULANCE_FILE = DATA_FOLDER / "ambulances.csv"
+REQUEST_FILE = DATA_FOLDER / "requests.csv"
 
 # ---------- Settings ----------
 INDIA_LAT = (6.5, 37.5)               # rough latitude range of India
@@ -48,7 +50,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
 
 def clean_hospitals():
     """Read data/hospitals.csv and clean it. Returns (clean table, report of what was removed/fixed)."""
-    if not os.path.exists(HOSPITAL_FILE):
+    if not HOSPITAL_FILE.exists():
         raise FileNotFoundError("data/hospitals.csv is missing. Put the National Hospital Directory CSV there.")
 
     # Read everything as text first, so nothing is changed by accident
@@ -148,7 +150,7 @@ def mark_ambulance_busy(ambulance_id):
 
 def load_requests():
     """Read saved requests. Returns an empty table if nothing has been saved yet."""
-    if not os.path.exists(REQUEST_FILE):
+    if not REQUEST_FILE.exists():
         return pd.DataFrame()
     return pd.read_csv(REQUEST_FILE)
 
@@ -156,7 +158,8 @@ def load_requests():
 def save_request(request):
     """Append one request (a dictionary) as a new row in data/requests.csv."""
     row = pd.DataFrame([request])
-    first_time = not os.path.exists(REQUEST_FILE)       # write the header only for a new file
+    REQUEST_FILE.parent.mkdir(parents=True, exist_ok=True)   # create data/ if it is missing
+    first_time = not REQUEST_FILE.exists()                   # write the header only for a new file
     row.to_csv(REQUEST_FILE, mode="a", header=first_time, index=False)
 
 

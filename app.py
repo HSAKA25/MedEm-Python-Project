@@ -1,6 +1,4 @@
 """app.py - MedEm user interface (Streamlit).  Run with:  streamlit run app.py"""
-import os
-
 import pandas as pd
 import streamlit as st
 
@@ -18,7 +16,7 @@ EMERGENCY_TYPES = ["Accident / Injury", "Heart problem / Chest pain", "Breathing
                    "Pregnancy / Delivery", "Stroke", "Burns", "Poisoning", "Other"]
 DEMO_WARNING = "Demo only. No ambulance is dispatched. In a real emergency call 112 or 108."
 DEMO_NOTE = ("Demo only — no ambulance is dispatched. In an emergency call 112 or 108. "
-             "Requests are kept only until the page is reloaded.")
+             "Requests are kept only until the app restarts.")
 
 # Nicer column names for tables on screen
 SHOW_NAMES = {"name": "Hospital", "distance_km": "Distance (km)", "address": "Address",
@@ -27,7 +25,7 @@ SHOW_NAMES = {"name": "Hospital", "distance_km": "Distance (km)", "address": "Ad
 
 # Load the hospital data (cached) and make sure sample ambulances exist
 hospitals, report = load_hospitals()
-if not os.path.exists(AMBULANCE_FILE):
+if not AMBULANCE_FILE.exists():     # e.g. a fresh server: build the sample ambulances
     create_ambulance_file()
 
 

@@ -1,6 +1,7 @@
 # MedEm - Find Hospitals and Request an Ambulance (India)
 
-**Live app:** <https://hsaka25.github.io/MedEm-Python-Project/>
+- **Live demo (GitHub Pages, Python runs in your browser):** <https://hsaka25.github.io/MedEm-Python-Project/>
+- **Live demo (Streamlit Cloud):** _add the link here after deploying, e.g. https://medem.streamlit.app_
 
 A small Streamlit web app (MCA Python project).
 **Demo only. No ambulance is dispatched. In a real emergency call 112 or 108.**
@@ -27,6 +28,21 @@ Python in the visitor's browser with Pyodide (WebAssembly Python).
 To try the browser version on your own computer, run `python3 -m http.server 8000` in this folder and open
 <http://localhost:8000>.
 
+## Deploy on Streamlit Community Cloud
+
+On Streamlit Community Cloud, `app.py` runs on a real Python server (no HTML needed). Cloud installs the packages
+in `requirements.txt` and ignores `index.html` and `.nojekyll`.
+
+1. Go to <https://share.streamlit.io> and sign in with GitHub.
+2. Click **Create app** → **Deploy a public app from GitHub**.
+3. Repository `HSAKA25/MedEm-Python-Project`, branch `main`, main file path `app.py`.
+4. Pick a custom subdomain (for example `medem`).
+5. Open **Advanced settings** and choose **Python 3.11**.
+6. Click **Deploy**. The first start takes a few minutes while the packages are installed.
+
+Files written by the app (`data/requests.csv`, ambulance statuses) are reset whenever the app restarts or goes to
+sleep after a period without visitors. That is fine for this demo, and the app says so in the sidebar.
+
 ## Files
 
 | File | Purpose |
@@ -44,7 +60,8 @@ To try the browser version on your own computer, run `python3 -m http.server 800
 
 ## Requirements
 
-Python 3.9 or newer. Check with `python3 --version` (Mac) or `py --version` (Windows).
+Python 3.9 or newer on your own computer (choose Python 3.11 on Streamlit Cloud).
+Check with `python3 --version` (Mac) or `py --version` (Windows).
 
 ## Run on Mac
 
@@ -91,6 +108,7 @@ python utils.py                 # print the data-cleaning report in the terminal
   (the file is rebuilt with the same fixed seed).
 - When running locally, saved requests stay in `data/requests.csv`. To empty the Dashboard's request chart, delete that file.
 - On the GitHub Pages version, requests and ambulance status reset whenever the page is reloaded.
+- On Streamlit Cloud, they reset whenever the app restarts or goes to sleep.
 
 ## Things to know
 
