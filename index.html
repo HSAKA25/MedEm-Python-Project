@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MedEm</title>
+    <!-- No icon file: this empty icon stops the browser asking for a missing favicon.ico -->
+    <link rel="icon" href="data:," />
+    <!-- stlite runs Streamlit + Python (Pyodide) inside the browser. The version is pinned on purpose. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
+    <style>
+      html, body, #root { height: 100%; margin: 0; }
+      #loading {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+        margin: 0; padding: 0.75rem; text-align: center;
+        font-family: sans-serif; background: #fff3cd; color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>MedEm needs JavaScript enabled to run in your browser.</noscript>
+
+    <!-- Banner shown while Python starts; removed when the app's sidebar appears (see below). -->
+    <p id="loading">Loading MedEm... The first visit can take a minute while Python starts in your browser.</p>
+    <div id="root"></div>
+
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+
+      mount(
+        {
+          // Python packages to install in the browser (Streamlit itself is already part of stlite)
+          requirements: ["numpy", "pandas"],
+          entrypoint: "app.py",
+          // "viewer" hides Streamlit's developer menu and Deploy button for visitors
+          streamlitConfig: { "client.toolbarMode": "viewer" },
+          // Each file is downloaded from this website by URL (relative path) and placed
+          // in the browser's temporary file system at the same path.
+          files: {
+            "app.py": { url: "./app.py" },
+            "utils.py": { url: "./utils.py" },
+            "generate_ambulances.py": { url: "./generate_ambulances.py" },
+            "data/hospitals.csv": { url: "./data/hospitals.csv" },
+            "data/ambulances.csv": { url: "./data/ambulances.csv" },
+          },
+        },
+        document.getElementById("root"),
+      );
+
+      // Every half second: once the Streamlit sidebar exists, the app is ready, so remove the banner.
+      const timer = setInterval(() => {
+        if (document.querySelector('[data-testid="stSidebar"]')) {
+          document.getElementById("loading").remove();
+          clearInterval(timer);
+        }
+      }, 500);
+    </script>
+  </body>
+</html>

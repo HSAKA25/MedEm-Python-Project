@@ -45,7 +45,7 @@ The bottom of `app.py` builds the sidebar (page radio and Reset button) and call
 
 ---
 
-## Part 2: 15 likely questions and answers
+## Part 2: Likely questions and answers
 
 **1. Why Streamlit, and how does a Streamlit app run?**
 It turns a normal Python script into a web app with no HTML, CSS or JavaScript, and widgets such as `st.selectbox` return Python values directly. Streamlit re-runs the whole script from top to bottom every time the user touches a widget. Widget values are kept between runs, and `st.button` returns True only on the run right after the click.
@@ -92,6 +92,15 @@ No API and no key. It is only a normal web link, `https://www.google.com/maps/di
 **15. What are the limitations and how would you improve the project?**
 Only about a third of hospitals have a usable location; distances are straight-line; time uses a fixed speed; ambulances are sample data; CSV storage is not suitable for many users. Improvements: geocode pincodes/addresses to recover missing locations, use a routing API for road distance, use browser GPS, store data in a database, and connect to a real ambulance service.
 
+**16. How can this Streamlit project run on GitHub Pages when Pages cannot run Python?**
+`index.html` loads stlite, which brings a WebAssembly version of Python called Pyodide into the browser. Stlite then runs the same `app.py` as a Streamlit app entirely on the visitor's device. GitHub Pages only has to serve the HTML, Python files, and CSV files.
+
+**17. Why do requests disappear after reloading the GitHub Pages version?**
+Stlite puts the files in Pyodide's temporary in-memory filesystem. `save_request()` can still write a CSV during one browser session, but the filesystem is recreated when the page reloads. This is deliberate for a safe demo: there is no backend, database, or persistent personal data.
+
+**18. Why are `numpy` and `pandas` listed in `index.html` as well as `requirements.txt`?**
+`requirements.txt` is for the normal local `streamlit run app.py` workflow. A browser cannot use the Mac Python environment, so stlite's `requirements` option separately loads the packages supported by Pyodide. Streamlit itself is already bundled by stlite. The browser versions are newer (Python 3.14, pandas 3.0.2, Streamlit 1.65) than on my Mac (Python 3.9, pandas 2.3, Streamlit 1.50), so I tested the code with both.
+
 ---
 
 ## Part 3: Where each required Streamlit element appears
@@ -122,3 +131,4 @@ Only about a third of hospitals have a usable location; distances are straight-l
 - `st.expander("More options")` hides optional inputs; widgets inside an expander still work and still return their values.
 - Maximum ambulance search distance: 100 km. Assumed speed: 40 km/h.
 - Needs Streamlit 1.50 or newer.
+- GitHub Pages: `index.html` + stlite 1.14.0 (Pyodide). Files are mounted by URL; `.nojekyll` stops Jekyll; requests reset on reload.

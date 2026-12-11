@@ -113,6 +113,17 @@ The sidebar button **Reset sample ambulances** re-runs the ambulance generator s
   The "More options" expander opens automatically so the user can type latitude/longitude.
   Request Ambulance works only if the user types latitude/longitude; otherwise it shows a message with 112 and 108.
 
+### 3.6 Deployment on GitHub Pages (stlite)
+
+GitHub Pages can host static files but cannot run a Python server. To publish MedEm there, `index.html` loads
+stlite (`@stlite/browser` 1.14.0), which runs Streamlit and the same Python code in the visitor's browser through
+Pyodide, a WebAssembly build of Python. The page downloads `app.py`, `utils.py`, `generate_ambulances.py` and the
+two CSV files by URL into the browser's temporary file system and installs numpy and pandas through stlite's
+`requirements` option. If `data/ambulances.csv` were missing, `app.py` would call `create_ambulance_file()` to
+build it in the browser. The file system is intentionally temporary, so requests and changed ambulance statuses
+are reset on reload; no database, API key or backend is used, and the code still runs unchanged with
+`streamlit run app.py`.
+
 ## 4. Streamlit and library components used
 
 | Component | Where it is used |
@@ -149,6 +160,11 @@ result; manual coordinates inside a no-coordinate district; coordinates outside 
 input; a valid request (saved, ambulance marked busy); a critical request; no ambulance available; the dashboard
 with and without requests; the reset button restoring the original ambulance file.
 
+The same tests were also run with the newer library versions used in the browser (Python 3.13, pandas 3.0.2,
+Streamlit 1.65) and passed. The GitHub Pages version was then tested in Google Chrome from a local web server
+(`python3 -m http.server 8000`): the app loads, every page works, a request is saved, the CSV download works, and
+after a reload the requests are gone.
+
 ## 6. Limitations
 
 1. **Only 33% of hospitals have a usable location.** Uttar Pradesh, Tamil Nadu, Rajasthan, Punjab, Telangana,
@@ -168,6 +184,9 @@ with and without requests; the reset button restoring the original ambulance fil
 9. CSV files are not safe for many users at once. Phone numbers in `requests.csv` are stored as plain text.
 10. The cleaned data is cached; if `hospitals.csv` is replaced, the server must be restarted.
 11. The app needs Streamlit 1.50 or newer (for `width="stretch"` buttons and bordered containers).
+12. On GitHub Pages, requests and ambulance statuses are kept only until the page is reloaded, the first visit
+    needs an internet connection and some time to download Python, and the browser console shows one harmless
+    message from stlite when the CSV download button is drawn (the download itself works).
 
 ## 7. Future scope
 

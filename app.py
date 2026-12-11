@@ -17,6 +17,8 @@ AMBULANCE_TYPES = ["Basic", "Advanced", "Patient Transport"]
 EMERGENCY_TYPES = ["Accident / Injury", "Heart problem / Chest pain", "Breathing difficulty",
                    "Pregnancy / Delivery", "Stroke", "Burns", "Poisoning", "Other"]
 DEMO_WARNING = "Demo only. No ambulance is dispatched. In a real emergency call 112 or 108."
+DEMO_NOTE = ("Demo only — no ambulance is dispatched. In an emergency call 112 or 108. "
+             "Requests are kept only until the page is reloaded.")
 
 # Nicer column names for tables on screen
 SHOW_NAMES = {"name": "Hospital", "distance_km": "Distance (km)", "address": "Address",
@@ -301,6 +303,7 @@ def show_dashboard():
 
 # ---------- Sidebar navigation ----------
 st.sidebar.title("MedEm")
+st.sidebar.caption(DEMO_NOTE)
 page = st.sidebar.radio("Go to", PAGES, key="page")      # the key lets the Home buttons change the page
 
 # Reset button: rebuilds the sample ambulances (same seed, so everything is Available/Busy as at the start)
