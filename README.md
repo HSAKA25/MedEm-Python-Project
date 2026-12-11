@@ -1,7 +1,6 @@
 # MedEm - Find Hospitals and Request an Ambulance (India)
 
 - **Live demo (GitHub Pages, Python runs in your browser):** <https://hsaka25.github.io/MedEm-Python-Project/>
-- **Live demo (Streamlit Cloud):** _add the link here after deploying, e.g. https://medem.streamlit.app_
 
 A small Streamlit web app (MCA Python project).
 **Demo only. No ambulance is dispatched. In a real emergency call 112 or 108.**
@@ -28,27 +27,32 @@ Python in the visitor's browser with Pyodide (WebAssembly Python).
 To try the browser version on your own computer, run `python3 -m http.server 8000` in this folder and open
 <http://localhost:8000>.
 
-## Deploy on Streamlit Community Cloud
+## Location detection ("📍 Use my location")
 
-On Streamlit Community Cloud, `app.py` runs on a real Python server (no HTML needed). Cloud installs the packages
-in `requirements.txt` and ignores `index.html` and `.nojekyll`.
+On **Find Hospitals** and **Request Ambulance** there is a **📍 Use my location** button under State/District.
 
-1. Go to <https://share.streamlit.io> and sign in with GitHub.
-2. Click **Create app** → **Deploy a public app from GitHub**.
-3. Repository `HSAKA25/MedEm-Python-Project`, branch `main`, main file path `app.py`.
-4. Pick a custom subdomain (for example `medem`).
-5. Open **Advanced settings** and choose **Python 3.11**.
-6. Click **Deploy**. The first start takes a few minutes while the packages are installed.
+1. Click it. The browser asks whether MedEm may see your location (only the first time). Click **Allow**.
+2. A few lines of JavaScript (a Streamlit custom component in `app.py`) call the browser's Geolocation API and
+   send the latitude, longitude and accuracy back to Python.
+3. `read_browser_location()` in `utils.py` checks the values (real numbers, inside India).
+4. The app shows *"Using your location: 18.52040, 73.85670 (accurate to about 30 m)"* and uses that point for the
+   nearest hospitals and for the ambulance request. **Change location** goes back to the district centre or the
+   latitude/longitude you type under "More options".
 
-Files written by the app (`data/requests.csv`, ambulance statuses) are reset whenever the app restarts or goes to
-sleep after a period without visitors. That is fine for this demo, and the app says so in the sidebar.
+If location is blocked, not available, takes longer than 10 seconds, the browser has no location support, or the
+position is outside India, the app shows a short message and you can still use the district centre or type your
+coordinates. Your location stays in your browser: it is not sent to any server or map service.
+
+The browser only offers location on secure pages: GitHub Pages (HTTPS) and `http://localhost` both work.
+On a laptop the position may come from Wi-Fi and be less exact than on a phone. With older Streamlit versions
+(for example 1.50) the button is hidden and the manual input still works.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `app.py` | The user interface (4 pages) |
-| `utils.py` | Loading, cleaning, distance (haversine), saving requests |
+| `utils.py` | Loading, cleaning, distance (haversine), checking the browser location, saving requests |
 | `generate_ambulances.py` | Creates `data/ambulances.csv` (sample data, fixed seed) |
 | `requirements.txt` | Python packages needed |
 | `index.html` | Starts the app in the browser with stlite (GitHub Pages) |
@@ -56,11 +60,12 @@ sleep after a period without visitors. That is fine for this demo, and the app s
 | `data/hospitals.csv` | Hospital directory (input) |
 | `data/ambulances.csv` | Sample ambulances (created automatically if missing) |
 | `data/requests.csv` | Saved ambulance requests (created on the first request) |
-| `REPORT.md`, `VIVA.md` | Project report and viva notes |
+| `tests/` | Automatic tests (see "Run the tests" below) |
+| `REPORT.md` | Project report |
 
 ## Requirements
 
-Python 3.9 or newer on your own computer (choose Python 3.11 on Streamlit Cloud).
+Python 3.9 or newer.
 Check with `python3 --version` (Mac) or `py --version` (Windows).
 
 ## Run on Mac
@@ -93,6 +98,17 @@ or use Command Prompt instead.
 The app opens at <http://localhost:8501>. Stop it with `Ctrl + C` in the terminal.
 Next time you only need to activate the environment and run `streamlit run app.py`.
 
+## Run the tests
+
+With the environment activated, in the project folder:
+
+```bash
+python3 -m unittest discover tests      # Windows: py -m unittest discover tests
+```
+
+The tests use only Python's built-in `unittest` and Streamlit's `AppTest`. They run the app on a temporary copy of
+the project, so your `data/` files are not changed and no files are left behind.
+
 ## Useful commands
 
 ```bash
@@ -108,12 +124,12 @@ python utils.py                 # print the data-cleaning report in the terminal
   (the file is rebuilt with the same fixed seed).
 - When running locally, saved requests stay in `data/requests.csv`. To empty the Dashboard's request chart, delete that file.
 - On the GitHub Pages version, requests and ambulance status reset whenever the page is reloaded.
-- On Streamlit Cloud, they reset whenever the app restarts or goes to sleep.
 
 ## Things to know
 
 - Only about **one third of the hospitals have a usable map location**, and several states have none
   (for example Uttar Pradesh, Tamil Nadu, Rajasthan). Those hospitals are still listed (name, address, pincode),
-  but distance and map cannot be shown. In those districts you can type your own latitude/longitude.
+  but distance and map cannot be shown. In those districts you can use **📍 Use my location** or type your own
+  latitude/longitude.
 - Distances are **straight-line**, not road distance. Time estimates assume an average speed of 40 km/h.
 - If `data/hospitals.csv` is missing the app stops with an error. Put the CSV from data.gov.in there.

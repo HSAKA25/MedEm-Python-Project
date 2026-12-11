@@ -34,10 +34,11 @@ by a script. The app always tells the user to call **112** or **108** in a real 
 | File | Role |
 |---|---|
 | `app.py` | User interface: sidebar navigation and four pages |
-| `utils.py` | Data loading and cleaning, haversine distance, nearest ambulance, saving requests |
+| `utils.py` | Data loading and cleaning, haversine distance, checking the browser location, nearest ambulance, saving requests |
 | `generate_ambulances.py` | Creates `data/ambulances.csv` (sample data, fixed seed 42) |
 | `data/hospitals.csv` | National Hospital Directory (input) |
 | `data/ambulances.csv`, `data/requests.csv` | Changing data written by the app |
+| `tests/` | Automatic tests (`unittest` and Streamlit's `AppTest`) |
 
 ### 3.2 Data cleaning (`clean_hospitals`)
 
@@ -65,8 +66,8 @@ The interface was simplified so that a stressed user sees the important things f
 | Page | Layout |
 |---|---|
 | **Home** | 112 and 108 call links at the top, then two large buttons (Find Hospital, Request Ambulance) that switch page, then the three metrics, then data-source notes. |
-| **Find Hospitals** | State and district first. Radius slider, name/pincode search and own latitude/longitude are inside an expander called "More options". Result: the 3 nearest hospitals as bordered cards (name, distance, address, "Get directions" link), then the map, then the full table (with CSV download) in an expander. |
-| **Request Ambulance** | State and district, then a short form: Name, Phone, Ambulance (radio), Emergency (selectbox), Critical case (checkbox). Landmark (optional) and own latitude/longitude are inside "More options". Problems are shown in one error box and the result in one success box. |
+| **Find Hospitals** | State and district first, with a **📍 Use my location** button under them. Radius slider, name/pincode search and own latitude/longitude are inside an expander called "More options". Result: the 3 nearest hospitals as bordered cards (name, distance, address, "Get directions" link), then the map, then the full table (with CSV download) in an expander. |
+| **Request Ambulance** | State and district with **📍 Use my location**, then a short form: Name, Phone, Ambulance (radio), Emergency (selectbox), Critical case (checkbox). Landmark (optional) and own latitude/longitude are inside "More options". Problems are shown in one error box and the result in one success box. |
 | **Dashboard** | Four charts grouped in three tabs: Hospitals, Ambulances, Requests. |
 
 ### 3.4 Workflow
@@ -106,12 +107,14 @@ The sidebar button **Reset sample ambulances** re-runs the ambulance generator s
 
 ### 3.5 Handling missing locations
 
-- If a district has hospital coordinates, its default point is the **median** latitude/longitude of those hospitals.
-  The user may type their own latitude/longitude instead (More options).
+- If the user clicks **📍 Use my location** and the browser shares a position inside India, that point is used
+  (section 3.7).
+- Otherwise, if a district has hospital coordinates, its default point is the **median** latitude/longitude of those
+  hospitals. The user may type their own latitude/longitude instead (More options).
 - If a district has no coordinates, Find Hospitals shows a plain list (name, address, pincode) with name and pincode
   search and the message *"Location not available, so distance and map can't be shown."*
   The "More options" expander opens automatically so the user can type latitude/longitude.
-  Request Ambulance works only if the user types latitude/longitude; otherwise it shows a message with 112 and 108.
+  Request Ambulance works only with a detected or typed location; otherwise it shows a message with 112 and 108.
 
 ### 3.6 Deployment on GitHub Pages (stlite)
 
@@ -124,6 +127,21 @@ build it in the browser. The file system is intentionally temporary, so requests
 are reset on reload; no database, API key or backend is used, and the code still runs unchanged with
 `streamlit run app.py`.
 
+### 3.7 Location detection
+
+The **📍 Use my location** button lets the browser supply the user's position instead of the district centre.
+Python cannot read the browser's location by itself, so a small Streamlit custom component
+(`st.components.v2.component`) adds a button with a few lines of JavaScript. When it is clicked, the browser asks
+for permission and `navigator.geolocation.getCurrentPosition` returns the latitude, longitude and accuracy (or an
+error code). The JavaScript sends this answer to Python with `setTriggerValue`, which reruns the script.
+`read_browser_location()` in `utils.py` then checks it: both values must be real numbers and inside India.
+A good location is kept in `st.session_state`, shown rounded to 5 decimals with a **Change location** button, and
+used for the haversine search on Find Hospitals and for the ambulance request. Each failure gets a friendly
+message and the app falls back to the district centre or typed coordinates: permission blocked, position not
+available, timeout (10 seconds), a browser without location support, and a position outside India. The location
+never leaves the browser: no map service or API key is used. Older Streamlit versions without custom components
+v2 (such as 1.50) simply hide the button and keep the manual input.
+
 ## 4. Streamlit and library components used
 
 | Component | Where it is used |
@@ -131,7 +149,8 @@ are reset on reload; no database, API key or backend is used, and the code still
 | `st.set_page_config`, `st.title`, `st.header`, `st.subheader`, `st.markdown`, `st.caption`, `st.text` | Page text; helplines as `tel:` links; hospital cards |
 | `st.sidebar`, `st.radio` (with `key="page"`) | Page navigation |
 | `st.button` (with `on_click`, `type="primary"`, `width="stretch"`) | Large Home buttons; Reset sample ambulances |
-| `st.session_state` | Lets the Home buttons change the selected page |
+| `st.session_state` | Lets the Home buttons change the selected page; keeps the detected location |
+| `st.components.v2.component` | "📍 Use my location" button (JavaScript Geolocation API) |
 | `st.selectbox` | State, district, emergency type |
 | `st.checkbox`, `st.number_input` | Critical case, own latitude/longitude |
 | `st.text_input` | Name, phone, landmark, hospital-name and pincode search |
@@ -165,6 +184,16 @@ Streamlit 1.65) and passed. The GitHub Pages version was then tested in Google C
 (`python3 -m http.server 8000`): the app loads, every page works, a request is saved, the CSV download works, and
 after a reload the requests are gone.
 
+**Location detection.** The `tests/` folder has 25 automatic tests (`python3 -m unittest discover tests`):
+`test_location.py` checks `read_browser_location()` with good values, every browser error code, missing, non-numeric,
+NaN/infinite and outside-India values; `test_app.py` runs the pages with `AppTest` on a temporary copy of the
+project (detected location, Change location, error message with district-centre fallback, manual coordinates, and
+requests with a detected and a default location). All pass with Streamlit 1.68; with Streamlit 1.50 the four tests
+that need the button are skipped and the rest pass. In Chrome (stlite, `http://localhost:8000`) the permission was
+allowed, blocked, made unavailable, timed out, removed (no geolocation API) and set to a point outside India:
+the detected point gave the nearest hospitals and an ambulance request; every error showed its message and the
+district centre and manual input still worked; no new console errors appeared.
+
 ## 6. Limitations
 
 1. **Only 33% of hospitals have a usable location.** Uttar Pradesh, Tamil Nadu, Rajasthan, Punjab, Telangana,
@@ -183,14 +212,19 @@ after a reload the requests are gone.
 8. The source has a few naming errors (for example one row has a district name in the State column) which were left unchanged.
 9. CSV files are not safe for many users at once. Phone numbers in `requests.csv` are stored as plain text.
 10. The cleaned data is cached; if `hospitals.csv` is replaced, the server must be restarted.
-11. The app needs Streamlit 1.50 or newer (for `width="stretch"` buttons and bordered containers).
+11. The app needs Streamlit 1.50 or newer (for `width="stretch"` buttons and bordered containers). The
+    location button needs a newer Streamlit with custom components v2; stlite on GitHub Pages has it.
 12. On GitHub Pages, requests and ambulance statuses are kept only until the page is reloaded, the first visit
     needs an internet connection and some time to download Python, and the browser console shows one harmless
     message from stlite when the CSV download button is drawn (the download itself works).
+13. **Detected location** depends on the device: a phone with GPS is usually accurate to a few metres, but a
+    desktop may only know its position from Wi-Fi or the internet connection and can be off by several kilometres.
+    The browser only offers location on secure pages (HTTPS or localhost). The detected point does not change the
+    State/District dropdowns, so a request saves the chosen district together with the detected coordinates.
 
 ## 7. Future scope
 
-A real ambulance/booking API, GPS location from the browser, road-distance routing, a database instead of CSV,
+A real ambulance/booking API, road-distance routing, a database instead of CSV,
 and geocoding of addresses/pincodes to recover the missing hospital locations.
 
 ## 8. Screenshots

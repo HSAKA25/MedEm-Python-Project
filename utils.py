@@ -1,4 +1,5 @@
-"""utils.py - helper functions for MedEm: loading, cleaning, distance, saving."""
+"""utils.py - helper functions for MedEm: loading, cleaning, distance, location, saving."""
+import math
 from datetime import datetime
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import streamlit as st
 
 # ---------- File paths ----------
 # Built from the folder that contains this file (not the folder the app was started from),
-# so data/ is always found: on my Mac, on Streamlit Cloud and in the browser (stlite).
+# so data/ is always found: on my computer and in the browser (stlite on GitHub Pages).
 BASE_FOLDER = Path(__file__).resolve().parent
 DATA_FOLDER = BASE_FOLDER / "data"
 HOSPITAL_FILE = DATA_FOLDER / "hospitals.csv"
@@ -39,6 +40,52 @@ COLUMNS = {
 def inside_india(lat, lon):
     """True if the point lies inside India's rough bounding box."""
     return INDIA_LAT[0] <= lat <= INDIA_LAT[1] and INDIA_LON[0] <= lon <= INDIA_LON[1]
+
+
+# ---------- Location sent by the browser ("📍 Use my location") ----------
+FALLBACK_HINT = "Use the district centre, or type your latitude/longitude under 'More options'."
+
+# Error codes of the browser's Geolocation API, turned into friendly messages
+LOCATION_ERRORS = {
+    1: "You blocked location access. To use it, allow location for this site in your browser settings. ",
+    2: "Your position could not be found right now. ",
+    3: "Finding your location took too long. You can try again. ",
+    "unsupported": "This browser cannot share its location. ",
+}
+
+
+def read_browser_location(value):
+    """Check what the browser sent back.
+
+    The JavaScript sends either {"lat": ..., "lon": ..., "accuracy": ...} or {"error": code}.
+    Returns (location, message): location is (lat, lon, accuracy_in_metres) or None,
+    and message is a friendly text to show, or None when there is nothing to say.
+    """
+    if not isinstance(value, dict):              # the button has not been clicked yet
+        return None, None
+
+    if "error" in value:                         # permission denied, timeout, ...
+        reason = LOCATION_ERRORS.get(value["error"], "Your location could not be read. ")
+        return None, reason + FALLBACK_HINT
+
+    try:
+        lat = float(value["lat"])
+        lon = float(value["lon"])
+    except (KeyError, TypeError, ValueError):    # missing or not a number
+        return None, "Your location could not be read. " + FALLBACK_HINT
+    if not (math.isfinite(lat) and math.isfinite(lon)):
+        return None, "Your location could not be read. " + FALLBACK_HINT
+    if not inside_india(lat, lon):
+        return None, ("Your location ({:.4f}, {:.4f}) is outside India, so MedEm can't use it. "
+                      .format(lat, lon) + FALLBACK_HINT)
+
+    try:
+        accuracy = float(value.get("accuracy"))  # how sure the browser is, in metres (optional)
+    except (TypeError, ValueError):
+        accuracy = None
+    if accuracy is not None and not math.isfinite(accuracy):
+        accuracy = None
+    return (lat, lon, accuracy), None
 
 
 def haversine_km(lat1, lon1, lat2, lon2):

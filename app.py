@@ -6,7 +6,14 @@ from generate_ambulances import create_ambulance_file
 from utils import (AMBULANCE_FILE, AVERAGE_SPEED_KMPH, MAX_AMBULANCE_KM, district_centre,
                    haversine_km, inside_india, is_valid_phone, load_ambulances, load_hospitals,
                    load_requests, current_time, mark_ambulance_busy, nearest_ambulance,
-                   new_request_id, save_request)
+                   new_request_id, read_browser_location, save_request)
+
+# Custom Components v2 let a few lines of JavaScript talk to Python ("📍 Use my location").
+# Older Streamlit versions don't have them; then the button is simply not shown.
+try:
+    from streamlit.components.v2 import component as make_component
+except ImportError:
+    make_component = None
 
 st.set_page_config(page_title="MedEm", page_icon="🚑")
 
@@ -16,7 +23,7 @@ EMERGENCY_TYPES = ["Accident / Injury", "Heart problem / Chest pain", "Breathing
                    "Pregnancy / Delivery", "Stroke", "Burns", "Poisoning", "Other"]
 DEMO_WARNING = "Demo only. No ambulance is dispatched. In a real emergency call 112 or 108."
 DEMO_NOTE = ("Demo only — no ambulance is dispatched. In an emergency call 112 or 108. "
-             "Requests are kept only until the app restarts.")
+             "Requests are kept only until the page is reloaded.")
 
 # Nicer column names for tables on screen
 SHOW_NAMES = {"name": "Hospital", "distance_km": "Distance (km)", "address": "Address",
@@ -44,6 +51,99 @@ def pick_state_district(prefix):
     districts = sorted(hospitals.loc[hospitals["state"] == state, "district"].unique())
     district = col2.selectbox("District", districts, key=prefix + "_district_" + state)
     return state, district
+
+
+# ---------- "📍 Use my location" ----------
+# Python cannot ask the browser where it is, so a small JavaScript component does it:
+#   1. The user clicks the button. The browser asks "Allow location?" (only the first time).
+#   2. JavaScript calls navigator.geolocation.getCurrentPosition(...).
+#   3. setTriggerValue("result", {...}) sends the answer to Python, and Streamlit reruns the script.
+#   4. Python checks the answer with read_browser_location() (utils.py) and keeps a good location in
+#      st.session_state["my_location"], so it stays when the user switches pages.
+LOCATE_HTML = '<button type="button">📍 Use my location</button> <span class="status"></span>'
+
+LOCATE_CSS = """
+button {
+    font: inherit; padding: 0.3rem 0.8rem; cursor: pointer; border-radius: 0.5rem;
+    color: var(--st-text-color); background: var(--st-background-color);
+    border: 1px solid var(--st-border-color, #d5dae5);
+}
+button:hover { border-color: var(--st-primary-color); color: var(--st-primary-color); }
+button:disabled { opacity: 0.6; cursor: wait; }
+.status { font-size: 0.875rem; opacity: 0.7; margin-left: 0.5rem; }
+"""
+
+LOCATE_JS = """
+export default function (component) {
+    const { parentElement, setTriggerValue } = component;
+    const button = parentElement.querySelector("button");
+    const status = parentElement.querySelector(".status");
+
+    // Send one answer back to Python and make the button usable again
+    function sendToPython(answer) {
+        button.disabled = false;
+        status.textContent = "";
+        setTriggerValue("result", answer);
+    }
+
+    button.onclick = () => {
+        if (!("geolocation" in navigator)) {            // very old browser: no location support
+            sendToPython({ error: "unsupported" });
+            return;
+        }
+        button.disabled = true;
+        status.textContent = "Finding your location...";
+        navigator.geolocation.getCurrentPosition(
+            (position) => sendToPython({               // success
+                lat: position.coords.latitude,
+                lon: position.coords.longitude,
+                accuracy: position.coords.accuracy,     // in metres
+            }),
+            (error) => sendToPython({ error: error.code }),  // 1 = blocked, 2 = unavailable, 3 = timeout
+            { timeout: 10000, maximumAge: 60000 }       // wait at most 10 s; a 1-minute-old fix is fine
+        );
+    };
+}
+"""
+
+if make_component is not None:
+    locate_button = make_component("medem_locate", html=LOCATE_HTML, css=LOCATE_CSS, js=LOCATE_JS)
+
+
+def forget_my_location():
+    """'Change location' button: go back to the district centre or typed coordinates."""
+    st.session_state.pop("my_location", None)
+    st.session_state.pop("location_message", None)
+
+
+def use_my_location(prefix):
+    """Show '📍 Use my location'. Return (lat, lon) if the browser gave a usable location, else None."""
+    if make_component is None:
+        st.caption("📍 Automatic location needs a newer Streamlit version. "
+                   "Choose your district, or type your latitude/longitude under 'More options'.")
+        return None
+
+    answer = locate_button(key=prefix + "_locate", on_result_change=lambda: None)
+    if answer.result is not None:                       # only set in the rerun right after a click
+        location, message = read_browser_location(answer.result)
+        st.session_state["location_message"] = message
+        if location is not None:
+            st.session_state["my_location"] = location
+
+    if st.session_state.get("location_message"):
+        st.warning(st.session_state["location_message"])
+
+    location = st.session_state.get("my_location")
+    if location is None:
+        return None
+    lat, lon, accuracy = location
+    text = "Using your location: {:.5f}, {:.5f}".format(lat, lon)
+    if accuracy is not None:
+        text += " (accurate to about {:,.0f} m)".format(accuracy)
+    col1, col2 = st.columns([3, 1], vertical_alignment="center")
+    col1.success(text, icon="📍")
+    col2.button("Change location", on_click=forget_my_location, key=prefix + "_change_location")
+    return lat, lon
 
 
 def choose_location(centre, district, prefix):
@@ -145,24 +245,28 @@ def show_home():
 def show_find_hospitals():
     st.header("Find Hospitals")
     state, district = pick_state_district("find")
+    my_location = use_my_location("find")
     in_district = hospitals[(hospitals["state"] == state) & (hospitals["district"] == district)]
     centre = district_centre(hospitals, state, district)
     st.caption("{} hospitals listed in {} ({} with a usable location). "
                "Distances are straight-line, not road distances.".format(
                    len(in_district), district, int(in_district["latitude"].notna().sum())))
 
-    # Everything optional is inside one expander (open by default only if the district has no centre)
-    with st.expander("More options", expanded=(centre is None)):
+    # Everything optional is inside one expander (open by default only if we have no location at all)
+    with st.expander("More options", expanded=(centre is None and my_location is None)):
         radius = st.slider("Search radius (km)", min_value=5, max_value=100, value=20, step=5, key="find_radius")
         name_text, pin_text = ask_search()
-        location = choose_location(centre, district, "find")
+        if my_location is None:
+            location = choose_location(centre, district, "find")
+        else:
+            location = my_location          # the detected location wins over the district centre
 
     columns = ["name", "address", "district", "state", "pincode", "category", "care_type", "telephone"]
 
     if location is None:
         # No coordinates anywhere in this district: show a simple list
         st.warning("Location not available, so distance and map can't be shown. "
-                   "Open 'More options' to type your own latitude and longitude.")
+                   "Click '📍 Use my location', or open 'More options' to type your latitude and longitude.")
         found = apply_search(in_district, name_text, pin_text)
         if found.empty:
             st.info("No hospitals match your search.")
@@ -206,14 +310,18 @@ def show_request():
                "the time assumes {} km/h.".format(AVERAGE_SPEED_KMPH))
 
     state, district = pick_state_district("req")
+    my_location = use_my_location("req")
     centre = district_centre(hospitals, state, district)
-    with st.expander("More options", expanded=(centre is None)):
-        location = choose_location(centre, district, "req")
+    with st.expander("More options", expanded=(centre is None and my_location is None)):
+        if my_location is None:
+            location = choose_location(centre, district, "req")
+        else:
+            location = my_location          # the detected location wins over the district centre
         place = st.text_input("Landmark (optional)", key="req_place")
 
     if location is None:
-        st.error("No map location for {}. Open 'More options' and type your latitude and longitude, "
-                 "or call 112 or 108 now.".format(district))
+        st.error("No map location for {}. Click '📍 Use my location', or open 'More options' and type "
+                 "your latitude and longitude. In an emergency call 112 or 108 now.".format(district))
         return
     lat, lon = location
 
