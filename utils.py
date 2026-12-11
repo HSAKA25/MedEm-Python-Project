@@ -170,6 +170,81 @@ def district_centre(hospitals, state, district):
     return rows["latitude"].median(), rows["longitude"].median()
 
 
+# ---------- Find Hospitals: filter, sort, map (small pure functions: table in, table out) ----------
+SORT_OPTIONS = ["Distance (nearest first)", "Name (A-Z)"]
+HOSPITAL_COLOUR = "#D32F2F"    # red dots on the map
+YOU_COLOUR = "#1565C0"         # one blue dot for the user's location
+
+
+def hospitals_within(hospitals, lat, lon, radius_km):
+    """Hospitals with a known location within radius_km of (lat, lon), with an extra distance_km column."""
+    located = hospitals.dropna(subset=["latitude", "longitude"]).copy()
+    located["distance_km"] = haversine_km(lat, lon, located["latitude"], located["longitude"]).round(1)
+    return located[located["distance_km"] <= radius_km]
+
+
+def search_hospitals(table, name_text="", pin_text=""):
+    """Keep only the rows whose name and pincode contain the typed text (upper/lower case ignored)."""
+    name_text, pin_text = name_text.strip(), pin_text.strip()
+    if name_text:
+        table = table[table["name"].str.contains(name_text, case=False, regex=False)]
+    if pin_text:
+        table = table[table["pincode"].str.contains(pin_text, regex=False)]
+    return table
+
+
+def sort_hospitals(table, sort_by=SORT_OPTIONS[0]):
+    """Sort by distance (ties by name) or by name. "stable" keeps the order of equal rows the same every time."""
+    if sort_by == SORT_OPTIONS[1]:
+        return table.sort_values("name", key=lambda names: names.str.lower(), kind="stable")
+    return table.sort_values(["distance_km", "name"], kind="stable")
+
+
+def map_points(hospitals, lat, lon):
+    """Points for st.map: red hospitals plus one bigger blue point for the user (drawn last, so on top).
+
+    "size" is the dot's radius in metres, so the user's dot (500 m) stands out from the hospitals (60 m).
+    """
+    points = pd.DataFrame({"latitude": hospitals["latitude"], "longitude": hospitals["longitude"],
+                           "color": HOSPITAL_COLOUR, "size": 60})
+    you = pd.DataFrame({"latitude": [lat], "longitude": [lon], "color": [YOU_COLOUR], "size": [500]})
+    return pd.concat([points, you], ignore_index=True)
+
+
+def directions_link(lat, lon):
+    """Google Maps directions to a point. It only opens Google Maps in the browser: no API key is used."""
+    return "https://www.google.com/maps/dir/?api=1&destination={},{}".format(lat, lon)
+
+
+def markdown_safe(text):
+    """Put a backslash before characters that Markdown would treat as formatting (e.g. * ` $ [ ])."""
+    return "".join("\\" + char if char in "\\`*_{}[]<>()#+-.!|$~:" else char for char in str(text))
+
+
+# ---------- Stats page ----------
+def top_counts(table, column, top=10):
+    """How many hospitals per value of `column` (e.g. state), largest first, at most `top` rows."""
+    counts = table[column].value_counts().head(top)
+    return counts.rename_axis(column.capitalize()).rename("Hospitals")
+
+
+def distance_bands(distances, step_km=5, max_km=50):
+    """Count distances in bands of step_km: "0-5 km", "5-10 km", ... Every band is listed, even if empty."""
+    edges = list(range(0, max_km + step_km, step_km))
+    labels = ["{}-{} km".format(low, high) for low, high in zip(edges[:-1], edges[1:])]
+    bands = pd.cut(pd.Series(distances, dtype=float), bins=edges, labels=labels, include_lowest=True)
+    return bands.value_counts().reindex(labels, fill_value=0).rename_axis("Distance").rename("Hospitals")
+
+
+def session_requests(requests, request_ids):
+    """Only the requests made in this browser session, with the columns that are safe to show (no name/phone)."""
+    columns = ["request_id", "time", "emergency_type", "ambulance_type", "ambulance_id",
+               "distance_km", "estimated_minutes"]
+    if requests.empty or not request_ids:
+        return pd.DataFrame(columns=columns)
+    return requests[requests["request_id"].isin(request_ids)][columns].reset_index(drop=True)
+
+
 # ---------- Ambulances and requests (NOT cached, because they change while the app runs) ----------
 def load_ambulances():
     """Read data/ambulances.csv fresh from disk."""

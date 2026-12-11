@@ -9,6 +9,30 @@ A small Streamlit web app (MCA Python project).
 - **Ambulance data:** *Sample data* made up by `generate_ambulances.py` (no real operators, no phone numbers).
 - **Storage:** CSV files only. No database, no API keys.
 
+## Features
+
+- **Emergency quick actions:** big **📞 Call 112** and **🚑 Call 108** buttons on Home and in the sidebar
+  (they start a call on a phone), and a short **Basic first aid while waiting** list. This is not medical advice.
+- **📍 Use my location:** the browser can share your position (see "Location detection" below).
+- **Find Hospitals:** a map with the hospitals as red dots and you as a blue dot; filters for radius, hospital
+  name and pincode; sorting by distance or name; one card per hospital (🏥 name, 📍 distance and address,
+  🏷️ type and 📞 phone when the data has them, 🧭 Google Maps directions), 10 at a time with **Show more**;
+  CSV download.
+- **Request Ambulance:** a short form that assigns the nearest available *sample* ambulance (demo only).
+- **Stats:** hospitals per state and district, how far the hospitals are from your location, the sample
+  ambulances, and the requests made in this session.
+- **Red/white theme** (primary colour #D32F2F) in `.streamlit/config.toml` and `index.html`.
+
+## How to use
+
+1. **Home:** in an emergency use **Call 112** / **Call 108**. Otherwise choose *Find Hospital* or *Request Ambulance*.
+2. **Find Hospitals:** pick your state and district, or click **📍 Use my location**. Change the radius, type part of a
+   hospital name, or sort by name; the count, map and cards update together. "More options" has the pincode search
+   and lets you type a latitude/longitude. If nothing matches you see *"No hospitals match. Try a bigger radius."*
+3. **Request Ambulance:** check the location, fill in name, phone and emergency type, and press **Request ambulance**.
+4. **Stats:** four tabs: *Hospitals*, *Distances* (uses your detected location or a district centre),
+   *Ambulances* and *Requests* (only the requests from this browser session; names and phone numbers are not shown).
+
 ## How it runs on GitHub Pages (stlite)
 
 GitHub Pages serves this repository as a static website; it cannot run a Python server.
@@ -51,11 +75,12 @@ On a laptop the position may come from Wi-Fi and be less exact than on a phone. 
 
 | File | Purpose |
 |---|---|
-| `app.py` | The user interface (4 pages) |
-| `utils.py` | Loading, cleaning, distance (haversine), checking the browser location, saving requests |
+| `app.py` | The user interface (4 pages: Home, Find Hospitals, Request Ambulance, Stats) |
+| `utils.py` | Loading, cleaning, distance (haversine), checking the browser location, filtering, sorting, stats, saving requests |
 | `generate_ambulances.py` | Creates `data/ambulances.csv` (sample data, fixed seed) |
 | `requirements.txt` | Python packages needed |
-| `index.html` | Starts the app in the browser with stlite (GitHub Pages) |
+| `index.html` | Starts the app in the browser with stlite (GitHub Pages); also holds the theme |
+| `.streamlit/config.toml` | Theme (colours) for `streamlit run app.py` |
 | `.nojekyll` | Empty file: tells GitHub Pages not to process the files with Jekyll |
 | `data/hospitals.csv` | Hospital directory (input) |
 | `data/ambulances.csv` | Sample ambulances (created automatically if missing) |
@@ -70,7 +95,8 @@ Check with `python3 --version` (Mac) or `py --version` (Windows).
 
 ## Run on Mac
 
-Open **Terminal** and go to the project folder. Use quotes, because the folder name contains spaces:
+Open **Terminal** and go to the project folder. Use quotes, because the folder name contains spaces.
+Start the app from this folder, so Streamlit also finds the colours in `.streamlit/config.toml`:
 
 ```bash
 cd "/path/to/the/MedEm folder"
@@ -106,7 +132,8 @@ With the environment activated, in the project folder:
 python3 -m unittest discover tests      # Windows: py -m unittest discover tests
 ```
 
-The tests use only Python's built-in `unittest` and Streamlit's `AppTest`. They run the app on a temporary copy of
+There are three test files: `test_location.py` (browser location), `test_filters.py` (filtering, sorting, map
+points and stats) and `test_app.py` (the pages). The tests use only Python's built-in `unittest` and Streamlit's `AppTest`. They run the app on a temporary copy of
 the project, so your `data/` files are not changed and no files are left behind.
 
 ## Useful commands
@@ -122,7 +149,8 @@ python utils.py                 # print the data-cleaning report in the terminal
 
 - Click **Reset sample ambulances** in the sidebar. Every ambulance returns to its starting status
   (the file is rebuilt with the same fixed seed).
-- When running locally, saved requests stay in `data/requests.csv`. To empty the Dashboard's request chart, delete that file.
+- When running locally, saved requests stay in `data/requests.csv` (the Stats page shows only the requests from
+  your current browser session). Delete that file to start again with no saved requests.
 - On the GitHub Pages version, requests and ambulance status reset whenever the page is reloaded.
 
 ## Things to know
@@ -132,4 +160,9 @@ python utils.py                 # print the data-cleaning report in the terminal
   but distance and map cannot be shown. In those districts you can use **📍 Use my location** or type your own
   latitude/longitude.
 - Distances are **straight-line**, not road distance. Time estimates assume an average speed of 40 km/h.
+- Only about **8%** of hospitals say whether they are private or public/government, and about **6%** have a phone
+  number (often incomplete). So there is no type filter; the type and phone are shown on a card only when known.
+  Phone numbers from the data are plain text, not call buttons, because many are incomplete.
+- The map shows dots (no hover labels); the cards below it have the details. Many hospitals in the data share their
+  city's centre point, so several can show "0.0 km away".
 - If `data/hospitals.csv` is missing the app stops with an error. Put the CSV from data.gov.in there.

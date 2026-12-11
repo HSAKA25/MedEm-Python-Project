@@ -3,10 +3,12 @@ import pandas as pd
 import streamlit as st
 
 from generate_ambulances import create_ambulance_file
-from utils import (AMBULANCE_FILE, AVERAGE_SPEED_KMPH, MAX_AMBULANCE_KM, district_centre,
-                   haversine_km, inside_india, is_valid_phone, load_ambulances, load_hospitals,
-                   load_requests, current_time, mark_ambulance_busy, nearest_ambulance,
-                   new_request_id, read_browser_location, save_request)
+from utils import (AMBULANCE_FILE, AVERAGE_SPEED_KMPH, MAX_AMBULANCE_KM, SORT_OPTIONS, current_time,
+                   directions_link, distance_bands, district_centre, hospitals_within, inside_india,
+                   is_valid_phone, load_ambulances, load_hospitals, load_requests, map_points,
+                   mark_ambulance_busy, markdown_safe, nearest_ambulance, new_request_id,
+                   read_browser_location, save_request, search_hospitals, session_requests,
+                   sort_hospitals, top_counts)
 
 # Custom Components v2 let a few lines of JavaScript talk to Python ("📍 Use my location").
 # Older Streamlit versions don't have them; then the button is simply not shown.
@@ -17,7 +19,18 @@ except ImportError:
 
 st.set_page_config(page_title="MedEm", page_icon="🚑")
 
-PAGES = ["Home", "Find Hospitals", "Request Ambulance", "Dashboard"]
+PAGES = ["Home", "Find Hospitals", "Request Ambulance", "Stats"]
+CARDS_PER_PAGE = 10                 # hospital cards shown at first, and added by "Show more"
+STATS_RADIUS_KM = 50                # the Stats page looks at hospitals within this distance
+
+# General first-aid tips (no medicines or doses), shown on Home and in the sidebar
+FIRST_AID_TIPS = [
+    "**Stay calm** and check that the place is safe for you and the person.",
+    "**Check breathing.** If the person is not breathing normally, tell the 112/108 call-taker: they can guide you.",
+    "**Bleeding:** press firmly on the wound with a clean cloth and keep pressing.",
+    "**Don't move** someone who may have a head, neck or back (spine) injury, unless they are in danger.",
+    "**Keep the person warm** and comfortable, loosen tight clothing and stay with them.",
+]
 AMBULANCE_TYPES = ["Basic", "Advanced", "Patient Transport"]
 EMERGENCY_TYPES = ["Accident / Injury", "Heart problem / Chest pain", "Breathing difficulty",
                    "Pregnancy / Delivery", "Stroke", "Burns", "Poisoning", "Other"]
@@ -29,6 +42,9 @@ DEMO_NOTE = ("Demo only — no ambulance is dispatched. In an emergency call 112
 SHOW_NAMES = {"name": "Hospital", "distance_km": "Distance (km)", "address": "Address",
               "district": "District", "state": "State", "pincode": "Pincode",
               "category": "Category", "care_type": "Care type", "telephone": "Telephone"}
+REQUEST_NAMES = {"request_id": "Request", "time": "Time", "emergency_type": "Emergency",
+                 "ambulance_type": "Ambulance type", "ambulance_id": "Ambulance",
+                 "distance_km": "Distance (km)", "estimated_minutes": "Minutes"}
 
 # Load the hospital data (cached) and make sure sample ambulances exist
 hospitals, report = load_hospitals()
@@ -177,50 +193,78 @@ def choose_location(centre, district, prefix):
     return lat, lon
 
 
-def ask_search():
-    """Show the two search boxes and return what the user typed."""
-    col1, col2 = st.columns(2)
-    name_text = col1.text_input("Hospital name contains", key="find_name")
-    pin_text = col2.text_input("Pincode contains", key="find_pin")
-    return name_text.strip(), pin_text.strip()
-
-
-def apply_search(table, name_text, pin_text):
-    """Keep only the rows that match the typed name and pincode."""
-    if name_text:
-        table = table[table["name"].str.contains(name_text, case=False, regex=False)]
-    if pin_text:
-        table = table[table["pincode"].str.contains(pin_text, regex=False)]
-    return table
-
-
 def show_table(table, file_name):
     """Show a dataframe and a CSV download button."""
     table = table.rename(columns=SHOW_NAMES)
     st.dataframe(table, hide_index=True)
+    download_csv(table, file_name)
+
+
+def download_csv(table, file_name):
+    """A button that downloads the table as a CSV file (made in the browser, nothing is uploaded)."""
+    table = table.rename(columns=SHOW_NAMES)
     st.download_button("Download as CSV", table.to_csv(index=False).encode("utf-8"),
                        file_name=file_name, mime="text/csv", key="download_" + file_name)
 
 
 def show_hospital_card(hospital):
-    """One hospital inside a bordered box: name, distance, address and a Google Maps link."""
+    """One hospital in a bordered box: name, distance, address, type/phone when known, directions link."""
     with st.container(border=True):
-        st.markdown("**{}**".format(hospital["name"]))
-        st.write("{:.1f} km away (straight-line)".format(hospital["distance_km"]))
-        st.write(hospital["address"])
-        # This link only opens Google Maps in the browser. No API key is used.
-        link = "https://www.google.com/maps/dir/?api=1&destination={},{}".format(
-            hospital["latitude"], hospital["longitude"])
-        st.markdown("[Get directions]({})".format(link))
+        # markdown_safe() stops characters such as * or ` in hospital names from changing the formatting
+        st.markdown("**🏥 {}**".format(markdown_safe(hospital["name"])))
+        st.markdown("📍 **{:.1f} km** away (straight-line) · {}, {}".format(
+            hospital["distance_km"], markdown_safe(hospital["address"]), markdown_safe(hospital["district"])))
+        # Type and phone are shown only when the data has them (most hospitals have neither)
+        details = []
+        if hospital["category"] != "Not available":
+            details.append("🏷️ " + markdown_safe(hospital["category"].replace("/ ", "/")))
+        if hospital["telephone"] != "Not available":
+            details.append("📞 " + markdown_safe(hospital["telephone"]))   # plain text, not a call link
+        if details:
+            st.markdown("  ·  ".join(details))
+        st.markdown("[🧭 Open in Google Maps]({})".format(directions_link(hospital["latitude"], hospital["longitude"])))
+
+
+def show_more_cards():
+    """'Show more' button callback: show CARDS_PER_PAGE more hospital cards."""
+    st.session_state["find_shown"] += CARDS_PER_PAGE
+
+
+def show_cards(table, filters):
+    """Show the first cards, and more each time 'Show more' is clicked."""
+    # Start again at 10 cards whenever the location or a filter changes
+    if st.session_state.get("find_filters") != filters:
+        st.session_state["find_filters"] = filters
+        st.session_state["find_shown"] = CARDS_PER_PAGE
+    shown = st.session_state["find_shown"]
+    for _, hospital in table.head(shown).iterrows():
+        show_hospital_card(hospital)
+    if len(table) > shown:
+        st.button("Show more ({} of {} shown)".format(shown, len(table)), on_click=show_more_cards)
+
+
+def show_call_buttons(area):
+    """Two big buttons with tel: links: they start a call on a phone (on a computer they do nothing harmful)."""
+    col1, col2 = area.columns(2)
+    col1.link_button("📞 Call 112", "tel:112", type="primary", width="stretch")
+    col2.link_button("🚑 Call 108", "tel:108", type="primary", width="stretch")
+
+
+def show_first_aid():
+    """General first-aid tips (no medicines), always ending with the reminder to call for help."""
+    with st.expander("🩹 Basic first aid while waiting"):
+        st.markdown("\n".join("- " + tip for tip in FIRST_AID_TIPS))
+        st.markdown("**This is not medical advice. Always call 112/108 in an emergency.**")
 
 
 # ---------- Page 1: Home ----------
 def show_home():
     st.title("🚑 MedEm")
     st.header("Emergency? Call now")
-    st.markdown("### [📞 Call 112](tel:112)  |  [📞 Call 108](tel:108)")
+    show_call_buttons(st)
     st.caption("102 (mothers and children): [Call 102](tel:102). "
                "MedEm is a student project and does not replace the official emergency services.")
+    show_first_aid()
 
     st.subheader("What do you need?")
     col1, col2 = st.columns(2)
@@ -252,10 +296,15 @@ def show_find_hospitals():
                "Distances are straight-line, not road distances.".format(
                    len(in_district), district, int(in_district["latitude"].notna().sum())))
 
-    # Everything optional is inside one expander (open by default only if we have no location at all)
+    # Filters people change often are always visible
+    col1, col2, col3 = st.columns(3)
+    radius = col1.slider("Radius (km)", min_value=5, max_value=100, value=20, step=5, key="find_radius")
+    name_text = col2.text_input("Hospital name contains", key="find_name")
+    sort_by = col3.selectbox("Sort by", SORT_OPTIONS, key="find_sort")
+
+    # Less common options (open by default only if we have no location at all)
     with st.expander("More options", expanded=(centre is None and my_location is None)):
-        radius = st.slider("Search radius (km)", min_value=5, max_value=100, value=20, step=5, key="find_radius")
-        name_text, pin_text = ask_search()
+        pin_text = st.text_input("Pincode contains", key="find_pin")
         if my_location is None:
             location = choose_location(centre, district, "find")
         else:
@@ -267,7 +316,7 @@ def show_find_hospitals():
         # No coordinates anywhere in this district: show a simple list
         st.warning("Location not available, so distance and map can't be shown. "
                    "Click '📍 Use my location', or open 'More options' to type your latitude and longitude.")
-        found = apply_search(in_district, name_text, pin_text)
+        found = search_hospitals(in_district, name_text, pin_text).sort_values("name", kind="stable")
         if found.empty:
             st.info("No hospitals match your search.")
         else:
@@ -275,27 +324,23 @@ def show_find_hospitals():
             show_table(found[columns], "hospitals_list.csv")
         return
 
-    # We have a point: measure the distance to every hospital that has coordinates
-    nearby = hospitals.dropna(subset=["latitude", "longitude"]).copy()
-    nearby["distance_km"] = haversine_km(location[0], location[1], nearby["latitude"], nearby["longitude"]).round(1)
-    nearby = nearby[nearby["distance_km"] <= radius].sort_values("distance_km")
-    nearby = apply_search(nearby, name_text, pin_text)
+    # One filtered table feeds the count, the map, the cards and the download, so they always agree
+    nearby = hospitals_within(hospitals, location[0], location[1], radius)
+    nearby = sort_hospitals(search_hospitals(nearby, name_text, pin_text), sort_by)
 
     st.subheader("Nearest hospitals")
     if nearby.empty:
-        st.info("No hospitals with a known location found within {} km. "
-                "Try a bigger radius (More options) or a different search.".format(radius))
+        st.info("No hospitals match. Try a bigger radius.")
     else:
         st.caption("{} hospitals within {} km of {:.4f}, {:.4f}".format(
             len(nearby), radius, location[0], location[1]))
-        for _, hospital in nearby.head(3).iterrows():       # the 3 nearest, one card each
-            show_hospital_card(hospital)
-        st.map(nearby[["latitude", "longitude"]])
-        with st.expander("Full table ({} hospitals)".format(len(nearby))):
-            show_table(nearby[["name", "distance_km"] + columns[1:]], "nearby_hospitals.csv")
+        st.map(map_points(nearby, location[0], location[1]), color="color", size="size")
+        st.caption("🔴 Hospitals  ·  🔵 Your location")
+        show_cards(nearby, filters=(location, radius, name_text, pin_text, sort_by))
+        download_csv(nearby[["name", "distance_km"] + columns[1:]], "nearby_hospitals.csv")
 
     # Hospitals of this district that have no usable coordinates are still listed
-    no_location = apply_search(in_district[in_district["latitude"].isna()], name_text, pin_text)
+    no_location = search_hospitals(in_district[in_district["latitude"].isna()], name_text, pin_text)
     if len(no_location) > 0:
         with st.expander("{} hospitals in {} without a map location".format(len(no_location), district)):
             st.caption("Location not available, so distance and map can't be shown.")
@@ -356,8 +401,9 @@ def show_request():
         return
 
     minutes = max(1, round(distance / AVERAGE_SPEED_KMPH * 60))
+    request_id = new_request_id()
     save_request({
-        "request_id": new_request_id(), "time": current_time(), "name": name.strip(),
+        "request_id": request_id, "time": current_time(), "name": name.strip(),
         "phone": phone.strip(), "state": state, "district": district,
         "location": place.strip() if place.strip() else "Not given",
         "latitude": round(lat, 5), "longitude": round(lon, 5), "ambulance_type": amb_type,
@@ -365,6 +411,8 @@ def show_request():
         "distance_km": round(distance, 1), "estimated_minutes": minutes,
     })
     mark_ambulance_busy(ambulance["id"])
+    # Remember the requests made in this browser session; the Stats page shows only these
+    st.session_state.setdefault("my_requests", []).append(request_id)
 
     # One clear result box
     result = ("**Ambulance {} assigned** ({})\n\n"
@@ -375,40 +423,60 @@ def show_request():
     st.success(result)
 
 
-# ---------- Page 4: Dashboard ----------
-def show_dashboard():
-    st.header("Dashboard")
-    tab1, tab2, tab3 = st.tabs(["Hospitals", "Ambulances", "Requests"])
+# ---------- Page 4: Stats ----------
+def show_stats():
+    st.header("Stats")
+    tab1, tab2, tab3, tab4 = st.tabs(["Hospitals", "Distances", "Ambulances", "Requests"])
 
     with tab1:
-        st.subheader("Hospitals per district")
+        st.subheader("Hospitals per state (top 10)")
+        st.bar_chart(top_counts(hospitals, "state"), horizontal=True, sort=False)   # sort=False: largest on top
         states = sorted(hospitals["state"].unique())
-        state = st.selectbox("State", states, index=states.index("Maharashtra") if "Maharashtra" in states else 0)
-        per_district = hospitals[hospitals["state"] == state]["district"].value_counts().head(15)
-        st.bar_chart(per_district, horizontal=True)
-        st.caption("Top 15 districts of {}. Counts include hospitals without a map location.".format(state))
-
-        st.subheader("Hospitals per state (top 15)")
-        st.bar_chart(hospitals["state"].value_counts().head(15), horizontal=True)
+        state = st.selectbox("State", states, key="stats_chart_state",
+                             index=states.index("Maharashtra") if "Maharashtra" in states else 0)
+        st.subheader("Hospitals per district in {} (top 10)".format(state))
+        st.bar_chart(top_counts(hospitals[hospitals["state"] == state], "district"), horizontal=True, sort=False)
+        st.caption("Counts include hospitals without a map location.")
 
     with tab2:
+        st.subheader("How far away are the hospitals?")
+        st.caption("From your detected location, or else from the centre of the district you choose.")
+        state, district = pick_state_district("stats")
+        my_location = use_my_location("stats")
+        location = my_location if my_location is not None else district_centre(hospitals, state, district)
+        if location is None:
+            st.info("This district has no hospital with a map location. "
+                    "Click '📍 Use my location' or choose another district.")
+        else:
+            near = hospitals_within(hospitals, location[0], location[1], STATS_RADIUS_KM)
+            col1, col2, col3 = st.columns(3)
+            col1.metric("Hospitals within {} km".format(STATS_RADIUS_KM), "{:,}".format(len(near)))
+            col2.metric("Within 5 km", "{:,}".format(int((near["distance_km"] <= 5).sum())))
+            col3.metric("Nearest", "{:.1f} km".format(near["distance_km"].min()) if len(near) else "None")
+            st.bar_chart(distance_bands(near["distance_km"], step_km=5, max_km=STATS_RADIUS_KM), sort=False)
+            st.caption("Hospitals with a known location, counted in 5 km bands of straight-line distance "
+                       "from {:.4f}, {:.4f}.".format(location[0], location[1]))
+
+    with tab3:
         st.subheader("Sample ambulances by type and status")
         ambulances = load_ambulances()
         st.bar_chart(pd.crosstab(ambulances["type"], ambulances["status"]))
         st.caption("Sample data.")
 
-    with tab3:
-        st.subheader("Ambulance requests by emergency type")
-        requests = load_requests()
-        if requests.empty:
+    with tab4:
+        st.subheader("Ambulance requests made this session")
+        mine = session_requests(load_requests(), st.session_state.get("my_requests", []))
+        st.metric("Requests this session", len(mine))
+        if mine.empty:
             st.info("No requests yet. Make one on the Request Ambulance page and it will appear here.")
         else:
-            st.bar_chart(requests["emergency_type"].value_counts())
-            st.caption("{} request(s) saved in data/requests.csv".format(len(requests)))
+            st.dataframe(mine.rename(columns=REQUEST_NAMES), hide_index=True)
+            st.bar_chart(mine["emergency_type"].value_counts().rename_axis("Emergency").rename("Requests"))
 
 
-# ---------- Sidebar navigation ----------
+# ---------- Sidebar: emergency buttons and navigation ----------
 st.sidebar.title("MedEm")
+show_call_buttons(st.sidebar)
 st.sidebar.caption(DEMO_NOTE)
 page = st.sidebar.radio("Go to", PAGES, key="page")      # the key lets the Home buttons change the page
 
@@ -416,6 +484,8 @@ page = st.sidebar.radio("Go to", PAGES, key="page")      # the key lets the Home
 if st.sidebar.button("Reset sample ambulances"):
     create_ambulance_file()
     st.sidebar.success("Sample ambulances were reset.")
+with st.sidebar:
+    show_first_aid()
 
 if page == "Home":
     show_home()
@@ -424,4 +494,4 @@ elif page == "Find Hospitals":
 elif page == "Request Ambulance":
     show_request()
 else:
-    show_dashboard()
+    show_stats()

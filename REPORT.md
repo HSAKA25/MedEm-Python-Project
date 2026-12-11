@@ -39,6 +39,7 @@ by a script. The app always tells the user to call **112** or **108** in a real 
 | `data/hospitals.csv` | National Hospital Directory (input) |
 | `data/ambulances.csv`, `data/requests.csv` | Changing data written by the app |
 | `tests/` | Automatic tests (`unittest` and Streamlit's `AppTest`) |
+| `index.html`, `.streamlit/config.toml` | Start the app in the browser (stlite); the red/white theme for both versions |
 
 ### 3.2 Data cleaning (`clean_hospitals`)
 
@@ -65,10 +66,10 @@ The interface was simplified so that a stressed user sees the important things f
 
 | Page | Layout |
 |---|---|
-| **Home** | 112 and 108 call links at the top, then two large buttons (Find Hospital, Request Ambulance) that switch page, then the three metrics, then data-source notes. |
-| **Find Hospitals** | State and district first, with a **📍 Use my location** button under them. Radius slider, name/pincode search and own latitude/longitude are inside an expander called "More options". Result: the 3 nearest hospitals as bordered cards (name, distance, address, "Get directions" link), then the map, then the full table (with CSV download) in an expander. |
+| **Home** | Big **📞 Call 112** and **🚑 Call 108** buttons at the top (also in the sidebar) and a "Basic first aid while waiting" expander, then two large buttons (Find Hospital, Request Ambulance) that switch page, then the three metrics, then data-source notes. |
+| **Find Hospitals** | State and district first, with a **📍 Use my location** button under them. A visible filter row: radius slider, hospital-name search and sort (distance or name). Pincode search and own latitude/longitude are inside "More options". Result: the count, a map (red hospitals, blue user), then one bordered card per hospital (10 at a time, "Show more"), then a CSV download. |
 | **Request Ambulance** | State and district with **📍 Use my location**, then a short form: Name, Phone, Ambulance (radio), Emergency (selectbox), Critical case (checkbox). Landmark (optional) and own latitude/longitude are inside "More options". Problems are shown in one error box and the result in one success box. |
-| **Dashboard** | Four charts grouped in three tabs: Hospitals, Ambulances, Requests. |
+| **Stats** | Four tabs: Hospitals (per state and per district, top 10), Distances (hospitals in 5 km bands from the user), Ambulances (sample data by type and status), Requests (this session only). |
 
 ### 3.4 Workflow
 
@@ -83,14 +84,14 @@ The interface was simplified so that a stressed user sees the important things f
         |
         +--------------------------+---------------------------+----------------------+
         v                          v                           v                      v
-   Home page                Find Hospitals             Request Ambulance         Dashboard
- 112 / 108 links        state + district                state + district          3 tabs:
- [Find] [Request] ----> "More options": radius,         "More options": landmark,  Hospitals,
-   buttons switch       search, own lat/lon             own lat/lon                Ambulances,
-   the page             -> haversine distance           -> short form              Requests
- metrics                -> 3 nearest cards (+ Google          |
-                           Maps link) -> map             validate name / phone
-                        -> full table (expander)              |
+   Home page                Find Hospitals             Request Ambulance         Stats
+ Call 112 / 108         state + district or 📍          state + district or 📍    4 tabs:
+ first aid tips         radius, name, sort;             "More options": landmark,  Hospitals,
+ [Find] [Request] ----> "More options": pincode,        own lat/lon                Distances,
+   buttons switch       own lat/lon                     -> short form              Ambulances,
+   the page             -> haversine distance                 |                    Requests
+ metrics                -> count + map + cards           validate name / phone
+                           (10, "Show more") + CSV            |
                                                               v
                                           nearest "Available" ambulance of chosen type
                                           (haversine, max 100 km)  -> distance + time (40 km/h)
@@ -127,7 +128,7 @@ build it in the browser. The file system is intentionally temporary, so requests
 are reset on reload; no database, API key or backend is used, and the code still runs unchanged with
 `streamlit run app.py`.
 
-### 3.7 Location detection
+### 3.7 Location detection (added later)
 
 The **📍 Use my location** button lets the browser supply the user's position instead of the district centre.
 Python cannot read the browser's location by itself, so a small Streamlit custom component
@@ -142,30 +143,54 @@ available, timeout (10 seconds), a browser without location support, and a posit
 never leaves the browser: no map service or API key is used. Older Streamlit versions without custom components
 v2 (such as 1.50) simply hide the button and keep the manual input.
 
+### 3.8 Interactive features (added later)
+
+- **Hospital map.** `st.map` draws the filtered hospitals as red dots and the user's location as a bigger blue dot,
+  using a `color` and `size` column built by `map_points()`. pydeck was not used because it is not available in
+  stlite (checked in the browser), and `st.map` needs no extra package.
+- **Filters and sorting.** Radius, hospital name and pincode filters and a distance/name sort are small pure
+  functions in `utils.py` (`hospitals_within`, `search_hospitals`, `sort_hospitals`). One filtered table feeds the
+  count, map, cards and download, so they always agree; an empty result says "No hospitals match. Try a bigger radius."
+  A government/private filter was **not** added: only 8.5% of located hospitals have that value, so the type is
+  shown on a card only when known.
+- **Hospital cards.** Each result is a bordered card with 🏥 name, 📍 distance and address, 🏷️ type and 📞 phone when
+  the data has them (phone as plain text, because many numbers are incomplete) and a 🧭 Google Maps directions link
+  (no API key). Ten cards are shown at first and **Show more** adds ten; the count resets when a filter changes.
+  `markdown_safe()` stops characters such as `*` or `` ` `` in names from changing the formatting.
+- **Stats page** (replaces the Dashboard). `top_counts()` gives the top 10 states and districts, `distance_bands()`
+  counts hospitals within 50 km in 5 km bands, and `session_requests()` shows only the requests whose IDs were
+  remembered in `st.session_state` during this session, without names or phone numbers.
+- **Theme.** Primary #D32F2F, white background, #FFF5F5 sidebar and #1F1F1F text, set in both
+  `.streamlit/config.toml` and the `streamlitConfig` of `index.html`. Contrast: text 16.5:1, white on red 5.0:1,
+  red on the sidebar 4.7:1 (WCAG AA needs 4.5:1).
+- **Emergency quick actions.** `st.link_button` with `tel:112` and `tel:108` on Home and in the sidebar, and five
+  general first-aid tips (no medicines) ending with "This is not medical advice. Always call 112/108 in an emergency."
+
 ## 4. Streamlit and library components used
 
 | Component | Where it is used |
 |---|---|
 | `st.set_page_config`, `st.title`, `st.header`, `st.subheader`, `st.markdown`, `st.caption`, `st.text` | Page text; helplines as `tel:` links; hospital cards |
 | `st.sidebar`, `st.radio` (with `key="page"`) | Page navigation |
-| `st.button` (with `on_click`, `type="primary"`, `width="stretch"`) | Large Home buttons; Reset sample ambulances |
-| `st.session_state` | Lets the Home buttons change the selected page; keeps the detected location |
+| `st.button` (with `on_click`, `type="primary"`, `width="stretch"`) | Large Home buttons; Reset sample ambulances; Show more |
+| `st.link_button` | Call 112 / Call 108 (`tel:` links) |
+| `st.session_state` | Lets the Home buttons change the selected page; keeps the detected location, the number of cards shown and this session's request IDs |
 | `st.components.v2.component` | "📍 Use my location" button (JavaScript Geolocation API) |
-| `st.selectbox` | State, district, emergency type |
+| `st.selectbox` | State, district, emergency type, sort order |
 | `st.checkbox`, `st.number_input` | Critical case, own latitude/longitude |
 | `st.text_input` | Name, phone, landmark, hospital-name and pincode search |
 | `st.slider` | Search radius |
 | `st.radio` | Ambulance type |
 | `st.form`, `st.form_submit_button` | Ambulance request form |
 | `st.container(border=True)` | Hospital cards |
-| `st.expander` | "More options", full table, cleaning report |
-| `st.tabs` | Dashboard groups |
+| `st.expander` | "More options", first aid, hospitals without a location, cleaning report |
+| `st.tabs` | Stats groups |
 | `st.columns`, `st.divider` | Layout |
-| `st.metric` | Home statistics |
-| `st.map` | Hospitals on a map |
+| `st.metric` | Home and Stats numbers |
+| `st.map` (with `color` and `size` columns) | Hospitals (red) and the user (blue) on a map |
 | `st.dataframe`, `st.table` | Result tables, cleaning report |
 | `st.download_button` | Download results as CSV |
-| `st.bar_chart` | Four dashboard charts |
+| `st.bar_chart` | Five Stats charts |
 | `st.success`, `st.info`, `st.warning`, `st.error` | Result box, messages, validation |
 | `st.cache_data` | Cache the cleaned hospital data (not ambulances or requests) |
 | pandas, numpy | Cleaning, filtering, grouping, haversine maths |
@@ -184,7 +209,7 @@ Streamlit 1.65) and passed. The GitHub Pages version was then tested in Google C
 (`python3 -m http.server 8000`): the app loads, every page works, a request is saved, the CSV download works, and
 after a reload the requests are gone.
 
-**Location detection.** The `tests/` folder has 25 automatic tests (`python3 -m unittest discover tests`):
+**Location detection.** Automatic tests (run all of them with `python3 -m unittest discover tests`):
 `test_location.py` checks `read_browser_location()` with good values, every browser error code, missing, non-numeric,
 NaN/infinite and outside-India values; `test_app.py` runs the pages with `AppTest` on a temporary copy of the
 project (detected location, Change location, error message with district-centre fallback, manual coordinates, and
@@ -194,11 +219,20 @@ allowed, blocked, made unavailable, timed out, removed (no geolocation API) and 
 the detected point gave the nearest hospitals and an ambulance request; every error showed its message and the
 district centre and manual input still worked; no new console errors appeared.
 
+**Interactive features.** `tests/test_filters.py` checks the new pure functions with a small made-up table:
+radius, name and pincode filters, sorting (including ties and empty tables), map points, the directions link,
+Markdown escaping, top-10 counts, distance bands and this session's requests. `test_app.py` gained page tests for
+the call buttons and first aid, the filters updating the count, map and cards together, the empty message, sorting,
+Show more, and the Stats page with and without a request. All 60 tests pass on Streamlit 1.68; on Python 3.9 with
+Streamlit 1.50, 56 pass and the 4 that need the location button are skipped. In Chrome
+(`http://localhost:8000`) every page, the filters, map, cards, theme colours, `tel:` buttons, location allowed and
+blocked, one ambulance request and a 390 px phone-width window were checked, with no new console errors.
+
 ## 6. Limitations
 
 1. **Only 33% of hospitals have a usable location.** Uttar Pradesh, Tamil Nadu, Rajasthan, Punjab, Telangana,
    West Bengal, Odisha, Uttarakhand and some smaller states have none, so cards, distance and map are unavailable there.
-2. Distances are **straight-line**. Real road distance and travel time are longer. The "Get directions" link opens
+2. Distances are **straight-line**. Real road distance and travel time are longer. The "Open in Google Maps" link opens
    Google Maps in the browser, which calculates the real route itself; MedEm does not call any Google service.
 3. The time estimate uses one **assumed speed (40 km/h)**; there is no traffic or route information.
 4. **Ambulances are sample data.** Nothing is dispatched and no real operator is contacted. Sample ambulances exist
@@ -207,8 +241,9 @@ district centre and manual input still worked; no new console errors appeared.
 5. The "India" check is a **rough rectangle**, so a point in a neighbouring country near the border could pass it.
 6. The 200 km rule assumes the district median is correct. In districts with very few located hospitals it can
    remove good points (six small districts have more than half of their points flagged).
-7. Category, care type, phone numbers, beds and emergency-service columns are mostly empty in the source data,
-   so the app cannot filter on them or claim a hospital has an emergency unit.
+7. Category, care type, phone numbers, beds and emergency-service columns are mostly empty in the source data
+   (type 8.5%, phone 6.2% of located hospitals), so the app cannot filter on them or claim a hospital has an
+   emergency unit. Phone numbers are often incomplete, so they are shown as plain text, not call buttons.
 8. The source has a few naming errors (for example one row has a district name in the State column) which were left unchanged.
 9. CSV files are not safe for many users at once. Phone numbers in `requests.csv` are stored as plain text.
 10. The cleaned data is cached; if `hospitals.csv` is replaced, the server must be restarted.
@@ -221,6 +256,8 @@ district centre and manual input still worked; no new console errors appeared.
     desktop may only know its position from Wi-Fi or the internet connection and can be off by several kilometres.
     The browser only offers location on secure pages (HTTPS or localhost). The detected point does not change the
     State/District dropdowns, so a request saves the chosen district together with the detected coordinates.
+14. The map shows dots without hover labels (pydeck, which would add them, is not available in stlite). Many
+    hospitals share their city's centre point in the data, so several cards can show "0.0 km away".
 
 ## 7. Future scope
 
@@ -233,13 +270,13 @@ _Insert screenshots here (run the app, then take one image per page)._
 
 | Page | Screenshot |
 |---|---|
-| Home (links, two buttons, metrics) | _[screenshot placeholder]_ |
-| Find Hospitals (cards and map) | _[screenshot placeholder]_ |
+| Home (call buttons, first aid, two buttons, metrics) | _[screenshot placeholder]_ |
+| Find Hospitals (filters, map and cards) | _[screenshot placeholder]_ |
 | Find Hospitals ("More options" open) | _[screenshot placeholder]_ |
 | Find Hospitals (state without coordinates) | _[screenshot placeholder]_ |
 | Request Ambulance (form and validation error) | _[screenshot placeholder]_ |
 | Request Ambulance (result box) | _[screenshot placeholder]_ |
-| Dashboard (tabs) | _[screenshot placeholder]_ |
+| Stats (tabs) | _[screenshot placeholder]_ |
 
 ## 9. References
 

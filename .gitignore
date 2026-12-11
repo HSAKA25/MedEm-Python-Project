@@ -1,4 +1,17 @@
+# Python and test leftovers
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments (the README creates one called venv inside this folder)
+venv/
+.venv/
+
+# Mac
 .DS_Store
+
+# Private or local data: never commit
+# - demo requests (names and phone numbers typed into the app)
 data/requests.csv
+# - the original download, kept only on my computer
 hospital_directory.csv

@@ -1,0 +1,10 @@
+# MedEm theme for `streamlit run app.py` (run it from this project folder so Streamlit finds this file).
+# The same values are in index.html (streamlitConfig) so the GitHub Pages version looks the same.
+# Contrast (WCAG): text on background 16.5:1, white on red buttons 5.0:1, red on sidebar 4.7:1.
+
+[theme]
+base = "light"
+primaryColor = "#D32F2F"              # medical red: buttons, sliders, selected items
+backgroundColor = "#FFFFFF"           # page background
+secondaryBackgroundColor = "#FFF5F5"  # sidebar and input boxes: a very light red
+textColor = "#1F1F1F"                 # near-black text

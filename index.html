@@ -32,8 +32,16 @@
           // Python packages to install in the browser (Streamlit itself is already part of stlite)
           requirements: ["numpy", "pandas"],
           entrypoint: "app.py",
-          // "viewer" hides Streamlit's developer menu and Deploy button for visitors
-          streamlitConfig: { "client.toolbarMode": "viewer" },
+          streamlitConfig: {
+            // "viewer" hides Streamlit's developer menu and Deploy button for visitors
+            "client.toolbarMode": "viewer",
+            // Medical red/white theme: the same values as .streamlit/config.toml (used by `streamlit run`)
+            "theme.base": "light",
+            "theme.primaryColor": "#D32F2F",
+            "theme.backgroundColor": "#FFFFFF",
+            "theme.secondaryBackgroundColor": "#FFF5F5",
+            "theme.textColor": "#1F1F1F",
+          },
           // Each file is downloaded from this website by URL (relative path) and placed
           // in the browser's temporary file system at the same path.
           files: {

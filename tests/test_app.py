@@ -19,6 +19,7 @@ PROJECT_FOLDER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES_TO_COPY = ["app.py", "utils.py", "generate_ambulances.py",
                  os.path.join("data", "hospitals.csv"), os.path.join("data", "ambulances.csv")]
 PUNE = (18.5204, 73.8567, 25.0)   # a "detected" location: latitude, longitude, accuracy in metres
+CARDS = 10                        # hospital cards shown before "Show more"
 
 try:
     import streamlit.components.v2  # noqa: F401
@@ -72,7 +73,23 @@ class AppPagesTest(unittest.TestCase):
         return at
 
     def card_count(self, at):
-        return len([m for m in at.markdown if "Get directions" in m.value])
+        return len([m for m in at.markdown if "Open in Google Maps" in m.value])
+
+    def card_names(self, at):
+        return [m.value for m in at.markdown if m.value.startswith("**🏥 ")]
+
+    def nearest_count(self, at):
+        """The number at the start of the caption "N hospitals within R km of ..." """
+        return int(self.nearest_caption(at).split()[0])
+
+    def map_count(self, at):
+        return len(at.get("deck_gl_json_chart"))
+
+    def chart_count(self, at):
+        return len(at.get("arrow_vega_lite_chart")) + len(at.get("vega_lite_chart"))
+
+    def link_buttons(self, at):
+        return [(b.proto.label, b.proto.url) for b in at.get("link_button")]
 
     def nearest_caption(self, at):
         return " ".join(c.value for c in at.caption if "hospitals within" in c.value)
@@ -98,7 +115,7 @@ class AppPagesTest(unittest.TestCase):
 
     def test_find_uses_district_centre_without_detection(self):
         at = self.open_page("Find Hospitals")
-        self.assertEqual(self.card_count(at), 3)
+        self.assertEqual(self.card_count(at), CARDS)
         self.assertNotIn("Using your location", " ".join(s.value for s in at.success))
 
     @NEEDS_BUTTON
@@ -107,7 +124,7 @@ class AppPagesTest(unittest.TestCase):
         self.assertIn("Using your location: 18.52040, 73.85670 (accurate to about 25 m)",
                       [s.value for s in at.success])
         self.assertIn("of 18.5204, 73.8567", self.nearest_caption(at))
-        self.assertEqual(self.card_count(at), 3)
+        self.assertEqual(self.card_count(at), CARDS)
         # The manual latitude/longitude checkbox is not needed while a detected location is used
         self.assertEqual(len(at.checkbox), 0)
 
@@ -118,14 +135,14 @@ class AppPagesTest(unittest.TestCase):
         change.click().run()
         self.assertNotIn("my_location", at.session_state)
         self.assertNotIn("of 18.5204, 73.8567", self.nearest_caption(at))
-        self.assertEqual(self.card_count(at), 3)
+        self.assertEqual(self.card_count(at), CARDS)
         self.assertEqual(len(at.checkbox), 1)      # manual input is offered again
 
     @NEEDS_BUTTON
     def test_error_message_is_shown_and_fallback_still_works(self):
         at = self.open_page("Find Hospitals", message="You blocked location access. Test.")
         self.assertIn("You blocked location access. Test.", [w.value for w in at.warning])
-        self.assertEqual(self.card_count(at), 3)   # district centre is used instead
+        self.assertEqual(self.card_count(at), CARDS)   # district centre is used instead
 
     def test_manual_coordinates_fallback(self):
         at = self.open_page("Find Hospitals")
@@ -142,7 +159,7 @@ class AppPagesTest(unittest.TestCase):
         at.number_input(key="find_lat_" + district).set_value(51.5).run()
         at.number_input(key="find_lon_" + district).set_value(-0.12).run()
         self.assertTrue(any("outside India" in e.value for e in at.error))
-        self.assertEqual(self.card_count(at), 3)   # district centre is used instead
+        self.assertEqual(self.card_count(at), CARDS)   # district centre is used instead
 
     def test_district_without_any_location(self):
         at = self.open_page("Find Hospitals")
@@ -174,6 +191,74 @@ class AppPagesTest(unittest.TestCase):
         submit.click().run()
         self.assertTrue(any("Please fix this" in e.value for e in at.error))
         self.assertFalse(os.path.exists(self.request_file))
+
+    # ---------- new features: quick actions, filters, cards, map, Stats ----------
+    def test_call_buttons_and_first_aid_on_home_and_sidebar(self):
+        at = self.open_page("Home")
+        calls = [("📞 Call 112", "tel:112"), ("🚑 Call 108", "tel:108")]
+        self.assertEqual(self.link_buttons(at), calls * 2)          # once in the sidebar, once on Home
+        first_aid = [e for e in at.expander if e.label == "🩹 Basic first aid while waiting"]
+        self.assertEqual(len(first_aid), 2)
+        text = " ".join(m.value for m in first_aid[0].markdown)
+        self.assertIn("This is not medical advice. Always call 112/108 in an emergency.", text)
+
+    def test_filters_update_count_map_and_cards_together(self):
+        at = self.open_page("Find Hospitals")         # district centre: works without the location button
+        at.slider(key="find_radius").set_value(100).run()
+        wide = self.nearest_count(at)
+        self.assertEqual(self.map_count(at), 1)
+        at.slider(key="find_radius").set_value(10).run()
+        narrow = self.nearest_count(at)
+        self.assertLess(narrow, wide)
+        self.assertEqual(self.card_count(at), min(CARDS, narrow))
+        self.assertTrue(all(float(c.split("**")[1].split()[0]) <= 10 for c in
+                            [m.value for m in at.markdown if m.value.startswith("📍 **")]))
+
+    def test_no_match_message(self):
+        at = self.open_page("Find Hospitals")         # district centre: works without the location button
+        at.slider(key="find_radius").set_value(100).run()
+        at.text_input(key="find_name").set_value("no hospital has this name").run()
+        self.assertIn("No hospitals match. Try a bigger radius.", [i.value for i in at.info])
+        self.assertEqual(self.card_count(at), 0)
+        self.assertEqual(self.map_count(at), 0)
+
+    def test_sort_by_name(self):
+        at = self.open_page("Find Hospitals")         # district centre: works without the location button
+        at.slider(key="find_radius").set_value(100).run()
+        at.selectbox(key="find_sort").set_value("Name (A-Z)").run()
+        names = [n.lower() for n in self.card_names(at)]
+        self.assertEqual(len(names), CARDS)
+        self.assertEqual(names, sorted(names))
+
+    def test_show_more_and_reset_when_filters_change(self):
+        at = self.open_page("Find Hospitals")         # district centre: works without the location button
+        at.slider(key="find_radius").set_value(100).run()
+        [more] = [b for b in at.button if b.label.startswith("Show more")]
+        more.click().run()
+        self.assertEqual(self.card_count(at), 2 * CARDS)
+        at.slider(key="find_radius").set_value(95).run()
+        self.assertEqual(self.card_count(at), CARDS)
+
+    def test_stats_page(self):
+        at = self.open_page("Stats")
+        self.assertEqual(at.header[0].value, "Stats")
+        self.assertEqual([t.label for t in at.tabs], ["Hospitals", "Distances", "Ambulances", "Requests"])
+        self.assertEqual(self.chart_count(at), 4)   # state, district, distances, ambulances (no requests yet)
+        labels = [m.label for m in at.metric]
+        self.assertIn("Hospitals within 50 km", labels)
+        self.assertIn("Requests this session", labels)
+        self.assertTrue(any("No requests yet" in i.value for i in at.info))
+
+    def test_request_appears_in_stats_for_this_session(self):
+        at = self.open_page("Request Ambulance")
+        self.fill_request_form(at)
+        at.sidebar.radio[0].set_value("Stats").run()
+        [count] = [m for m in at.metric if m.label == "Requests this session"]
+        self.assertEqual(count.value, "1")
+        [table] = at.dataframe
+        self.assertNotIn("Phone", list(table.value.columns))
+        self.assertEqual(self.chart_count(at), 5)   # 4 charts + the requests-by-emergency chart
+
 
 
 if __name__ == "__main__":
